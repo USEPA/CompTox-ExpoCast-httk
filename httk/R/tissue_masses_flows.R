@@ -12,25 +12,19 @@
 #'@return The same data.table, with aditional variables describing tissue masses
 #'  and flows.
 #'  
-#'@keywords httk-pop
+#'@concept httk-pop
+#'@concept physiological parameters
 #'
 #'@author Caroline Ring
 #'
 #'@references 
-#' Barter, Zoe E., et al. "Scaling factors for the extrapolation of in vivo 
-#' metabolic drug clearance from in vitro data: reaching a consensus on values 
-#' of human micro-somal protein and hepatocellularity per gram of liver." Current 
-#' Drug Metabolism 8.1 (2007): 33-45.
+#' \insertRef{barter2007scaling}{httk}
 #'
-#' Birnbaum, L., et al. "Physiological parameter values for PBPK models." 
-#' International Life Sciences Institute, Risk Science Institute, Washington, 
-#' DC (1994).
+#' \insertRef{birnbaum1994physiological}{httk}
 #'
-#' Geigy Pharmaceuticals, "Scientific Tables", 7th Edition, 
-#' John Wiley and Sons (1970)
+#' \insertRef{diem1970scientific}{httk}
 #'
-#' McNally, Kevin, et al. "PopGen: a virtual human population generator." 
-#' Toxicology 315 (2014): 70-85.
+#' \insertRef{mcnally2014popgen}{httk}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'

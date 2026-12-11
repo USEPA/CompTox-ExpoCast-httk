@@ -1,6 +1,5 @@
 aurisano x2
 toxval
-tggates
-Japanese toxicogenomics
+tggates*
 Phillips blood
-Phillips consumer products
+Phillips consumer products*

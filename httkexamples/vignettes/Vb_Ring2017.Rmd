@@ -38,6 +38,7 @@ Each bit of code that follows is known as a "chunk". We start by telling
 **knitr** how we want our chunks to look.
 ```{r, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = '#>')
+options(rmarkdown.html_vignette.check_title = FALSE)
 ```
 
 ### Clear the memory
@@ -80,7 +81,13 @@ library("data.table")
 ```
 
 Because we'll be writing some files (and then reading them in other vignettes),
-be aware of where your current working directory is -- the files will be written there.
+we use `tempdir()` to get a writeable directory rather than relying on the
+current working directory (which may not be writeable, e.g. when the
+vignette is built on CRAN).
+```{r output_dir, eval = execute.vignette}
+output.dir <- file.path(tempdir(), "data")
+dir.create(output.dir, showWarnings = FALSE, recursive = TRUE)
+```
 # Set up subpopulation specs
 Here, we set the number of individuals in each virtual population (1000). We also specify a list of names for the virtual populations. Then we specify corresponding lists of gender, age limits, and BMI categories. HTTK-Pop default values will be used for other population specifications (e.g. race/ethnicity, kidney function categories).
 ```{r subpop_specs, eval = execute.vignette}
@@ -131,7 +138,7 @@ bmi_category <- c(rep(list(c('Underweight',
 First, define the loop body as a function; then use `parallel::clusterMap` to parallelize it. Warning: This might take a couple of minutes to run.
 ```{r generate_parallel, eval = execute.vignette}
 tmpfun <- function(gendernum, agelim, bmi_category, ExpoCast_grp,
-                   nsamp, method){
+                   nsamp, method, output.dir){
   result <- tryCatch({
                      pops <- httk::httkpop_generate(
                   method=method,
@@ -144,7 +151,7 @@ tmpfun <- function(gendernum, agelim, bmi_category, ExpoCast_grp,
                                      'virtual individuals' = 'vi',
                                      'direct resampling' = 'dr')
 saveRDS(object=pops,
-          file=paste0(paste('data/httkpop',
+          file=paste0(paste(file.path(output.dir, 'httkpop'),
                       filepart, ExpoCast_grp, 
                       sep='_'),
                       '.Rdata'))
@@ -156,7 +163,7 @@ return(getwd())
 }
 
 cluster <- parallel::makeCluster(2, # Reduced from 40 to 2 cores 
-                       outfile='subpopulations_parallel_out.txt')
+                       outfile=file.path(output.dir, 'subpopulations_parallel_out.txt'))
 
 evalout <- parallel::clusterEvalQ(cl=cluster,
              {library(data.table)
@@ -173,7 +180,8 @@ out_vi <- parallel::clusterMap(cl=cluster,
                   bmi_category=bmi_category,
                   ExpoCast_grp = ExpoCast.group,
                   MoreArgs = list(nsamp = nsamp,
-                                  method = 'virtual individuals'))
+                                  method = 'virtual individuals',
+                                  output.dir = output.dir))
 out_dr <- parallel::clusterMap(cl=cluster,
                   fun = tmpfun,
                   gendernum=gendernum,
@@ -181,6 +189,7 @@ out_dr <- parallel::clusterMap(cl=cluster,
                   bmi_category=bmi_category,
                   ExpoCast_grp = ExpoCast.group,
                   MoreArgs = list(nsamp = nsamp,
-                                  method = 'direct resampling'))
+                                  method = 'direct resampling',
+                                  output.dir = output.dir))
 parallel::stopCluster(cluster)
 ```

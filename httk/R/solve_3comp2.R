@@ -163,7 +163,11 @@
 #' @references 
 #' \insertRef{wambaugh2025simple}{httk}
 #'
-#' @keywords Solve 3compartment
+#' @concept model solvers
+#' @concept 3compartment2 model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept gas inhalation route
 #'
 #' @examples
 #' \donttest{ 

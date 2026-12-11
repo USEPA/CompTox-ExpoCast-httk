@@ -1,11 +1,12 @@
 #' Calculate the membrane affinity
 #' 
 #' Membrane affinity (MA) is the membrane:water partition coefficient. MA
-#' chacterizes chemical partitioning into membranes formed
+#' characterizes chemical partitioning into membranes formed
 #' from neutral phospholipids (\ifelse{html}{\out{K<sub>nPL</sub>}}{\eqn{K_{nPL}}}). 
-#' Pearce et al. (2017) compared five different methods for predicting 
+#' \insertCite{pearce2017evaluation;textual}{httk} 
+#' compared five different methods for predicting 
 #' membrane affinity using measured data for 59 compounds. The method of
-#' Yun and Edgington (2013) was identified as the best: 
+#' \insertCite{yun2013correlation;textual}{httk} was identified as the best: 
 #' \ifelse{html}{\out{MA = 10^(1.294 + 0.304 * log<sub>10</sub>(P<sub>ow</sub>)}}{\deqn{MA = 10^(1.294 + 0.304 * log_{10}(P_{ow}))}}
 #' 
 #' @param chem.cas Chemical Abstract Services Registry Number (CAS-RN) -- if
@@ -26,7 +27,8 @@
 #' @param suppress.messages Whether or not the output message is suppressed.
 #' 
 #' @param pfas.calibration Whether MA for chemicals in class PFAS should be
-#' increased using the regression to the Droge (2019) dataset.
+#' increased using the regression to the 
+#' \insertCite{droge2019pfasmembraneaffinity;textual}{httk} dataset.
 #'
 #' @return A membrane:unbound fraction in plasma partition coefficient
 #'
@@ -39,7 +41,11 @@
 #'
 #' \insertRef{droge2019pfasmembraneaffinity}{httk}
 #' 
-#' @keywords parameters
+#' \insertRef{wambaugh2026applying}{httk}
+#' 
+#' @concept model parameterization
+#' @concept physico-chemical properties
+#' @concept PFAS
 #'
 #' @export calc_ma
 #'
@@ -97,13 +103,28 @@ calc_ma <- function(
   MA <- 10^(1.294 + 0.304 * log10(Pow))
   
   # Calibration for PFAS based on Droge (2019) data:
-  if (pfas.calibration & 
-      regexpr("PFAS", get_physchem_param("Chemical.Class",dtxsid=dtxsid))!=-1)
+  if (pfas.calibration)
   {
-    MA <- 10^(-2.59 + 2.61 * log10(MA))
-    if (!suppress.messages) warning(
-      "Membrane affinity for PFAS increased according to regression on Droge (2019) data.")  
+    if (!is.null(parameters$Chemical.Class))
+    {
+      Chemical.Class <- parameters$Chemical.Class
+    } else {
+      if (!is.null(dtxsid) | !is.null(chem.cas) | !is.null(chem.name))
+      {
+          Chemical.Class <- get_physchem_param("Chemical.Class",
+            dtxsid=dtxsid,
+            chem.name=chem.name,
+            chem.cas=chem.cas)
+      } else Chemical.Class <- ""
+    }
+
+    if (!(regexpr("PFAS", Chemical.Class) %in% c(NA,-1)))
+    {
+      MA <- 10^(-2.59 + 2.61 * log10(MA))
+      if (!suppress.messages) warning(
+        "Membrane affinity for PFAS increased according to regression on Droge (2019) data.")  
+    }
   }
-  
+
   return(set_httk_precision(MA)) 
-}
+  }

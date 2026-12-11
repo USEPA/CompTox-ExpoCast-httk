@@ -45,7 +45,9 @@
 #' 
 #' @author Greg Honda and John Wambaugh
 #'
-#' @keywords Parameter oral_bioavailability 
+#' @concept model parameterization
+#' @concept literature data retrieval
+#' @concept oral bioavailability
 #'
 #' @seealso \code{\link{calc_fbio.oral}}
 #'
@@ -84,15 +86,20 @@ get_fbio <- function(
     # By using parameterize_steadystate to define the parameters vector we avoid
     # a recursive loop (that is, the next time this function is called parameters
     # will already be defined).
+    param.args <- purrr::compact(c(list(
+        chem.cas=chem.cas,
+        chem.name=chem.name,
+        dtxsid=dtxsid,
+        species=species,
+        suppress.messages=suppress.messages
+      ),
+      list(...)))
+    # We don't want to calculate the bioavailability twice but need
+    # basic parameters like Qliver from parameterize_steadystate, so turn
+    # off bioavailability calculation for the call from this function:
+    param.args[["Caco2.options"]][["keepit100"]] <- TRUE 
     parameters <- do.call(parameterize_steadystate, 
-      args=purrr::compact(c(list(
-          chem.cas=chem.cas,
-          chem.name=chem.name,
-          dtxsid=dtxsid,
-          species=species,
-          suppress.messages=suppress.messages
-          ),
-        list(...)))
+      args=param.args
       ) 
   }
   

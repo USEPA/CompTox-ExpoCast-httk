@@ -3,14 +3,18 @@
 #'
 #' @param parameters.dt The data table of parameters being used by the Monte
 #' Carlo sampler
+#' 
 #' @param ... Additional arguments passed to \code{\link{calc_hep_clearance}}
 #'
-#'@return A data.table whose columns are the parameters of the HTTK model
+#' @return A data.table whose columns are the parameters of the HTTK model
 #'  specified in \code{model}.
 #'
 #' @author John Wambaugh
 #'
-#' @keywords monte-carlo pbtk
+#' @concept monte carlo 
+#' @concept pbtk model
+#' 
+#' @keywords internal
 propagate_invitrouv_pbtk <- function(
                              parameters.dt,
                              ...)

@@ -16,7 +16,7 @@ from
 "Compound", "CAS", "MW", "Raw.Experimental.Percentage.Unbound",
 "Entered.Experimental.Percentage.Unbound", "Fub", "source_PPB",
 "Renal_Clearance", "Met_Stab", "Met_Stab_entered",
-"r2", "p.val", "Concentration..uM.", "Css_lower_5th_perc.mg.L.", 
+"r2", "p.val", "Concentration..uM.", "Css_lower_5th_perc.mg.L.",
 "Css_median_perc.mg.L.", "Css_upper_95th_perc.mg.L.",
 "Css_lower_5th_perc.uM.","Css_median_perc.uM.","Css_upper_95th_perc.uM.",
 and "Species".}
@@ -52,5 +52,4 @@ get_lit_cheminfo(info=c('CAS','MW'))
 \author{
 John Wambaugh
 }
-\keyword{Literature}
-\keyword{Retrieval}
+\concept{retrieval of literature HTTK predictions}

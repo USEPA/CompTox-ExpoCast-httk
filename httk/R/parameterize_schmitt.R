@@ -63,7 +63,9 @@
 #'
 #' @author Robert Pearce and John Wambaugh
 #'
-#' @keywords Parameter schmitt
+#' @concept model parameterization
+#' @concept partition coefficients
+#' @concept Schmitt's method
 #'
 #' @seealso \code{\link{predict_partitioning_schmitt}}
 #'
@@ -254,7 +256,10 @@ parameterize_schmitt <- function(chem.cas=NULL,
     
   if (is.na(Pow))
   {
-    Pow <- 10^get_physchem_param("logP",chem.cas=chem.cas)
+    Pow <- 10^get_physchem_param("logP",
+                                  chem.cas=chem.cas,
+                                  chem.name=chem.name,
+                                  dtxsid=dtxsid)
     names(Pow) <- NULL
   }   
 
@@ -279,10 +284,10 @@ parameterize_schmitt <- function(chem.cas=NULL,
   if (is.na(MA))
   {
     if (any(!is.null(chem.cas),!is.null(chem.name),!is.null(dtxsid)))
-      MA <- suppressWarnings(10^(get_physchem_param("logMA",
+      MA <- suppressWarnings(as.numeric(try(10^(get_physchem_param("logMA",
             chem.cas=chem.cas,
             chem.name=chem.name,
-            dtxsid=dtxsid))) 
+            dtxsid=dtxsid)), silent=TRUE))) 
     # If we don't have a measured value for membrane affintity, 
     # use Yun & Edgington (2013):
     if (is.na(MA))

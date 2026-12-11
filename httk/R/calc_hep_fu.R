@@ -49,7 +49,7 @@
 #'
 #' \insertRef{wetmore2015incorporating}{httk}
 #'
-#' @keywords in-vitro
+#' @concept in vitro toxicokinetics
 #'
 #' @seealso \code{\link{apply_clint_adjustment}}
 #'

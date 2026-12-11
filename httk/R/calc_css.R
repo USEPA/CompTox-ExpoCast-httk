@@ -75,8 +75,9 @@
 #'
 #'@author Robert Pearce, John Wambaugh
 #'
-#'@keywords steady-state
-#'
+#' @concept steady-state concentration
+#' @concept standard model tools
+#' 
 #' @examples
 #'
 #'\donttest{
@@ -306,7 +307,7 @@ calc_css <- function(chem.name=NULL,
     "Requested tissue",ss.compartment,"is not an output of model",model))
     
   Final_State <- out[dim(out)[1],monitor.vars]
-  total.days <- days
+  total.days <- 0
   additional.days <- days
   NMinusOne_Conc <- try(out[match((additional.days - 1), 
                        floor(out[,'time'])), target])
@@ -351,13 +352,13 @@ calc_css <- function(chem.name=NULL,
   while(all(out[,target] < target.conc) & 
        (conc.delta > f.change))
   {
-    cat("Extending simulation...\n")
+    if (!suppress.messages) cat("Extending simulation...\n")
+    total.days <- total.days + additional.days
     if(additional.days < 1000)
     {
       additional.days <- additional.days * 5
     }
-    total.days <- total.days + additional.days
-
+    
     out <- do.call(solve_model,
 # we use purrr::compact to drop NULL values from arguments list:
       args=purrr::compact(c(list(    
@@ -416,7 +417,7 @@ calc_css <- function(chem.name=NULL,
   if (total.days < 36500)
   {
     # The day the simulation started:
-    sim.start.day <- total.days - additional.days
+    sim.start.day <- total.days
     
     # Find the first day the current simulation reached max concentration:
     sim.css.day <- floor(min(out[which(out[,target]/max(out[,target])==1),

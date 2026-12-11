@@ -5,7 +5,7 @@
 \alias{honda2023.qspr}
 \title{Predicted Caco-2 Apical-Basal Permeabilities}
 \format{
-An object of class \code{data.frame} with 14033 rows and 5 columns.
+An object of class \code{data.frame} with 10574 rows and 5 columns.
 }
 \usage{
 honda2023.qspr

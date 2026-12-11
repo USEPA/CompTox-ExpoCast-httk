@@ -190,4 +190,7 @@ parameters3 <- parameterize_steadystate(chem.cas = "6385-62-2",
 \author{
 John Wambaugh and Greg Honda
 }
-\keyword{3compss}
+\concept{3compartmentss model}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}

@@ -1,5 +1,9 @@
 #' Solve_model
 #' 
+#' This function provides a consistent approach to solving for concentration
+#' as a function of time for the various dynamic models in httk (see
+#' \code{\link{list_models}}).
+#' 
 #' solve_model is designed to accept systematized metadata (provided by the
 #' model.list defined in the modelinfo files) for a given 
 #' toxicokinetic model, including names of variables, parameterization
@@ -147,14 +151,17 @@
 #' compartment, the area under the curve, and plasma concentration and a row
 #' for each time point.
 #' 
-#' @author John Wambaugh, Robert Pearce, Miyuki Breen, Mark Sfeir, and
+#' @seealso \code{\link{list_models}}
+#' 
+#' #' @author John Wambaugh, Robert Pearce, Miyuki Breen, Mark Sfeir, and
 #' Sarah E. Davidson
 #' 
 #' @references
 #' \insertRef{pearce2017httk}{httk}
 #' \insertRef{davidson2025enabling}{httk}
 #' 
-#' @keywords Solve
+#' @concept model solvers
+#' @concept standard model tools
 #'
 #' @examples
 #' # The various "solve_x" functions are wrappers for solve_model:
@@ -251,7 +258,6 @@ solve_model <- function(chem.name = NULL,
 # to our naming conventions:
   lastchar <- function(x){substr(x, nchar(x), nchar(x))}
   firstchar <- function(x){substr(x, 1,1)}
-  
 
 # We need to describe the chemical to be simulated one way or another:
   if (is.null(chem.cas) & 
@@ -259,10 +265,6 @@ solve_model <- function(chem.name = NULL,
       is.null(dtxsid) &
       is.null(parameters)) 
     stop('Parameters, chem.name, chem.cas, or dtxsid must be specified.')
-  
-  
-  if (is.null(model)) stop("Model must be specified.")
-
 
 # We need to know model-specific information (from modelinfo_[MODEL].R]) 
 # to set up the solver:
@@ -423,10 +425,26 @@ specification in compartment_units for model ", model)
         ),
       parameterize.args.list))) 
   } else {
-    if (!all(param_names %in% names(parameters)))
+    # Vdist (volume of distribution) is included in some models' param.names
+    # purely so it is available for calculating elimination rate/half-life
+    # elsewhere (e.g. via parameterize_pbtk/parameterize_gas_pbtk) and is
+    # not used by the ODE solver itself for those (non-empirical, PBTK-
+    # style) models. Empirical models (e.g. "1compartment",
+    # "pfas1compartment"), flagged via model.list[[model]]$empirical, do
+    # use Vdist directly in their compiled solver code, so Vdist is still
+    # required for those. Excluding it only for non-empirical models
+    # allows hand-assembled parameter lists (or parameters recalculated
+    # from a fitted model's coefficients, which may not track Vdist) to
+    # still be used with solve_model()/solve_gas_pbtk():
+    required_param_names <- param_names
+    if (!isTRUE(model.list[[model]]$empirical))
+    {
+      required_param_names <- required_param_names[required_param_names != "Vdist"]
+    }
+    if (!all(required_param_names %in% names(parameters)))
     {
       stop(paste("Missing parameters:",
-        paste(param_names[which(!param_names %in% 
+        paste(required_param_names[which(!required_param_names %in% 
         names(parameters))],collapse=', '),
         ". Use parameters from ",parameterize_function,".",sep="")) 
     }

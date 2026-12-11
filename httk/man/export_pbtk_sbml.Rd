@@ -48,4 +48,4 @@ export_pbtk_sbml(chem.name='Nicotine',initial.amounts=list(Agutlumen=1),filename
 \author{
 Robert Pearce
 }
-\keyword{Export}
+\concept{model export}

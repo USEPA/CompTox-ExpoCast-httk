@@ -208,20 +208,21 @@
 #' @author Annabel Meade, John Wambaugh, and Robert Pearce
 #' 
 #' @references 
-#' Chen, L., Han, L., Saib, O. and Lian, G. (2015). In Silico Prediction of Percutaneous
-#' Absorption and Disposition Kinetics of Chemicals. Pharmaceutical Research 32, 1779-93, 10.1007/s11095-014-1575-0
+#' \insertRef{meade2026incorporating}{httk}
+#' 
+#' \insertRef{chen2015silico}{httk}
+#' 
+#' \insertRef{potts1992predicting}{httk}
+#' 
+#' \insertRef{sawyer2016development}{httk}
 #' 
 #' \insertRef{kilford2008hepatocellular}{httk}
 #' 
-#' Potts, R. O., Guy, R. H. (1992). Predicting skin permeability. Pharmaceutical 
-#' research 9(5), 663-9, 10.1002/ajim.4700230505.
-#' 
-#' Sawyer, M. E., Evans, M. V., Wilson, C. A., Beesley, L. J., Leon, L. S., Eklund, 
-#' C. R., Croom, E. L., Pegram, R. A. (2016). Development of a human physiologically 
-#' based pharmacokinetic (PBPK) model for dermal permeability for lindane. Toxicology
-#' Letters 245, 106-9, 10.1016/j.toxlet.2016.01.008
-#' 
-#' @keywords Parameter pbtk dermal oral intravenous
+#' @concept model parameterization
+#' @concept dermal_pbtk
+#' @concept dermal route
+#' @concept oral route
+#' @concept intravenous route
 #'
 #' @seealso \code{\link{solve_dermal_pbtk}}
 #'

@@ -60,7 +60,9 @@
 #'
 #' @author John Wambaugh and Robert Pearce
 #'
-#' @keywords Parameter
+#' @concept model parameterization
+#' @concept in vitro toxicokinetics
+#' @concept physiological parameters
 #'
 #' @references 
 #' \insertAllCited{}
@@ -336,12 +338,11 @@ calc_hep_clearance <- function(chem.name=NULL,
 #'
 #' @author John Wambaugh and Robert Pearce
 #'
-#' @keywords Parameter
+#' @concept model parameterization
+#' @concept in vitro toxicokinetics
 #'
 #' @references
-#' Ito, K., & Houston, J. B. (2004). "Comparison of the use of liver models for 
-#' predicting drug clearance using in vitro kinetic data from hepatic microsomes 
-#' and isolated hepatocytes." Pharmaceutical Tesearch, 21(5), 785-792.
+#' \insertRef{ito2004comparison}{httk}
 #'
 #' @examples
 #' 

@@ -108,4 +108,5 @@ olfactory epithelial responses." Journal of Neuroscience 34.6 (2014):
 \author{
 John Wambaugh and Matt Linakis
 }
-\keyword{parameter}
+\concept{model parameterization}
+\concept{physico-chemical properties}

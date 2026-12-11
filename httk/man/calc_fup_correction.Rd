@@ -116,4 +116,4 @@ likely take longer than protein binding assay itself.
 \author{
 John Wambaugh
 }
-\keyword{in-vitro}
+\concept{in vitro toxicokinetics}

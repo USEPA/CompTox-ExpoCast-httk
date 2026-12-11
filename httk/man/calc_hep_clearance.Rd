@@ -92,4 +92,6 @@ calc_hep_clearance(chem.name="Ibuprofen",well.stirred.correction=FALSE)
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{Parameter}
+\concept{in vitro toxicokinetics}
+\concept{model parameterization}
+\concept{physiological parameters}

@@ -29,7 +29,7 @@
 #' 
 #' @author Robert Pearce
 #' 
-#' @keywords Export
+#' @concept model export
 #' 
 #' @examples
 #' 

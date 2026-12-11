@@ -56,7 +56,7 @@ of unbound plasma in calculation of partition coefficients for rats if true.}
 \item{adjusted.Funbound.plasma}{Uses Pearce et al. (2017) lipid binding adjustment
 for Funbound.plasma (which impacts partition coefficients) when set to TRUE (Default).}
 
-\item{adjusted.Clint}{Uses Kilford et al. (2008) hepatocyte incubation
+\item{adjusted.Clint}{Uses \insertCite{kilford2008hepatocellular}{httk} hepatocyte incubation
 binding adjustment for Clint when set to TRUE (Default).}
 
 \item{restrictive.clearance}{In calculating hepatic.bioavailability, protein
@@ -101,7 +101,7 @@ BW^3/4, volume of fluid filtered from kidney and excreted.}
 \item{Vliverc}{Volume of the liver per kg body weight, L/kg BW.}
 \item{liver.density}{Liver tissue density, kg/L.}
 \item{Fhep.assay.correction}{The fraction of chemical unbound in hepatocyte
-assay using the method of Kilford et al. (2008)}
+assay using the method of \insertCite{kilford2008hepatocellular}{httk}}
 \item{hepatic.bioavailability}{Fraction of dose remaining after first pass
 clearance, calculated from the corrected well-stirred model.}
 }
@@ -110,8 +110,10 @@ This function initializes the parameters needed in the functions
 \code{\link{calc_mc_css}}, \code{\link{calc_mc_oral_equiv}}, and 
 \code{\link{calc_analytic_css}} for the three
 compartment steady state model ('3compartmentss') as used in 
-Rotroff et al. (2010), Wetmore et al. (2012), Wetmore et al. (2015), and 
-elsewhere. By assuming that enough time has passed to reach steady-state, we
+\insertCite{rotroff2010incorporating,wetmore2012integration,wetmore2015incorporating}{httk} 
+and described in
+\insertCite{wambaugh2025simple}{httk}. 
+By assuming that enough time has passed to reach steady-state, we
 eliminate the need for tissue-specific parititon coefficients because we 
 assume all tissues have come to equilibrium with the unbound concentration
 in plasma. However, we still use chemical properties to predict the 
@@ -150,17 +152,9 @@ model. However, PFAS chemicals can be included with the argument
 
 }
 \references{
+\insertAllCited{}
+
 \insertRef{pearce2017httk}{httk}
-
-\insertRef{kilford2008hepatocellular}{httk}
-
-\insertRef{wambaugh2025simple}{httk}
-
-\insertRef{rotroff2010incorporating}{httk}
-
-\insertRef{wetmore2012integration}{httk}
-
-\insertRef{wetmore2015incorporating}{httk}
 }
 \seealso{
 \code{\link{calc_analytic_css_3compss}}
@@ -174,4 +168,8 @@ model. However, PFAS chemicals can be included with the argument
 \author{
 John Wambaugh
 }
-\keyword{3compss2}
+\concept{gas inhalation route}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}
+\concept{sumclearances model}

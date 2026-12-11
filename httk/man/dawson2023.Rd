@@ -58,4 +58,5 @@ The data.frame contains the following columns:
 
 \insertRef{kudo2002sex}{httk}
 }
-\keyword{data}
+\concept{data}
+\keyword{datasets}

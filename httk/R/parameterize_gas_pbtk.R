@@ -169,7 +169,11 @@
 #'
 #' \insertRef{kilford2008hepatocellular}{httk}
 #'
-#' @keywords Parameter
+#' @concept model parameterization
+#' @concept gas_pbtk model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept gas inhalation route
 #'
 #' @seealso \code{\link{solve_gas_pbtk}}
 #'
@@ -496,6 +500,25 @@ parameterize_gas_pbtk <- function(chem.cas=NULL,
     Caco2.options))
     ))
             
+  # Add volume of distribution for calculating elimination rate and
+  # half-life, even though this model does not explicitly use Vd in the
+  # model solution (mirrors parameterize_pbtk's Vdist, which
+  # calc_analytic_css requires when model = "pbtk"):
+  outlist[["Vdist"]] <- try(do.call(calc_vdist, 
+                               args=c(list(
+                                 parameters=outlist,
+                                 chem.cas=chem.cas, 
+                                 chem.name=chem.name, 
+                                 dtxsid=dtxsid,
+                                 species=species,
+                                 suppress.messages=TRUE,
+                                 default.to.human=default.to.human
+                                          )
+                                     )
+                                  )
+                          ) # L/kgBW
+  if (inherits(outlist[["Vdist"]], "try-error")) outlist[["Vdist"]] <- NA
+
   return(lapply(outlist[model.list[["gas_pbtk"]]$param.names],
                 set_httk_precision)) 
 }

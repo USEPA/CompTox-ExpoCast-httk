@@ -4,8 +4,10 @@
 #' \code{\link{calc_mc_css}}, \code{\link{calc_mc_oral_equiv}}, and 
 #' \code{\link{calc_analytic_css}} for the three
 #' compartment steady state model ('3compartmentss') as used in 
-#' Rotroff et al. (2010), Wetmore et al. (2012), Wetmore et al. (2015), and 
-#' elsewhere. By assuming that enough time has passed to reach steady-state, we
+#' \insertCite{rotroff2010incorporating,wetmore2012integration,wetmore2015incorporating}{httk} 
+#' and described in
+#' \insertCite{wambaugh2025simple}{httk}. 
+#' By assuming that enough time has passed to reach steady-state, we
 #' eliminate the need for tissue-specific parititon coefficients because we 
 #' assume all tissues have come to equilibrium with the unbound concentration
 #' in plasma. However, we still use chemical properties to predict the 
@@ -67,7 +69,7 @@
 #' @param adjusted.Funbound.plasma Uses Pearce et al. (2017) lipid binding adjustment
 #' for Funbound.plasma (which impacts partition coefficients) when set to TRUE (Default).
 #' 
-#' @param adjusted.Clint Uses Kilford et al. (2008) hepatocyte incubation
+#' @param adjusted.Clint Uses \insertCite{kilford2008hepatocellular}{httk} hepatocyte incubation
 #' binding adjustment for Clint when set to TRUE (Default).
 #' 
 #' @param restrictive.clearance In calculating hepatic.bioavailability, protein
@@ -111,7 +113,7 @@
 #' \item{Vliverc}{Volume of the liver per kg body weight, L/kg BW.}
 #' \item{liver.density}{Liver tissue density, kg/L.}
 #' \item{Fhep.assay.correction}{The fraction of chemical unbound in hepatocyte
-#' assay using the method of Kilford et al. (2008)}
+#' assay using the method of \insertCite{kilford2008hepatocellular}{httk}}
 #' \item{hepatic.bioavailability}{Fraction of dose remaining after first pass
 #' clearance, calculated from the corrected well-stirred model.}
 #'
@@ -119,17 +121,9 @@
 #'
 #' @references 
 #'
+#' \insertAllCited{}
+#' 
 #' \insertRef{pearce2017httk}{httk}
-#'
-#' \insertRef{kilford2008hepatocellular}{httk}
-#'
-#' \insertRef{wambaugh2025simple}{httk}
-#'
-#' \insertRef{rotroff2010incorporating}{httk}
-#'
-#' \insertRef{wetmore2012integration}{httk}
-#'
-#' \insertRef{wetmore2015incorporating}{httk}
 #'
 #' @seealso \code{\link{calc_analytic_css_3compss}}
 #'
@@ -144,7 +138,11 @@
 #'  parameters <- parameterize_steadystate(chem.name='Bisphenol-A',species='Rat')
 #'  parameters <- parameterize_steadystate(chem.cas='80-05-7')
 #'
-#' @keywords 3compss2
+#' @concept model parameterization
+#' @concept sumclearances model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept gas inhalation route
 #' 
 #' @export parameterize_sumclearances
 parameterize_sumclearances <- function(
@@ -415,6 +413,26 @@ parameterize_sumclearances <- function(
     Caco2.options))
     ))
   
+  # Attemot to ddd volume of distribution for calculating elimination rate and half-life, 
+  # even though this model does not explicitly use Vd in the model solution.
+  # This calculation will fail if fup is not available.
+  Params[["Vdist"]] <- try(do.call(calc_vdist, 
+                               args=c(list(
+                                 parameters=Params,
+                                 chem.cas=chem.cas, 
+                                 chem.name=chem.name, 
+                                 dtxsid=dtxsid,
+                                 species=species,
+                                 suppress.messages=TRUE,
+                                 default.to.human=default.to.human,
+                                 class.exclude=class.exclude,
+                                 physchem.exclude=physchem.exclude
+                                          )
+                                     )
+                                  )
+                          ) # L/kgBW
+  if (inherits(Params[["Vdist"]], "try-error")) Params[["Vdist"]] <- NA
+
   return(lapply(Params[model.list[["sumclearances"]]$param.names],
                 set_httk_precision))
 }

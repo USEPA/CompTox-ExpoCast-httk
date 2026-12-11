@@ -9,20 +9,22 @@ load_honda2025(
   overwrite = FALSE,
   exclude_oad = TRUE,
   chem_include = NULL,
-  target.env = .GlobalEnv
+  target.env = .GlobalEnv,
+  suppress.messages = FALSE
 )
 
 load_honda2023(
   overwrite = FALSE,
   exclude_oad = TRUE,
   chem_include = NULL,
-  target.env = .GlobalEnv
+  target.env = .GlobalEnv,
+  suppress.messages = FALSE
 )
 }
 \arguments{
 \item{overwrite}{Only matters if load.image=FALSE. If overwrite=TRUE then
 existing data in chem.physical_and_invitro.data will be replaced by any
-prediction in Honda et al. (2025) that is for the same chemical and
+prediction in \insertCite{honda2025impact}{httk} that is for the same chemical and
 property. If overwrite=FALSE (DEFAULT) then new data for the same chemical
 and property are ignored.}
 
@@ -36,23 +38,26 @@ loaded. (Default is `NULL`.)}
 
 \item{target.env}{The environment where the new
 \code{\link{chem.physical_and_invitro.data}} is loaded. Defaults to global environment.}
+
+\item{suppress.messages}{Logical. If TRUE, messages about the loading process are not printed to the console. Default is FALSE.}
 }
 \value{
 \item{data.frame}{An updated version of
 \code{\link{chem.physical_and_invitro.data}}.}
 }
 \description{
-This function returns an updated version of 
+This function returns an updated version of
 \code{\link{chem.physical_and_invitro.data}}
-that includes Caco2 Pab predictions from the Random Forest quantitative 
+that includes Caco2 Pab predictions from the Random Forest quantitative
 structure-property relationship (QSPR) models developed and
-presented in Honda et al. 2025, included in table \code{\link{honda2023.qspr}}.
+presented in \insertCite{honda2025impact}{httk}, included in table
+\code{\link{honda2023.qspr}}.
 }
 \details{
 Note that because Pab is not required for most HTTK models, changing
 the number of chemicals for which a value is available will not change the
 number of chemicals which are listed with the \code{\link{get_cheminfo}}
-command. Use the command \code{\link{reset_httk}} to return to the initial 
+command. Use the command \code{\link{reset_httk}} to return to the initial
 (measured only) \code{\link{chem.physical_and_invitro.data}} (for all
 parameters).
 }
@@ -64,22 +69,22 @@ parameters).
 \examples{
 
 \donttest{
-# For chemicals with Honda et al. (2025) Caco2 Pab QSPR predictions, 
-# add them to our chemical information wherever measured values are 
+# For chemicals with Honda et al. (2025) Caco2 Pab QSPR predictions,
+# add them to our chemical information wherever measured values are
 # unavailable:
 load_honda2025()
 
 # Or, for chemicals with Honda et al. (2025) QSPR predictions, add them to
 # our chemical information but overwrite measured values where we had them:
-load_honda2025(overwrite=TRUE) 
+load_honda2025(overwrite=TRUE)
 
 # Now let us reset the chemical data to the initial version:
 reset_httk()
-}                        
+}
 
 }
 \references{
-\insertRef{honda2025impact}{httk}
+\insertAllCited{}
 }
 \seealso{
 \code{\link{reset_httk}}

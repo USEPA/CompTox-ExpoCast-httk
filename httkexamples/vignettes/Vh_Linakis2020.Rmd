@@ -45,7 +45,8 @@ high-throughput estimates of inhalation chemical exposures.
 
 ## HTTK Version
 
-This vignette was created with **httk** v2.0.0. Although we attempt to maintain 
+This vignette was created with **httk** v2.0.0 and has been confirmed to run 
+with **httk** v3.0.1. Although we attempt to maintain 
 backward compatibility, if you encounter issues with the latest release of 
 **httk**
 and cannot easily address the changes, historical versions of httk are 
@@ -57,6 +58,7 @@ Each bit of code that follows is known as a "chunk". We start by telling
 **knitr** how we want our chunks to look.
 ```{r configure_knitr, eval = TRUE}
 knitr::opts_chunk$set(echo = TRUE, fig.width=5, fig.height=4)
+options(rmarkdown.html_vignette.check_title = FALSE)
 ```
 
 ### Clear the memory

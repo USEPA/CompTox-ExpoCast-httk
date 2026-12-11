@@ -97,7 +97,11 @@
 #'
 #' @author Colin Thomson
 #'
-#' @keywords Solve 1compartment lifestage
+#' @concept model solvers
+#' @concept 1compartment model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept lifestage
 #'
 #' @examples
 #' 

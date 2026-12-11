@@ -70,5 +70,6 @@ have a p-value.
 \author{
 John Wambaugh
 }
-\keyword{Parameter}
-\keyword{in-vitro}
+\concept{in vitro toxicokinetic properties}
+\concept{literature data retrieval}
+\concept{model parameterization}

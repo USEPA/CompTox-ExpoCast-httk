@@ -296,8 +296,10 @@
 #' @references 
 #' \insertRef{kapraun2019empirical}{httk} 
 #'
-#' @keywords Parameter
-#' 
+#' @concept model parameterization
+#' @concept gestational
+#' @concept physiological parameters
+#'  
 #' @author John Wambaugh
 #' 
 #' @export calc_fetal_phys

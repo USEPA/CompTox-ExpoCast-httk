@@ -4,28 +4,32 @@
 \alias{honda.ivive}
 \title{Return the assumptions used in Honda et al. 2019}
 \usage{
-honda.ivive(method = "Honda1", tissue = "liver")
+honda.ivive(method = "Honda1", tissue = "liver", suppress.messages = FALSE)
 }
 \arguments{
 \item{method}{This is set to one of "Honda1", "Honda2", "Honda3", or "Honda4".}
 
 \item{tissue}{This is only relevant to "Honda4" and indicates the relevant tissue compartment.}
+
+\item{suppress.messages}{Whether or not to suppress the warning describing
+the IVIVE assumptions implied by the chosen \code{method}. Default is
+\code{FALSE}.}
 }
 \value{
 A list of tissue, bioactive.free.invivo, and restrictive.clearance assumptions.
 }
 \description{
-This function returns four of the better performing sets of assumptions evaluated in Honda et al. 2019 
-(https://doi.org/10.1371/journal.pone.0217564).These include four different combinations of hepatic clearance assumption, in vivo bioactivity assumption, 
+This function returns four of the better performing sets of assumptions evaluated in Honda et al. 2019
+(https://doi.org/10.1371/journal.pone.0217564).These include four different combinations of hepatic clearance assumption, in vivo bioactivity assumption,
 and relevant tissue assumption. Generally, this function is not called directly by the user, but instead
-called by setting the IVIVE option in calc_mc_oral_equiv, calc_mc_css, and calc_analytic functions. Currently, these IVIVE option 
+called by setting the IVIVE option in calc_mc_oral_equiv, calc_mc_css, and calc_analytic functions. Currently, these IVIVE option
 is not implemented the solve_1comp etc. functions.
 }
 \details{
-Only four sets of IVIVE assumptions that performed well in Honda et al. 
-(2019) are currently included:
-"Honda1" through "Honda4". The use of max (peak)  
-concentration can not be currently be calculated with \code{\link{calc_analytic_css}}. 
+Only four sets of IVIVE assumptions that performed well in
+\insertCite{honda2019using;textual}{httk} are currently included:
+"Honda1" through "Honda4". The use of max (peak)
+concentration can not be currently be calculated with \code{\link{calc_analytic_css}}.
 The httk default settings correspond to "Honda3":
 
 \tabular{lrrrrr}{
@@ -36,14 +40,16 @@ Honda3 \tab Veinous \tab Restrictive \tab Total \tab Mean Conc. In Vivo \tab Nom
 Honda4 \tab Target Tissue \tab Non-restrictive \tab Total \tab Mean Conc. In Vivo \tab Nominal Conc. In Vitro \cr
 }
 
-"Honda1" uses plasma concentration, restrictive clearance, and treats the 
-unbound invivo concentration as bioactive. For IVIVE, any input nominal 
-concentration in vitro should be converted to cfree.invitro using 
-\code{\link{armitage_eval}}, otherwise performance will be the same as 
+"Honda1" uses plasma concentration, restrictive clearance, and treats the
+unbound invivo concentration as bioactive. For IVIVE, any input nominal
+concentration in vitro should be converted to cfree.invitro using
+\code{\link{armitage_eval}}, otherwise performance will be the same as
 "Honda2".
 }
 \examples{
 honda.ivive(method = "Honda1", tissue = NULL)
+
+honda.ivive(method = "Honda1", tissue = NULL, suppress.messages = TRUE)
 
 }
 \references{
@@ -52,4 +58,4 @@ honda.ivive(method = "Honda1", tissue = NULL)
 \author{
 Greg Honda and John Wambaugh
 }
-\keyword{Solve}
+\concept{IVIVE}

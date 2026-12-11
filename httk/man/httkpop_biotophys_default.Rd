@@ -24,5 +24,5 @@ Convert HTTK-Pop-generated parameters to HTTK physiological parameters
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
-\keyword{monte-carlo}
+\concept{httk-pop}
+\concept{monte carlo}

@@ -38,6 +38,8 @@
 #' 
 #' @author Annabel Meade
 #' 
+#' @concept IVIVE 
+#' 
 #' @return
 #' Equivalent dose in specified units, default of mg/kg BW/day.
 #' @export calc_dermal_equiv

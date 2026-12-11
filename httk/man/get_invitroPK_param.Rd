@@ -9,7 +9,8 @@ get_invitroPK_param(
   species,
   chem.name = NULL,
   chem.cas = NULL,
-  dtxsid = NULL
+  dtxsid = NULL,
+  cichem = NULL
 )
 }
 \arguments{
@@ -23,6 +24,8 @@ default "Human").}
 \item{chem.cas}{The chemical CAS numbers that you want parameters for, a vector or single value}
 
 \item{dtxsid}{EPA's 'DSSTox Structure ID (https://comptox.epa.gov/dashboard)}
+
+\item{cichem}{Internal chemical identifier code}
 }
 \value{
 The parameters, either a single value, a named list for a single chemical, or a list of lists
@@ -69,10 +72,13 @@ the fup distribution - displayed as the median and 95th credible interval
 \seealso{
 \code{\link{chem.physical_and_invitro.data}}
 
-\code{\link{get_invitroPK_param}}
+\code{\link{get_physchem_param}}
 
 \code{\link{add_chemtable}}
 }
 \author{
 John Wambaugh and Robert Pearce
 }
+\concept{in vitro toxicokinetic properties}
+\concept{literature data retrieval}
+\concept{model parameterization}

@@ -18,3 +18,4 @@ provided match the anticipated format for a CAS/CASRN chemical identifier.
 This function checks whether the CAS/CARN chemical identifier follows the anticipated
 format of XXXXXXX-YY-Z (i.e. 2-7 digits, 2 digits, and 1 digit, respectively).
 }
+\concept{cheminformatics}

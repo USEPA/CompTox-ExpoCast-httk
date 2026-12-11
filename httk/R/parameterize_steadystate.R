@@ -160,8 +160,11 @@
 #' parameters3 <- parameterize_steadystate(chem.cas = "6385-62-2",
 #'                                  physchem.exclude = FALSE) 
 #' }
-#' @keywords 3compss
-#' 
+#' @concept model parameterization
+#' @concept 3compartmentss model
+#' @concept oral route
+#' @concept intravenous route
+#'  
 #' @export parameterize_steadystate
 parameterize_steadystate <- function(
                               chem.cas=NULL,
@@ -235,7 +238,6 @@ parameterize_steadystate <- function(
   
   QGFRc <- this.phys.data[["GFR"]] #mL/min/kgBW
   BW <- this.phys.data[["Average BW"]]
-    
 
   Qtotal.liverc <- subset(tissue.data,
                           tolower(Species) == tolower(species) & 
@@ -275,7 +277,7 @@ parameterize_steadystate <- function(
   Pow <- 10^get_physchem_param(
     "logP",
     chem.cas=chem.cas) 
-    
+
 # Calculate unbound fraction of chemical in the hepatocyte intrinsic 
 # clearance assay (Kilford et al., 2008)
   Fu_hep <- calc_hep_fu(parameters=list(
@@ -339,7 +341,7 @@ parameterize_steadystate <- function(
     fup.corrected <- fup.point
     fup.adjustment <- NA
   }
-  
+
   Params <- list()
   Params[["Clint"]] <- Clint.point # uL/min/10^6
   Params[["Clint.dist"]] <- Clint.dist
@@ -356,7 +358,7 @@ parameterize_steadystate <- function(
   Params[["million.cells.per.gliver"]] <- 110 # 10^6 cells/g-liver
   Params[["Vliverc"]] <- Vliverc # L/kg BW
   Params[["liver.density"]] <- 1.05 # g/mL
-  
+
 # Blood to plasma ratio:
   Rb2p <- available_rblood2plasma(
             chem.name=chem.name,
@@ -367,7 +369,7 @@ parameterize_steadystate <- function(
             adjusted.Funbound.plasma=fup.corrected,
             suppress.messages=TRUE)
   Params[["Rblood2plasma"]] <- Rb2p
-  
+
 # Oral bioavailability parameters:
 # Need to have a parameter with this name to calculate clearance, but need 
 # clearance to calculate bioavailability:
@@ -376,7 +378,7 @@ parameterize_steadystate <- function(
           hepatic.model="unscaled",
           restrictive.clearance = restrictive.clearance,
           suppress.messages=TRUE) #L/h/kg body weight
-          
+
 # "hepatic bioavailability" simulates first-pass hepatic metabolism since we 
 # don't explicitly model blood from the gut:
   Params[['hepatic.bioavailability']] <- calc_hep_bioavailability(
@@ -391,7 +393,13 @@ parameterize_steadystate <- function(
 
   if (is.na(Params[['hepatic.bioavailability']])) browser() 
 
-  Params <- c(
+  if (is.null(Caco2.options)) CALC.BIO <- TRUE
+  else if ("keepit100" %in% names(Caco2.options))
+  {
+    CALC.BIO <- !Caco2.options[["keepit100"]]  
+  } else CALC.BIO <- TRUE
+  
+  if (CALC.BIO)  Params <- c(
     Params, do.call(get_fbio, args=purrr::compact(c(
     list(
       parameters=Params,
@@ -406,7 +414,23 @@ parameterize_steadystate <- function(
       ),
     Caco2.options))
     ))
-  
+  else
+  {
+    # When keepit100=TRUE, we still need Caco2 parameters but skip bioavailability calcs
+    Caco2.data <- get_caco2(
+      chem.cas=chem.cas,
+      chem.name=chem.name,
+      dtxsid=dtxsid,
+      Caco2.Pab.default=if (!is.null(Caco2.options$Caco2.Pab.default)) Caco2.options$Caco2.Pab.default else 1.6,
+      suppress.messages=suppress.messages)
+    Params <- c(Params, Caco2.data)
+    # Set bioavailability fraction to 1.0 (100%) when keepit100=TRUE
+    Params[["Fabsgut"]] <- 1.0
+    Params[["Fabs"]] <- 1.0
+    Params[["Fgut"]] <- 1.0
+    Params[["kgutabs"]] <- 2.18  # Wambaugh et al. (2018)
+  }
+
   return(lapply(Params[model.list[["3compartmentss"]]$param.names],
                 set_httk_precision))
 }

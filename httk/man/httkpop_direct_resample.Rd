@@ -78,5 +78,5 @@ Generate a virtual population by directly resampling the NHANES data.
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
-\keyword{monte-carlo}
+\concept{httk-pop}
+\concept{monte carlo}

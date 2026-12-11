@@ -1,0 +1,27 @@
+          DTXSID    Parameter Measured Predicted                      Units
+1 DTXSID90897547        Clint     <NA>        NA uL/min/million hepatocytes
+2 DTXSID90897547          Fup     <NA>        NA                           
+3 DTXSID90897547     Days.Css     <NA>     20.00                       Days
+4 DTXSID90897547 TK.Half.Life     <NA>     52.79                      hours
+5 DTXSID90897547        Clint     <NA>        NA uL/min/million hepatocytes
+6 DTXSID90897547          Fup     <NA>        NA                           
+7 DTXSID90897547     Days.Css     <NA>     20.00                       Days
+8 DTXSID90897547 TK.Half.Life     <NA>     52.79                      hours
+             Model                                    Reference Percentile
+1             <NA>                                         <NA>         NA
+2             <NA>                                         <NA>         NA
+3 pfas1compartment https://doi.org/10.1016/j.comtox.2026.100408         NA
+4 pfas1compartment https://doi.org/10.1016/j.comtox.2026.100408         NA
+5             <NA>                                         <NA>         NA
+6             <NA>                                         <NA>         NA
+7 pfas1compartment https://doi.org/10.1016/j.comtox.2026.100408         NA
+8 pfas1compartment https://doi.org/10.1016/j.comtox.2026.100408         NA
+  Species Data.Source.Species
+1   human               human
+2   human               human
+3   human               human
+4   human               human
+5     rat               human
+6     rat               human
+7     rat                 rat
+8     rat                 rat

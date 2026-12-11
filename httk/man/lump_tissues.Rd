@@ -114,5 +114,4 @@ tissues may vary.
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{Parameter}
-\keyword{pbtk}
+\concept{partition coefficients}

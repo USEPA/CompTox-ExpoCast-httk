@@ -229,4 +229,4 @@ samps3 <- create_mc_samples(chem.name="bisphenola",
 \author{
 Caroline Ring, Robert Pearce, and John Wambaugh
 }
-\keyword{Monte-Carlo}
+\concept{monte carlo}

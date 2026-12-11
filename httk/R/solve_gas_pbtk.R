@@ -87,8 +87,8 @@
 #' @param parameters Chemical parameters from parameterize_gas_pbtk (or other
 #' bespoke) function, overrides chem.name and chem.cas.
 #' 
-#' @param times Optional time sequence for specified number of days.  Dosing
-#' sequence begins at the beginning of times.
+#' @param times Optional time sequence for reporting concentrations.  Dosing
+#' sequence begins at the beginning of times. Units of days.
 #' 
 #' @param days Length of the simulation.
 #' 
@@ -116,7 +116,7 @@
 #' assembling "forcings" data series argument for integrator. Defaults to
 #' units of ppmv.
 #' 
-#' @param period How often the dosing repeats, specified in days
+#' @param period How often the dosing repeats, specified in hours
 #' 
 #' @param exp.duration For use in assembling forcing function data 
 #' series 'forcings' argument, specified in hours
@@ -224,7 +224,11 @@
 #' @references 
 #' \insertRef{linakis2020development}{httk}
 #'
-#' @keywords Solve
+#' @concept model solvers
+#' @concept gas_pbtk model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept gas inhalation route
 #'
 #' @seealso \code{\link{solve_model}}
 #'
@@ -232,7 +236,7 @@
 #'
 #' @examples
 #' 
-#' solve_gas_pbtk(chem.name = 'pyrene', exp.conc = 1, period = 24, expduration = 24)
+#' head(solve_gas_pbtk(chem.name = 'pyrene', exp.conc = 1, period = 24, expduration = 24))
 #' 
 #' \donttest{
 #' out <- solve_gas_pbtk(chem.name='pyrene',
@@ -246,7 +250,7 @@
 #'                       exp.duration = 6, exercise = TRUE)
 #'                   
 #' params <- parameterize_gas_pbtk(chem.cas="80-05-7")
-#' solve_gas_pbtk(parameters=params, days=2.5)
+#' head(solve_gas_pbtk(parameters=params, days=2.5))
 #' 
 #' # Oral dose with exhalation as a route of elimination:
 #' out <- solve_gas_pbtk(chem.name = 'bisphenol a', exp.conc = 0, dose=100,
@@ -340,13 +344,15 @@ solve_gas_pbtk <- function(chem.name = NULL,
     #        "Review input units for doses and update argument. ",
     #        "Several suggestions 'umol', 'mg', or an alternative input.")
     # }
-  }else if(is.null(dose)==FALSE | is.null(daily.dose)==FALSE){
-    route <- ifelse(iv.dose,yes = "iv",no = "oral")
-    
-    if(input.units=="ppmv"){
-      stop("The 'ppmv' units are not appropriate for the dosing routes. ",
-           "Review input units for doses and update argument. ",
-           "Several suggestions 'umol', 'mg', or an alternative input.")
+  } else {
+    route <- ifelse(iv.dose, yes = "iv", no = "oral")
+    if (is.null(dose)==FALSE | is.null(daily.dose)==FALSE)
+    {
+        if(input.units=="ppmv"){
+        stop("The 'ppmv' units are not appropriate for the dosing routes. ",
+            "Review input units for doses and update argument. ",
+            "Several suggestions 'umol', 'mg', or an alternative input.")
+      }
     }
   }
   
@@ -369,7 +375,7 @@ solve_gas_pbtk <- function(chem.name = NULL,
  
     #get associated logHenry value and compare against glycerol's value, obtained
     #from EPA dashboard
-    logHenry = chem.physical_and_invitro.data[chem.cas,'logHenry']
+    logHenry <- get_physchem_param(param="logHenry", chem.cas=chem.cas)
     if (is.na(logHenry)) stop (
 "Henry's constant is not available for this compound")
     glycerol_logHenry = -7.80388

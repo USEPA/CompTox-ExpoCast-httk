@@ -42,6 +42,11 @@ output <- parameterize_IVD(casrn.vector = c("15687-27-1"))
 print(output)
 
 }
+\references{
+\insertRef{scherer2026characterizing}{httk}
+}
 \author{
 Meredith Scherer
 }
+\concept{in vitro disposition}
+\concept{model parameterization}

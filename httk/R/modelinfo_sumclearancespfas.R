@@ -1,16 +1,16 @@
 # Add the 3compartment steady-state model with PFAS resorption
 
 # Model identifier for the model.list:
-THIS.MODEL <- "sumclearancespfas" 
+THIS.MODEL <- "sumclearancesplus" 
 
 # Description
 model.list[[THIS.MODEL]]$Description <- "Steady-state sum of clearances with PFAS resorption"
 
 # Reference
-model.list[[THIS.MODEL]]$Reference <- "Wambaugh et al. (submitted)"
+model.list[[THIS.MODEL]]$Reference <- "Wambaugh et al. (2026)"
 
 # DOI
-model.list[[THIS.MODEL]]$DOI <- NULL
+model.list[[THIS.MODEL]]$DOI <- "https://doi.org/10.1016/j.comtox.2026.100408"
 
 # Dose this model work with Monte Carlo parameter sampling?
 model.list[[THIS.MODEL]]$monte.carlo <- TRUE
@@ -22,7 +22,7 @@ model.list[[THIS.MODEL]]$analytic.css.func <- "calc_analytic_css_sumclearances"
 model.list[[THIS.MODEL]]$steady.state.units <- "mg/L"
 
 # Function used for generating model parameters:
-model.list[[THIS.MODEL]]$parameterize.func <- "parameterize_sumclearancespfas"  
+model.list[[THIS.MODEL]]$parameterize.func <- "parameterize_sumclearancesplus"  
 
 # These are all the parameters returned by the R model parameterization function.
 # Some of these parameters are not directly used to solve the model, but describe
@@ -30,6 +30,7 @@ model.list[[THIS.MODEL]]$parameterize.func <- "parameterize_sumclearancespfas"
 model.list[[THIS.MODEL]]$param.names <- c("BW",
                        "Caco2.Pab",
                        "Caco2.Pab.dist",
+                       "Chemical.Class",
                        "Clint",
                        "Clint.dist",
                        "Dow74",
@@ -39,6 +40,7 @@ model.list[[THIS.MODEL]]$param.names <- c("BW",
                        "Funbound.plasma.dist",
                        "Funbound.plasma.adjustment",
                        "hepatic.bioavailability",
+                       "Kblood2air",
                        "liver.density",
                        "logHenry",
                        "million.cells.per.gliver",
@@ -46,14 +48,14 @@ model.list[[THIS.MODEL]]$param.names <- c("BW",
                        "pKa_Accept",
                        "pKa_Donor",
                        "Pow",
+                       "Qalvc",
                        "Qtotal.liverc",
                        "Qgfrc",
                        "resorption.factor",
                        "Rblood2plasma",
                        "Vliverc",
-                       "Qalvc",
-                       "Kblood2air")
-
+                       "Vdist"
+                       )
 
 # Allowable units (and whether they are for amounts or concentration):
 model.list[[THIS.MODEL]]$conc.units <- c('um', 'mg/l')
@@ -119,3 +121,8 @@ model.list[[THIS.MODEL]]$routes <- list(
   "inhalation" = list(
     "dosing.params" = c("Cinhppmv"))
   )
+
+model.list[[THIS.MODEL]]$convert.httkpop.func <- "httkpop_biotophys_pfas"
+
+# Backwards compatibility:
+model.list[["sumclearancespfas"]] <- model.list[[THIS.MODEL]]

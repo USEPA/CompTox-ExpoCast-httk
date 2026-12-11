@@ -39,6 +39,7 @@ model.list[[THIS.MODEL]]$param.names <- c("BW",
                        "Funbound.plasma.dist",
                        "Funbound.plasma.adjustment",
                        "hepatic.bioavailability",
+                       "Kblood2air",
                        "liver.density",
                        "logHenry",
                        "million.cells.per.gliver",
@@ -46,12 +47,13 @@ model.list[[THIS.MODEL]]$param.names <- c("BW",
                        "pKa_Accept",
                        "pKa_Donor",
                        "Pow",
+                       "Qalvc",
                        "Qtotal.liverc",
                        "Qgfrc",
                        "Rblood2plasma",
                        "Vliverc",
-                       "Qalvc",
-                       "Kblood2air")
+                       "Vdist"
+                       )
 
 
 # Allowable units (and whether they are for amounts or concentration):

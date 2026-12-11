@@ -1,0 +1,69 @@
+ref_id	reference	pmid	doi	formal
+1	Wetmore 2012	21948869	https://doi.org/10.1093/toxsci/kfr254	Wetmore et al. 2012
+2	Wetmore 2013	23358191	https://doi.org/10.1093/toxsci/kft012	Wetmore et al. 2013
+3	Wetmore 2015	26251325	https://doi.org/10.1093/toxsci/kfv171	Wetmore et al. 2015
+4	Obach 1999	10534321	https://doi.org/10.1016/S0090-9556(24)14938-0	Obach 1999
+5	Shibata 2002	12124306	https://doi.org/10.1124/dmd.30.8.892	Shibata et al. 2002
+6	Lau 2002	12433818	https://doi.org/10.1124/dmd.30.12.1446	Lau et al. 2002
+7	Naritomi 2003	12695346	https://doi.org/10.1124/dmd.31.5.580	Naritomi et al. 2003
+8	McGinnity 2004	15286053	https://doi.org/10.1124/dmd.104.000026	McGinnity et al. 2004
+9	Ito 2004	15180335	https://doi.org/10.1023/B:PHAM.0000026429.12114.7d	Ito and Houston 2004
+10	Schmitt 2008	17981004	https://doi.org/10.1016/j.tiv.2007.09.010	Schmitt et al. 2008
+11	Lombardo 2018	30115648	https://doi.org/10.1124/dmd.118.082966	Lombardo et al., 2018
+12	Uchimura 2010	20549836	https://doi.org/10.1002/bdd.711	Uchimura et al. 2010
+13	Wambaugh 2018	29385628	https://doi.org/10.1093/toxsci/kfy020	Wambaugh et al. 2018
+14	Tonnelier 2012	22089525	https://doi.org/10.1007/s00204-011-0768-0	Tonnelier et al. 2012
+15	Paixao 2012	22449410	https://doi.org/10.1016/j.ijpharm.2012.03.019	Paixão et al. 2012
+16	Endo 2011	21671592	https://doi.org/10.1021/es200855w	Endo et al. 2011
+17	Pirovano 2016	26874337	https://doi.org/10.1016/j.etap.2016.01.017	Pirovano et al. 2016
+18	Gulden 2002	12049848	https://doi.org/10.1016/S0300-483X(02)00085-9	Gulden et al. 2002
+19	Brown 2007	17132764	https://doi.org/10.1124/dmd.106.011569	Brown et al. 2007
+20	Jones 2017	28784689	https://doi.org/10.1124/dmd.117.077396	Jones et al. 2017
+21	Wood 2017	28887366	https://doi.org/10.1124/dmd.117.077040	Wood et al. 2017
+22	Sternbeck 2012	22509824	https://doi.org/10.3109/00498254.2012.669080	Sohlenius-Sternbeck et al. 2012
+23	Pearce 2017	29032447	https://doi.org/10.1007/s10928-017-9548-7	Pearce et al. 2017
+24	Honda 2019	31136631	https://doi.org/10.1371/journal.pone.0217564	Honda et al. 2019
+25	Wambaugh 2019	31532498	https://doi.org/10.1093/toxsci/kfz205	Wambaugh et al., 2019
+26	Sipes 2017	28809115	https://doi.org/10.1021/acs.est.7b00650	Sipes et al. 2017
+27	Paini 2020	NA	https://data.europa.eu/89h/a2ff867f-db80-4acf-8e5c-e45502713bee	Paini et al. 2020
+28	Linakis 2020	32546826	https://doi.org/10.1038/s41370-020-0238-y	Linakis et al. 2020
+29	Dawson 2021	33856768	https://doi.org/10.1021/acs.est.0c06117	Dawson et al. 2021
+30	Black 2021	33984406	https://doi.org/10.1016/j.tox.2021.152819	Black et al. 2021
+31	Williamson 2020	32847864	https://doi.org/10.1124/dmd.120.000131	Williamson et al. 2020
+32	Yamagata 2017	27560606	https://doi.org/10.1080/00498254.2016.1222639	Yamagata et al. 2017
+33	Sohlenius-Sternbeck et al., 2012.	NA	NA	NA
+34	Zanelli 2012	21998403	https://doi.org/10.1124/dmd.111.042309	Zanelli et al. 2012
+35	Zanelli 2019	29521135	https://doi.org/10.1080/00498254.2018.1451010	Zanelli et al. 2019
+36	Honda 2025	39434630	https://doi.org/10.14573/altex.2403271	Honda et al. 2025
+37	Obringer	26578466	https://doi.org/10.1016/j.tiv.2015.11.007	Obringer et al. 2016
+38	Lanevskij	30321548	https://doi.org/10.1016/j.xphs.2018.10.006	Lanevskij et al. 2019
+39	Median of ChEMBL, Lanevskij reported in Honda 2025	NA	NA	NA
+40	Median of Lanevskij reported in Honda 2025	NA	NA	NA
+41	ChEMBL	39434630	https://doi.org/10.14573/altex.2403271	ChEMBL
+42	Median of ChEMBL reported in Honda 2025	NA	NA	NA
+43	Median of ChEMBL, Lanevskij, Obringer reported in Honda 2025	NA	NA	NA
+44	Median of ChEMBL, Obringer reported in Honda 2025	NA	NA	NA
+45	Kim 2014	24306326	https://doi.org/10.1007/s11095-013-1222-1	Kim et al. 2014
+46	Varma 2010	20070106	https://doi.org/10.1021/jm901371v	Varma et al. 2010
+47	Musther 2014	23988844	https://doi.org/10.1016/j.ejps.2013.08.018	Muster et al. 2014
+48	Smeltz 2023	37184865	https://doi.org/10.1021/acs.chemrestox.3c00003	Smeltz et al. 2023
+49	Kreutz 2023	37235277	https://doi.org/10.3390/toxics11050463	Kreutz et al. 2023
+50	Crizer 2024	39330600	https://doi.org/10.3390/toxics12090672	Crizer et al. 2024
+51	Dawson 2021 QSPR	33856768	https://doi.org/10.1021/acs.est.0c06117	Dawson et al. 2021
+52	Dawson 2023	36850973	https://doi.org/10.3390/toxics11020098	Dawson et al. 2023
+53	Poothong 2017	29056041	https://doi.org/10.1021/acs.est.7b03299	Poothong et al.  2017
+54	Droge 2019	30572703	https://doi.org/10.1021/acs.est.8b05052	Droge 2019
+55	Lynn 2025	40023338	https://doi.org/10.1016/j.tiv.2025.106036	Lynn et al. 2025
+56	Nicol 2024	38719068	https://doi.org/10.1016/j.tox.2024.153826	Nicol et al. 2024
+57	Pradeep 2020 QSPR	34124416	https://doi.org/10.1016/j.comtox.2020.100136	Pradeep et al. 2020
+58	Tess 2023	37052732	https://doi.org/10.1208/s12248-023-00800-x	Tess et al. 2023
+59	Jones 2022	35636770	https://doi.org/10.1124/dmd.121.000784	Jones et al. 2022
+60	Mamada 2021	33569705	https://doi.org/10.1007/s11030-021-10186-7	Mamada et al. 2021
+61	Cai 2026	42385657	https://doi.org/10.1016/j.dmd.2026.100341	Cai et al. 2026
+62	Ellison 2026	42544817	https://doi.org/10.1093/toxsci/kfag086	Ellison et al. 2026
+63	Huth 2026	42665228	https://doi.org/10.1016/j.xphs.2026.104485	Huth et al. 2026
+64	Kazmi 2026	42612543	https://doi.org/10.1016/j.dmd.2026.100358	Kazmi et al. 2026
+65	Gogola 2025	39793369	https://doi.org/10.1016/j.jpba.2025.116665	Gogola et al. 2025
+66	CCD	29185060 	https://doi.org/10.1186/s13321-017-0247-6	Williams et al. 2017
+67	ChemAxon	NA	NA	NA
+68	OPERAv2.9	29520515	 https://doi.org/10.1186/s13321-018-0263-1	Mansouri et al. 2018

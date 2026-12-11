@@ -84,9 +84,12 @@
 #' 
 #' \insertRef{truong2025fullpregnancy}{httk}
 #' 
-#'
-#' @keywords Parameter
-#'
+#' @concept model parameterization
+#' @concept 1tri_pbtk model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept gestational
+#' 
 #' @seealso \code{\link{solve_1tri_pbtk}}
 #'
 #' @seealso \code{\link{parameterize_pbtk}}

@@ -65,7 +65,7 @@
 #' the chemical must be identified by either CAS, name, or DTXSIDs
 #' 
 #' @param times Optional time sequence for specified number of days.  Dosing
-#' sequence begins at the beginning of times.
+#' sequence begins at the beginning of times. Units of days.
 #' 
 #' @param parameters Chemical parameters from parameterize_pbtk function,
 #' overrides chem.name and chem.cas.
@@ -168,7 +168,10 @@
 #'
 #' @seealso \code{\link{calc_analytic_css_pbtk}} 
 #'
-#' @keywords Solve pbtk
+#' @concept model solvers
+#' @concept pbtk model
+#' @concept oral route
+#' @concept intravenous route
 #'
 #' @examples
 #' \donttest{

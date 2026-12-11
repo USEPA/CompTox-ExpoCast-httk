@@ -140,4 +140,5 @@ calc_css(chem.name="endrin")
 \author{
 Robert Pearce, John Wambaugh
 }
-\keyword{steady-state}
+\concept{standard model tools}
+\concept{steady-state concentration}

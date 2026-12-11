@@ -108,5 +108,6 @@ fraction unbound, partition coefficients, and intrinsic hepatic clearance.
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{Solve}
-\keyword{Statistics}
+\concept{model solver}
+\concept{standard model tools}
+\concept{toxicokinetic summary statistics}

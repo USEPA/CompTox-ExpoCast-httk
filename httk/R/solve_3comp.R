@@ -166,7 +166,10 @@
 #' @references 
 #' \insertRef{pearce2017httk}{httk}
 #'
-#' @keywords Solve 3compartment
+#' @concept model solvers
+#' @concept 3compartment model
+#' @concept oral route
+#' @concept intravenous route
 #'
 #' @examples
 #' 

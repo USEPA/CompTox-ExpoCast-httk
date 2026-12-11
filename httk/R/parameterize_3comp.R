@@ -124,7 +124,10 @@
 #'
 #' \insertRef{wambaugh2025simple}{httk}
 #'
-#' @keywords Parameter 3compartment
+#' @concept model parameterization
+#' @concept 3compartment model
+#' @concept oral route
+#' @concept intravenous route
 #'
 #' @seealso \code{\link{solve_3comp}}
 #'

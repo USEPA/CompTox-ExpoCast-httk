@@ -3,7 +3,7 @@
 #' This function initializes the parameters needed in the functions
 #' \code{\link{calc_mc_css}}, \code{\link{calc_mc_oral_equiv}}, and 
 #' \code{\link{calc_analytic_css}} for the PFAS-aware version of the
-#' sum of clearances model ("sumclearancespfas"). The model is described in
+#' sum of clearances model ("sumclearancesplus"). The model is described in
 #' Wambaugh et al. (in preparation). 
 #' For PFAS compounds the effectiveness of glomerular filtration in the kidneys
 #' is set according to the half-life predicted by the Dawson et al. (2023)
@@ -124,6 +124,7 @@
 #' @author John Wambaugh
 #'
 #' @references 
+#' \insertRef{wambaugh2026applying}{httk}
 #'
 #' \insertRef{pearce2017httk}{httk}
 #'
@@ -139,10 +140,15 @@
 #'
 #' @seealso \code{\link{physiology.data}}
 #'
-#' @keywords sumclearancespfas
+#' @concept model parameterization
+#' @concept sumclearancesplus model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept gas inhalation route
+#' @concept PFAS
 #' 
-#' @export parameterize_sumclearancespfas
-parameterize_sumclearancespfas <- function(
+#' @export parameterize_sumclearancesplus
+parameterize_sumclearancesplus <- function(
                               chem.cas=NULL,
                               chem.name=NULL,
                               dtxsid=NULL,
@@ -170,9 +176,11 @@ parameterize_sumclearancespfas <- function(
 #this is pointless and annoying.
   Parameter <- Species <- variable <- Tissue <- NULL
   DTXSID <- DosingAdj <- Sex <- NULL
+  pfas.clearance <- NULL
+#End R CMD CHECK appeasement.  
+
   physiology.data <- physiology.data
   tissue.data <- tissue.data
-#End R CMD CHECK appeasement.  
 
 # We need to describe the chemical to be simulated one way or another:
   if (is.null(chem.cas) & 
@@ -193,7 +201,7 @@ parameterize_sumclearancespfas <- function(
   check_model(chem.cas=chem.cas, 
               chem.name=chem.name,
               dtxsid=dtxsid,
-              model="sumclearancespfas",
+              model="sumclearancesplus",
               species=species,
               class.exclude=class.exclude,
               physchem.exclude=physchem.exclude,
@@ -244,18 +252,27 @@ parameterize_sumclearancespfas <- function(
   Clint.dist <- Clint.list$Clint.dist
 
 # Get phys-chemical properties:
-  MW <- get_physchem_param("MW",chem.cas=chem.cas) #g/mol
+  MW <- get_physchem_param("MW",
+    dtxsid=dtxsid,
+    chem.name=chem.name,
+    chem.cas=chem.cas) #g/mol
   # acid dissociation constants
   pKa_Donor <- suppressWarnings(get_physchem_param(
     "pKa_Donor",
+    dtxsid=dtxsid,
+    chem.name=chem.name,
     chem.cas=chem.cas)) 
   # basic association cosntants
   pKa_Accept <- suppressWarnings(get_physchem_param(
     "pKa_Accept",
+    dtxsid=dtxsid,
+    chem.name=chem.name,
     chem.cas=chem.cas)) 
   # Octanol:water partition coefficient
   Pow <- 10^get_physchem_param(
     "logP",
+    dtxsid=dtxsid,
+    chem.name=chem.name,
     chem.cas=chem.cas) 
     
 # Calculate unbound fraction of chemical in the hepatocyte intrinsic 
@@ -326,7 +343,11 @@ parameterize_sumclearancespfas <- function(
 #
 #
 #
-  if (regexpr("PFAS", get_physchem_param("Chemical.Class",dtxsid=dtxsid)) != -1)
+  Chemical.Class <- get_physchem_param("Chemical.Class",
+    dtxsid=dtxsid,
+    chem.name=chem.name,
+    chem.cas=chem.cas)
+  if (!(regexpr("PFAS", Chemical.Class) %in% c(NA,-1)))
   {
     PFAS <- TRUE
     # Check for valid argument values:
@@ -390,6 +411,7 @@ parameterize_sumclearancespfas <- function(
   }
   
   Params <- list()
+  Params[["Chemical.Class"]] <- Chemical.Class
   Params[["Clint"]] <- Clint.point # uL/min/10^6
   Params[["Clint.dist"]] <- Clint.dist
   Params[["Funbound.plasma.adjustment"]] <- fup.adjustment
@@ -491,6 +513,92 @@ parameterize_sumclearancespfas <- function(
     Caco2.options))
     ))
   
-  return(lapply(Params[model.list[["sumclearancespfas"]]$param.names],
+  # Add volume of distribution for calculating elimination rate and half-life, 
+  # even though this model does not explicitly use Vd in the model solution.
+  if (!(regexpr("PFAS", get_physchem_param("Chemical.Class",dtxsid=dtxsid)) %in% c(NA,-1)))
+  {
+    Params[["Vdist"]] <- NA
+    if (dtxsid %in% pfas.clearance$DTXSID)
+    {
+      
+      this.data <- subset(pfas.clearance, 
+        DTXSID == dtxsid &
+        Species == species &
+        Sex == sex)
+      if (dim(this.data)[1]>0) Params[["Vdist"]] <- mean(this.data$VdLpkgbw)
+    }
+    if (is.na(Params[["Vdist"]])) Params[["Vdist"]] <- 0.205
+  } else {
+  # This calculation will fail if fup is not available.
+    Params[["Vdist"]] <- try(do.call(calc_vdist, 
+                                args=c(list(
+                                  parameters=Params,
+                                  chem.cas=chem.cas, 
+                                  chem.name=chem.name, 
+                                  dtxsid=dtxsid,
+                                  species=species,
+                                  suppress.messages=TRUE,
+                                  default.to.human=default.to.human,
+                                  class.exclude=class.exclude,
+                                  physchem.exclude=physchem.exclude
+                                            )
+                                      )
+                                    )
+                            ) # L/kgBW
+    if (inherits(Params[["Vdist"]], "try-error")) Params[["Vdist"]] <- NA
+  }
+  
+  return(lapply(Params[model.list[["sumclearancesplus"]]$param.names],
                 set_httk_precision))
+}
+
+#' @describeIn parameterize_sumclearancesplus  Parameters for a three-compartment model at steady-state with exhalation and resorption
+parameterize_sumclearancespfas <- function(
+                              chem.cas=NULL,
+                              chem.name=NULL,
+                              dtxsid=NULL,
+                              species="Human",
+                              sex="Female",
+                              dosingadj="Oral",
+                              restrict.doa = "ClassModDomain",
+                              clint.pvalue.threshold=0.05,
+                              default.to.human=FALSE,
+                              class.exclude=TRUE,
+                              physchem.exclude=TRUE,
+                              force.human.clint.fup=FALSE,
+                              adjusted.Funbound.plasma=TRUE,
+                              adjusted.Clint=TRUE,
+                              restrictive.clearance=TRUE,
+                              fup.lod.default=0.005,
+                              suppress.messages=FALSE,
+                              minimum.Funbound.plasma=0.0001,
+                              Caco2.options=NULL)
+{
+  if (!suppress.messages) {
+    cat(
+        "The model \"sumclearancespfas\" was renamed to \"sumclearancesplus\".\n"
+        )
+  }
+
+  return(do.call(parameterize_sumclearancesplus, args=list(
+    chem.cas=chem.cas,
+    chem.name=chem.name,
+    dtxsid=dtxsid,
+    species=species,
+    sex=sex,
+    dosingadj=dosingadj,
+    restrict.doa = restrict.doa,
+    clint.pvalue.threshold=clint.pvalue.threshold,
+    default.to.human=default.to.human,
+    class.exclude=class.exclude,
+    physchem.exclude=physchem.exclude,
+    force.human.clint.fup=force.human.clint.fup,
+    adjusted.Funbound.plasma=adjusted.Funbound.plasma,
+    adjusted.Clint=adjusted.Clint,
+    restrictive.clearance=restrictive.clearance,
+    fup.lod.default=fup.lod.default,
+    suppress.messages=suppress.messages,
+    minimum.Funbound.plasma=minimum.Funbound.plasma,
+    Caco2.options=Caco2.options
+  )))
 }

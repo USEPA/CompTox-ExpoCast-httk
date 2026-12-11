@@ -227,4 +227,8 @@ head(solve_fetal_pbtk(parameters=parameterize_fetal_pbtk(chem.cas="80-05-7")))
 \author{
 John Wambaugh, Mark Sfeir, and Dustin Kapraun
 }
-\keyword{Solve}
+\concept{fetal_pbtk model}
+\concept{gestational}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}

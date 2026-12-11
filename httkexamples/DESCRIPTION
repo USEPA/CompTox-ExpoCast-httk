@@ -1,6 +1,6 @@
 Package: httkexamples
-Version: 0.0.1
-Date: 2025-12-03
+Version: 0.0.3
+Date: 2026-12-11
 Title: High-Throughput Toxicokinetics Examples
 Description: High throughput toxicokinetics ("HTTK") is the 
              combination of 1) chemical-specific in vitro measurements or in
@@ -10,7 +10,7 @@ Description: High throughput toxicokinetics ("HTTK") is the
              (<doi:10.18637/jss.v079.i04>) and Breen et al. (2021) (<doi:10.1080/17425255.2021.1935867>).
              Here we provide examples (vignettes) applying HTTK to solve various
              problems in bioinformatics, toxicology, and exposure science.
-             In accordance with Davidson-Fritz et al. (2025) (<doi:10.1371/journal.pone.0321321>),
+             As described by Davidson-Fritz et al. (2025) (<doi:10.1371/journal.pone.0321321>),
              whenever a new HTTK model is developed, the code to generate the 
              figures evaluating that model is added as a new vignettte.  
 Authors@R: c(
@@ -42,19 +42,20 @@ Depends: R (>= 2.10)
 Imports: httk, rmarkdown, knitr, Rdpack
 RdMacros: Rdpack
 Suggests: dplyr, tidyverse, xlsx, Metrics,
-          ggplot2, ggforce, ggpubr, ggrepel, viridis,
-          ggpubr, grid, ggh4x, readr, ggforce, tidyr,
+          ggplot2, ggforce, ggpubr, ggrepel, viridis, viridisLite,
+          grid, ggh4x, readr, tidyr,
           stringr, pracma, cgwtools,
           openxlsx, ggstar, latex2exp,
-          smatr, reshape,
-          gdata,censReg,gmodels,gplots,scales,colorspace,gridExtra,
+          smatr, reshape, reshape2,
+          gdata, censReg, gmodels, gplots, scales, colorspace, gridExtra,
+          cowplot, data.table, forcats, magrittr, parallel, RColorBrewer,
+          readxl,
           rvcheck
 License: MIT + file LICENSE
 LazyData: true
 LazyDataCompression: xz
 Encoding: UTF-8
 VignetteBuilder: knitr
-RoxygenNote: 7.3.3
 URL: https://chemicalinsights.ul.org/
 NeedsCompilation: no
 Packaged: 2025-01-13 22:14:40 UTC; jwambaug
@@ -72,3 +73,4 @@ Author: John Wambaugh [aut, cre] (<https://orcid.org/0000-0002-4024-534X>),
 Maintainer: John Wambaugh <john.wambaugh@UL.org>
 Repository: CRAN
 Date/Publication: 2025-01-14 07:00:02 UTC
+Config/roxygen2/version: 8.1.2

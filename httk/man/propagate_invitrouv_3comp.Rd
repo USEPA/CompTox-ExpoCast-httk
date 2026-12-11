@@ -24,5 +24,5 @@ compartment model parameters
 \author{
 John Wambaugh
 }
-\keyword{3compartment}
-\keyword{monte-carlo}
+\concept{3compartment model}
+\concept{monte carlo}

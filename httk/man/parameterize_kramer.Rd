@@ -59,7 +59,12 @@ This function takes inputs from kramer_eval() and calls parameterize_IVD(). Conv
 }
 \references{
 \insertRef{kramer2010measuring}{httk}
+
+\insertRef{scherer2026characterizing}{httk}
 }
 \author{
 Meredith Scherer
 }
+\concept{in vitro disposition}
+\concept{kramer model}
+\concept{model parameterization}

@@ -82,7 +82,8 @@
 #' 
 #' @seealso \code{\link{calc_dow}}
 #' 
-#' @keywords parameter
+#' @concept model parameterization
+#' @concept physico-chemical properties
 #'
 #' @export calc_kair
 #'

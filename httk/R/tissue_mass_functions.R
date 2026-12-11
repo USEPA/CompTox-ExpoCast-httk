@@ -1,7 +1,7 @@
 #' Predict blood mass.
 #' 
 #' Predict blood mass based on body surface area and gender, using equations
-#' from Bosgra et al. 2012
+#' from \insertCite{bosgra2012improved;textual}{httk} (\doi{10.3109/10408444.2012.709225}).
 #' 
 #' 
 #' @param BSA Body surface area in m^2. May be a vector.
@@ -9,15 +9,16 @@
 #' @return A vector of blood masses in kg the same length as \code{BSA} and
 #' \code{gender}.
 #'
-#' @references Bosgra, Sieto, et al. "An improved model to predict 
-#' physiologically based model parameters and their inter-individual variability 
-#' from anthropometry." Critical reviews in toxicology 42.9 (2012): 751-767.
+#' @references 
+#' \insertRef{bosgra2012improved}{httk}
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 #' @export blood_weight
 blood_weight <- function(BSA, gender){
@@ -32,9 +33,7 @@ blood_weight <- function(BSA, gender){
 #' Find average blood masses by age.
 #' 
 #' If blood mass from \code{\link{blood_weight}} is negative or very small,
-#' then just default to the mean blood mass by age. (Geigy Scientific Tables,
-#' 7th ed.)
-#' 
+#' then just default to the mean blood mass by age \insertCite{diem1970scientific}{httk}.
 #' 
 #' @param blood_mass A vector of blood masses in kg to be replaced with
 #' averages.
@@ -44,14 +43,15 @@ blood_weight <- function(BSA, gender){
 #' @param weight A vector of body weights in kg.
 #' @return A vector of blood masses in kg.
 #'
-#' @references Geigy Pharmaceuticals, "Scientific Tables", 7th Edition, 
-#' John Wiley and Sons (1970)
+#' @references
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 #' @export blood_mass_correct
 blood_mass_correct <- function(blood_mass, 
@@ -92,25 +92,24 @@ blood_mass_correct <- function(blood_mass,
 #' Predict body surface area.
 #' 
 #' Predict body surface area from weight, height, and age, using Mosteller's
-#' formula for age>18 and Haycock's formula for age<18
+#' formula for age>18 and \insertCite{haycock1978geometric;textual}{httk} (\doi{10.1016/S0022-3476(78)80601-5})'s formula for age<18
 #' 
 #' @param BW A vector of body weights in kg.
 #' @param H A vector of heights in cm.
 #' @param age_years A vector of ages in years.
 #' @return A vector of body surface areas in cm^2.
 #'
-#' @references Mosteller, R. D. "Simplified calculation of body surface area." 
-#' N Engl J Med 317 (1987): 1098..
+#' @references
+#' \insertAllCited{}
 #'
-#' Haycock, George B., George J. Schwartz, and David H. Wisotsky. "Geometric 
-#' method for measuring body surface area: a height-weight formula validated in 
-#' infants, children, and adults." The Journal of pediatrics 93.1 (1978): 62-66.
+#' \insertRef{mosteller1987simplified}{httk}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 #' @export body_surface_area
 body_surface_area <- function(BW, H, age_years) {
@@ -125,9 +124,11 @@ body_surface_area <- function(BW, H, age_years) {
 #' Predict bone mass
 #' 
 #' Predict bone mass from age_years, height, weight, gender, using logistic
-#' equations fit to data from Baxter-Jones et al. 2011, or for infants < 1
-#' year, using equation from Koo et al. 2000 (See Price et al. 2003)
-#' 
+#' equations fit to data from 
+#' \insertCite{baxter2011bone;textual}{httk} (\doi{10.1002/jbmr.412}), 
+#' or for infants < 1 year, using equation from 
+#' \insertCite{koo2000physiologic;textual}{httk} (\doi{10.1203/00006450-200010000-00011}) 
+#' See also \insertCite{price2003modeling;textual}{httk} (\doi{10.1080/10408440390242324}).
 #' 
 #' @param age_years Vector of ages in years.
 #' @param age_months Vector of ages in months.
@@ -137,22 +138,14 @@ body_surface_area <- function(BW, H, age_years) {
 #' @return Vector of bone masses.
 #'
 #' @references 
-#' Baxter-Jones, Adam DG, et al. "Bone mineral accrual from 8 to 30 years of age: 
-#' an estimation of peak bone mass." Journal of Bone and Mineral Research 26.8 
-#' (2011): 1729-1739.
-#'
-#' Koo, Winston WK, and Elaine M. Hockman. "Physiologic predictors of lumbar 
-#' spine bone mass in neonates." Pediatric research 48.4 (2000): 485-489.
-#'
-#' Price, Paul S., et al. "Modeling interindividual variation in physiological 
-#' factors used in PBPK models of humans." Critical reviews in toxicology 33.5 
-#' (2003): 469-503.
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 bone_mass_age <- function(age_years, age_months, height, weight, gender){
   #From data in Baxter-Jones et al. 2011: for males, bone mineral content in kg
@@ -217,7 +210,6 @@ bone_mass_age <- function(age_years, age_months, height, weight, gender){
 #' 
 #' Predict brain mass from gender and age.
 #' 
-#' 
 #' @param gender Vector of genders, either 'Male' or 'Female'
 #' @param age_years Vector of ages in years.
 #' @return A vector of brain masses in kg.
@@ -227,7 +219,8 @@ bone_mass_age <- function(age_years, age_months, height, weight, gender){
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 brain_mass <- function(gender, age_years){
   B<- rep(NA, length(gender))
@@ -241,7 +234,7 @@ brain_mass <- function(gender, age_years){
 #' Predict kidney mass for children
 #' 
 #' For individuals under age 18, predict kidney mass from weight, height, and
-#' gender. using equations from Ogiu et al. 1997
+#' gender. using equations from \insertCite{ogiu1997statistical;textual}{httk} (\doi{10.1097/00004032-199703000-00004}).
 #' 
 #' 
 #' @param weight Vector of weights in kg.
@@ -250,14 +243,14 @@ brain_mass <- function(gender, age_years){
 #' @return A vector of kidney masses in kg.
 #'
 #' @references
-#' Ogiu, Nobuko, et al. "A statistical analysis of the internal 
-#' organ weights of normal Japanese people." Health physics 72.3 (1997): 368-383.
+#' \insertAllCited{}
 #' 
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 kidney_mass_children <- function(weight, height, gender){
   km <- rep(NA, length(weight))
@@ -284,7 +277,8 @@ kidney_mass_children <- function(weight, height, gender){
 #' Predict liver mass for children
 #' 
 #' For individuals under 18, predict the liver mass from height, weight, and
-#' gender, using equations from Ogiu et al. 1997
+#' gender, using equations from 
+#' \insertCite{ogiu1997statistical;textual}{httk} (\doi{10.1097/00004032-199703000-00004}).
 #' 
 #' 
 #' @param height Vector of heights in cm.
@@ -293,14 +287,14 @@ kidney_mass_children <- function(weight, height, gender){
 #' @return A vector of liver masses in kg.
 #'
 #' @references 
-#' Ogiu, Nobuko, et al. "A statistical analysis of the internal 
-#' organ weights of normal Japanese people." Health physics 72.3 (1997): 368-383.
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 liver_mass_children <- function(height, weight, gender){
   #equations from Ogiu et al. 1997
@@ -320,7 +314,9 @@ liver_mass_children <- function(height, weight, gender){
 #' Predict lung mass for children
 #' 
 #' For individuals under 18, predict the liver mass from height, weight, and
-#' gender, using equations from Ogiu et al. 1997
+#' gender, using equations from 
+#' \insertCite{ogiu1997statistical;textual}{httk} (\doi{10.1097/00004032-199703000-00004}).
+#' See also \insertCite{price2003modeling;textual}{httk} (\doi{10.1080/10408440390242324}).
 #' 
 #' @param height Vector of heights in cm.
 #' @param weight Vector of weights in kg.
@@ -328,18 +324,14 @@ liver_mass_children <- function(height, weight, gender){
 #' @return A vector of lung masses in kg.
 #'
 #' @references 
-#' Ogiu, Nobuko, et al. "A statistical analysis of the internal 
-#' organ weights of normal Japanese people." Health physics 72.3 (1997): 368-383.
-#'
-#' Price, Paul S., et al. "Modeling interindividual variation in physiological 
-#' factors used in PBPK models of humans." Critical reviews in toxicology 33.5 
-#' (2003): 469-503.
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 lung_mass_children <- function(height, weight, gender){
   #equations from Ogiu et al. 1997
@@ -367,8 +359,8 @@ lung_mass_children <- function(height, weight, gender){
 #' Predict pancreas mass for children
 #' 
 #' For individuals under 18, predict the pancreas mass from height, weight, and
-#' gender, using equations from Ogiu et al.
-#' 
+#' gender, using equations from
+#' \insertCite{ogiu1997statistical;textual}{httk} (\doi{10.1097/00004032-199703000-00004}).
 #' 
 #' @param height Vector of heights in cm.
 #' @param weight Vector of weights in kg.
@@ -376,14 +368,14 @@ lung_mass_children <- function(height, weight, gender){
 #' @return A vector of pancreas masses in kg.
 #'
 #' @references
-#' Ogiu, Nobuko, et al. "A statistical analysis of the internal 
-#' organ weights of normal Japanese people." Health physics 72.3 (1997): 368-383.
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 pancreas_mass_children <- function(height, weight, gender){
   
@@ -404,22 +396,23 @@ pancreas_mass_children <- function(height, weight, gender){
 
 #' Predict skin mass
 #' 
-#' Using equation from Bosgra et al. 2012, predict skin mass from body surface
+#' Using equation from \insertCite{bosgra2012improved;textual}{httk} 
+#' (\doi{10.3109/10408444.2012.709225}), predict skin mass from body surface
 #' area.
 #' 
 #' @param BSA Vector of body surface areas in cm^2.
 #'
 #' @return Vector of skin masses in kg.
 #'
-#' @references Bosgra, Sieto, et al. "An improved model to predict 
-#' physiologically based model parameters and their inter-individual variability 
-#' from anthropometry." Critical reviews in toxicology 42.9 (2012): 751-767.
+#' @references 
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 skin_mass_bosgra <- function(BSA){
   wskin <- exp(1.64*(BSA/100^2)-1.93)
@@ -430,25 +423,25 @@ skin_mass_bosgra <- function(BSA){
 #' Predict spleen mass for children
 #' 
 #' For individuals under 18, predict the spleen mass from height, weight, and
-#' gender, using equations from Ogiu et al. (1997)
+#' gender, using equations from 
+#' \insertCite{ogiu1997statistical;textual}{httk} 
+#' (\doi{10.1097/00004032-199703000-00004}).
+#' See also \insertCite{price2003modeling;textual}{httk} 
+#' (\doi{10.1080/10408440390242324}).
 #' 
 #' @param height Vector of heights in cm.
 #' @param weight Vector of weights in kg.
 #' @param gender Vector of genders (either 'Male' or 'Female').
 #'
 #' @references
-#' Ogiu, Nobuko, et al. "A statistical analysis of the internal 
-#' organ weights of normal Japanese people." Health physics 72.3 (1997): 368-383.
-#'
-#' Price, Paul S., et al. "Modeling interindividual variation in physiological 
-#' factors used in PBPK models of humans." Critical reviews in toxicology 33.5 
-#' (2003): 469-503.
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 #' @return A vector of spleen masses in kg.
 spleen_mass_children <- function(height, weight, gender){
@@ -471,7 +464,8 @@ spleen_mass_children <- function(height, weight, gender){
 #' Predict skeletal muscle mass for children
 #' 
 #' For individuals under age 18, predict skeletal muscle mass from gender and
-#' age, using a nonlinear equation from Webber and Barr (2012)
+#' age, using a nonlinear equation from 
+#' \insertCite{webber2012age;textual}{httk} (\doi{10.1007/s13539-011-0042-6}).
 #' 
 #' @param gender Vector of genders (either 'Male' or 'Female').
 #' @param age_years Vector of ages in years.
@@ -479,15 +473,14 @@ spleen_mass_children <- function(height, weight, gender){
 #' @return Vector of skeletal muscle masses in kg.
 #'
 #' @references
-#' Webber, Colin E., and Ronald D. Barr. "Age-and gender-dependent values of 
-#' skeletal muscle mass in healthy children and adolescents." Journal of 
-#' cachexia, sarcopenia and muscle 3.1 (2012): 25-29.
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 skeletal_muscle_mass_children <- function(gender, age_years){
   #Equation from Webber and Barr (2012)
@@ -517,7 +510,7 @@ skeletal_muscle_mass_children <- function(gender, age_years){
 #' 
 #' For individuals over age 18, use allometrically-scaled muscle mass with an
 #' age-based scaling factor, to account for loss of muscle mass with age
-#' (Janssen et al. 2000). For individuals under age 18, use
+#' \insertCite{janssen2000skeletal}{httk}. For individuals under age 18, use
 #' \code{\link{skeletal_muscle_mass_children}}.
 #' 
 #' @param smm Vector of allometrically-scaled skeletal muscle masses.
@@ -528,14 +521,14 @@ skeletal_muscle_mass_children <- function(gender, age_years){
 #' @seealso \code{\link{skeletal_muscle_mass_children}}
 #'
 #' @references
-#' Janssen, Ian, et al. "Skeletal muscle mass and distribution in 468 men and
-#' women aged 18-88 yer." Journal of Applied Physiology 89.1 (2000): 81-88
+#' \insertAllCited{}
 #'
 #' \insertRef{ring2017identifying}{httk}
 #'
 #' @author Caroline Ring
 #'
-#' @keywords httk-pop
+#' @concept httk-pop
+#' @concept physiological parameters
 #'
 skeletal_muscle_mass <- function(smm, age_years, height, gender){
   #Age-related decrease in skeletal muscle mass
@@ -562,6 +555,3 @@ skeletal_muscle_mass <- function(smm, age_years, height, gender){
                                                              age_years<=18])
   return(smm)
 }
-
-
-

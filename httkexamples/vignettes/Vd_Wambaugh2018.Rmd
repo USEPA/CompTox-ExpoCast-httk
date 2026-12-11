@@ -50,7 +50,8 @@ on human health risks.
 
 ## HTTK Version
 
-This vignette was created with **httk** v1.8. Although we attempt to maintain 
+This vignette was created with **httk** v1.8 and has been updated to work
+with **httk** v3.0.1. Although we attempt to maintain 
 backward compatibility, if you encounter issues with the latest release of 
 **httk**
 and cannot easily address the changes, historical versions of httk are 
@@ -63,6 +64,7 @@ Each bit of code that follows is known as a "chunk". We start by telling
 **knitr** how we want our chunks to look.
 ```{r knitrPrep, include=FALSE, eval = TRUE}
 knitr::opts_chunk$set(collapse = TRUE, comment = '#>', fig.width=5, fig.height=3)
+options(rmarkdown.html_vignette.check_title = FALSE)
 ```
 
 ### Clear the memory
@@ -103,6 +105,7 @@ library(scales)
 library(ggplot2)
 library(data.table)
 library(httk)
+library(dplyr)
 library(RColorBrewer)
 library(grid)
 library(gplots)
@@ -644,18 +647,28 @@ rownames(physprop.matrix) <- httk::chem.invivo.PK.aggregate.data$DTXSID
 rnames <- NULL
 for (this.chem in rownames(physprop.matrix))
 { 
-  this.subset <- subset(chem.physical_and_invitro.data,DTXSID==this.chem) 
-  if (dim(this.subset)[1]>0)
+  if (this.chem %in% chem.physical_and_invitro.data$chemicals$DTXSID)
   {
-    physprop.matrix[this.chem,"MW"] <- this.subset$MW
-    physprop.matrix[this.chem,"logP"] <- this.subset$logP
-    physprop.matrix[this.chem,"logWSol"] <- this.subset$logWSol
+    this.mw <- try(get_physchem_param("MW",dtxsid=this.chem), silent=TRUE)
+    if (!inherits(this.mw,"try-error")) physprop.matrix[this.chem,"MW"] <- this.mw
+    this.logp <- try(get_physchem_param("logP",dtxsid=this.chem), silent=TRUE)
+    if (!inherits(this.logp,"try-error")) physprop.matrix[this.chem,"logP"] <- this.logp
+    this.logwsol <- try(get_physchem_param("logWSol",dtxsid=this.chem), silent=TRUE)
+    if (!inherits(this.logwsol,"try-error")) physprop.matrix[this.chem,"logWSol"] <- this.logwsol
     out <- calc_ionization(dtxsid=this.chem,pH=7.4)
     physprop.matrix[this.chem,"Neutral.pH74"] <- out$fraction_neutral
     physprop.matrix[this.chem,"Positive.pH74"] <- out$fraction_positive
     physprop.matrix[this.chem,"Negative.pH74"] <- out$fraction_negative
-    physprop.matrix[this.chem,"Clint"] <- strsplit(this.subset$Human.Clint,",")[[1]][1]
-    physprop.matrix[this.chem,"Fup"] <- strsplit(this.subset$Human.Funbound.plasma,",")[[1]][1]
+    this.clint <- try(suppressWarnings(
+      get_invitroPK_param("Clint",species="Human",dtxsid=this.chem)),
+      silent=TRUE)
+    if (!inherits(this.clint,"try-error"))
+      physprop.matrix[this.chem,"Clint"] <- strsplit(as.character(this.clint),",")[[1]][1]
+    this.fup <- try(suppressWarnings(
+      get_invitroPK_param("Funbound.plasma",species="Human",dtxsid=this.chem)),
+      silent=TRUE)
+    if (!inherits(this.fup,"try-error"))
+      physprop.matrix[this.chem,"Fup"] <- strsplit(as.character(this.fup),",")[[1]][1]
   }
 }
 
@@ -669,7 +682,7 @@ for (this.col in colnames(physprop.matrix)[regexpr("log",colnames(physprop.matri
 physprop.matrix <- apply(physprop.matrix,2,function(x) (x-mean(x,na.rm=TRUE))/sd(x,na.rm=TRUE))
 ```
 
-```{r PlotFigure3, eval = execute.vignette}
+```{r PlotFigure3, eval = execute.vignette, fig.width=8, fig.height=10}
 main_title="in vivo Toxicokinetic Parameters"
 heatmap.2(physprop.matrix, 
           hclustfun=myclust,
@@ -692,13 +705,20 @@ We recreate it from the httk object chem.invivo.PK.aggregate.data:
 ```{r Make FitData, eval = execute.vignette}
 # Use joint analysis data from both labs:
 FitData <- httk::chem.invivo.PK.aggregate.data
-FitData$Compound <- unlist(sapply(FitData$DTXSID,
-                                  function(x) 
-                                    ifelse(x%in%chem.physical_and_invitro.data$DTXSID,
-                                           chem.physical_and_invitro.data[
-                                      chem.physical_and_invitro.data$DTXSID==x,
-                                      "Compound"],
-                                      NA)))
+# chem.invivo.PK.aggregate.data now names the CAS column "CASRN":
+FitData$CAS <- FitData$CASRN
+# Build a DTXSID -> Compound name lookup from the chemicals and synonyms tables:
+dtxsid.to.compound <- chem.physical_and_invitro.data$chemicals %>%
+  dplyr::select(chem_id, DTXSID) %>%
+  dplyr::left_join(
+    chem.physical_and_invitro.data$synonyms %>%
+      dplyr::group_by(chem_id_fk) %>%
+      dplyr::slice(1) %>%
+      dplyr::ungroup() %>%
+      dplyr::select(chem_id = chem_id_fk, Compound = synonym_formal),
+    by = "chem_id")
+FitData$Compound <- dtxsid.to.compound$Compound[
+  match(FitData$DTXSID, dtxsid.to.compound$DTXSID)]
 FitData$Source <- NA
 
 FitData <- subset(FitData,Compound!="Bensulide"|Source=="Wambaugh et al. (2018), NHEERL/RTI")
@@ -714,9 +734,13 @@ FitData[sapply(FitData$CAS,is.pharma),"Chemical"] <- "Pharmaceutical"
 Comparison of measured volumes of distribution (Vd) with predictions based upon in vitro data and in silico methods (Pearce, et al., 2017a;  Schmitt, 2008). The solid line in each panel indicates the identity line (1:1, perfect predictions). Chemicals can be identified by their chemical abbreviation given in Table 1.
 ```{r fig4, eval = execute.vignette}
 # Get rid of chemicals with Fup < LOD:
-FitData.Fup <- subset(FitData,
-                      !(CAS %in% subset(chem.physical_and_invitro.data,
-                                      Human.Funbound.plasma==0)$CAS))
+zero.fup.cas <- chem.physical_and_invitro.data$invitrotk %>%
+  dplyr::filter(parameter=="Funbound.plasma", species=="Human",
+                suppressWarnings(as.numeric(value))==0) %>%
+  dplyr::left_join(chem.physical_and_invitro.data$chemicals,
+                    by=c("chem_id_fk"="chem_id")) %>%
+  dplyr::pull(CASRN)
+FitData.Fup <- subset(FitData,!(CAS %in% zero.fup.cas))
 
 # Rename some columns to match original data files:
 FitData.Fup$SelectedVdist <- FitData.Fup$Vdist

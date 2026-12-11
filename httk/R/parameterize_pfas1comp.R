@@ -75,6 +75,10 @@
 #'
 #' @param sex Sex of simulated individual ("Male" or "Female")
 #' 
+#' @param default.to.human No in vitro TK parameters are used by this model
+#' so this argument is not used but retained for compatibility with other parameterization
+#' functions.
+#' 
 #' @return 
 #' \item{Vdist}{Volume of distribution, units of L/kg BW.}
 #' \item{plasma.vol}{Volume of the plasma, L/kg BW.}
@@ -99,6 +103,8 @@
 #' @author John Wambaugh 
 #'
 #' @references 
+#' \insertRef{wambaugh2026applying}{httk}
+#' 
 #' \insertRef{dawson2023machine}{httk}
 #' 
 #' \insertRef{pearce2017httk}{httk}
@@ -111,7 +117,12 @@
 #'
 #' \insertRef{poothong2017distribution}{httk}
 #'
-#' @keywords Parameter 1compartment PFAS
+#' @concept model parameterization
+#' @concept 1compartment model
+#' @concept pfas1compartment model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept PFAS
 #'
 #' @seealso \code{\link{solve_1comp}}
 #'
@@ -148,7 +159,8 @@ parameterize_pfas1comp <- function(
                         suppress.messages=FALSE,
                         Caco2.options = list(),
                         class.exclude=TRUE,
-                        physchem.exclude=TRUE
+                        physchem.exclude=TRUE,
+                        default.to.human = NULL
                         )
 {
   #R CMD CHECK throws notes about "no visible binding for global variable", for
@@ -196,6 +208,11 @@ parameterize_pfas1comp <- function(
     stop(paste("Available species are limited to ",
                paste(avail.species,collapse=", ")))
 
+  # We don't use in vitro TK parameters so default.to.human is
+  # meaningless but retained for compatibility
+  if (!is.null(default.to.human))
+    warning("Argument default.to.human is not used in this model and will be ignored.")
+  
 # Check to see if we have a prediction from Dawson et al. (2023):
   this.subset <- subset(httk::dawson2023,
                         tolower(DTXSID)==tolower(dtxsid))

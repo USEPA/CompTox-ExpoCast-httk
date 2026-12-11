@@ -130,7 +130,8 @@ convert_httkpop_* function for the model.}
 parameterization function (that is, parameterize_MODEL) corresponding to
 argument "model". (Defaults to NULL.)}
 
-\item{calc.analytic.css.arg.list}{Additional parameters passed to}
+\item{calc.analytic.css.arg.list}{Additional parameters passed to 
+\code{\link{calc_analytic_css}}.}
 
 \item{Caco2.options}{Arguments describing how to handle Caco2 absorption data
 that are passed to \code{\link{invitro_mc}} and the parameterize_[MODEL] 
@@ -480,5 +481,6 @@ calc_analytic_css(chem.cas="90-43-7",model="pbtk",output.units="mg/L")
 \author{
 Caroline Ring, Robert Pearce, John Wambaugh, Miyuki Breen, and Greg Honda
 }
-\keyword{Monte-Carlo}
-\keyword{steady-state}
+\concept{monte carlo}
+\concept{standard model tools}
+\concept{steady-state concentration}
