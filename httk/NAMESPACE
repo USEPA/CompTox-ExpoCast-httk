@@ -56,6 +56,7 @@ export(export_pbtk_sbml)
 export(get_2023pfasinfo)
 export(get_caco2)
 export(get_chem_id)
+export(get_chem_id_by_synonym)
 export(get_cheminfo)
 export(get_fbio)
 export(get_gfr_category)
@@ -64,16 +65,18 @@ export(get_invitroPK_param)
 export(get_lit_cheminfo)
 export(get_lit_css)
 export(get_lit_oral_equiv)
+export(get_modelinfo)
 export(get_physchem_param)
 export(get_rblood2plasma)
+export(get_synonyms_for_chem)
 export(get_weight_class)
 export(get_wetmore_cheminfo)
 export(get_wetmore_css)
 export(get_wetmore_oral_equiv)
 export(honda.ivive)
-export(httk_chem_subset)
 export(httk_vignettes)
 export(httkpop_biotophys_default)
+export(httkpop_biotophys_pfas)
 export(httkpop_direct_resample)
 export(httkpop_direct_resample_inner)
 export(httkpop_generate)
@@ -108,12 +111,13 @@ export(parameterize_dermal_pbtk)
 export(parameterize_fetal_pbtk)
 export(parameterize_gas_pbtk)
 export(parameterize_kramer)
+export(parameterize_model)
 export(parameterize_pbtk)
 export(parameterize_pfas1comp)
 export(parameterize_schmitt)
 export(parameterize_steadystate)
 export(parameterize_sumclearances)
-export(parameterize_sumclearancespfas)
+export(parameterize_sumclearancesplus)
 export(predict_partitioning_schmitt)
 export(r_left_censored_norm)
 export(reset_httk)
@@ -143,17 +147,23 @@ importFrom(Rdpack,reprompt)
 importFrom(data.table,is.data.table)
 importFrom(deSolve,ode)
 importFrom(dplyr,bind_rows)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,geom_line)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,xlab)
-importFrom(ggplot2,ylab)
-importFrom(msm,ptnorm)
-importFrom(msm,rtnorm)
+importFrom(ggplot2,
+  aes,
+  element_text,
+  geom_line,
+  geom_point,
+  ggplot,
+  theme,
+  xlab,
+  ylab
+)
+importFrom(msm,
+  ptnorm,
+  rtnorm
+)
 importFrom(mvtnorm,rmvnorm)
-importFrom(purrr,compact)
-importFrom(purrr,reduce)
+importFrom(purrr,
+  compact,
+  reduce
+)
 useDynLib(httk)

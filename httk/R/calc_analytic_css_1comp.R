@@ -69,7 +69,8 @@
 #'
 #' @author Robert Pearce and John Wambaugh
 #'
-#' @keywords 1compartment steady-state
+#' @concept steady-state concentration
+#' @concept 1compartment model
 calc_analytic_css_1comp <- function(chem.name=NULL,
                                    chem.cas = NULL,
                                    dtxsid = NULL,

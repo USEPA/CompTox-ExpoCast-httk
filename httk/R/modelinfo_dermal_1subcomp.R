@@ -8,10 +8,13 @@ THIS.MODEL <- "dermal_1subcomp"
 model.list[[THIS.MODEL]]$Description <- "Generic PBTK with 1comp dermal absorption"
 
 # Reference
-model.list[[THIS.MODEL]]$Reference <- "Meade et al. (submitted)"
+model.list[[THIS.MODEL]]$Reference <- "Meade et al. (2026)"
 
 # DOI
-model.list[[THIS.MODEL]]$DOI <- NULL
+model.list[[THIS.MODEL]]$DOI <- "https://doi.org/10.1038/s41370-026-00881-8"
+
+# Dose this model work with Monte Carlo parameter sampling?
+model.list[[THIS.MODEL]]$monte.carlo <- FALSE
 
 #Analytic expression for steady-state plasma concentration.
 #model.list[[THIS.MODEL]]$analytic.css.func <- "calc_analytic_css_dermal_1subcomp" # added by MB 4/8/2020
@@ -420,3 +423,6 @@ model.list[[THIS.MODEL]]$forcings.materials <- list(
 
 # Different systems of equations are better suited to different ODE solvers:
 model.list[[THIS.MODEL]]$default.solver.method <- "lsoda"
+
+# Filter out compounds belonging to select chemical classes
+model.list[[THIS.MODEL]]$chem.class.filt <- c("PFAS")

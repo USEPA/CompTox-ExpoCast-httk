@@ -5,8 +5,8 @@ library(parallel)
 library(data.table)
 library(ggplot2)
 library(scales)
-library (ParallelLogger)
-                                       
+library(pbmcapply)
+
 # Clear the memory:
 rm(list=ls())
 
@@ -49,16 +49,17 @@ SPECIES.LIST <- c("human","rat")
 # For which TK models do we want Css predictions:
 MODELS.LIST <- c("3compartmentss",
                  "PBTK",
-                 "sumclearancespfas",
+                 "sumclearancesplus",
                  "pfas1compartment")
+
 REFERENCE.LIST <- c("https://doi.org/10.1021/acs.estlett.4c00967", # Wambaugh 2025
                     "https://doi.org/10.18637/jss.v079.i04", # Pearce 2017a
-                    "Wambaugh Submitted",
-                    "Wambaugh Submitted")
+                    "https://doi.org/10.1016/j.comtox.2026.100408", # Wambaugh 2026
+                    "https://doi.org/10.1016/j.comtox.2026.100408") # Wambaugh 2026
 names(REFERENCE.LIST) <- MODELS.LIST
 
 # How many processors are available for parallel computing:
-NUM.CPU <- 12
+NUM.CPU <- detectCores() 
              
 # Add the in silico predictions:
 QSPR.LIST <- c("load_dawson2021","load_sipes2017","load_pradeep2020","load_honda2023")
@@ -67,7 +68,6 @@ sapply(QSPR.LIST,function(x) do.call(x,args=list()))
 #
 #
 # END SESSION CONFIGURATION
-
 #
 
 
@@ -84,51 +84,20 @@ write.table(
   
 # Find all the duplicates:
 # First eliminate NA DTXSIDs (can't do logical tests on them)
-chem.physical_and_invitro.data <- subset(chem.physical_and_invitro.data,
-                                         !is.na(DTXSID))
-# Then eliminate NA Clints (can't do logical tests on them)
-chem.physical_and_invitro.data <- subset(chem.physical_and_invitro.data,
-                                         !is.na(Human.Clint))
+chem.physical_and_invitro.data$chemicals <- subset(chem.physical_and_invitro.data$chemicals,
+                                         !is.na(chem.physical_and_invitro.data$chemicals$DTXSID))
 
 # Now check for duplicated DTXSIDs:
-dup.chems <- chem.physical_and_invitro.data$DTXSID[
-  duplicated((chem.physical_and_invitro.data$DTXSID))]
+dup.chems <- chem.physical_and_invitro.data$chemicals$DTXSID[
+  duplicated((chem.physical_and_invitro.data$chemicals$DTXSID))]
 length(dup.chems)
 # Now check for duplicated CASRN and grab the DTXSIDs of any chemicals with
 # duplicated CAS (but unique DTXSIDs):
 dup.chems <- unique(dup.chems,
-                    subset(chem.physical_and_invitro.data, CAS %in%
-                    chem.physical_and_invitro.data$CAS[
-                      duplicated((chem.physical_and_invitro.data$CAS))])$DTXSID)
-length(dup.chems)
-
-# Among the duplicates, try to keep the predictions from Dawson 2021:
-for (this.chem in dup.chems)
-{
-  these.dup.rows <- which(chem.physical_and_invitro.data$DTXSID==this.chem)
-  keep.row <- NULL
-  for(this.row in these.dup.rows)
-    if (regexpr("Dawson",
-                chem.physical_and_invitro.data[this.row,
-                                               "Human.Clint.Reference"])!=-1
-      ) keep.row <- this.row
-  these.dup.rows <- these.dup.rows[these.dup.rows!=keep.row]
-  chem.physical_and_invitro.data <- chem.physical_and_invitro.data[
-    -these.dup.rows,]
-}
-
-# Check to make sure no duplicates left:
-chem.physical_and_invitro.data <- subset(chem.physical_and_invitro.data,
-                                         !is.na(DTXSID))
-dup.chems <- chem.physical_and_invitro.data$DTXSID[
-  duplicated((chem.physical_and_invitro.data$DTXSID))]
-length(dup.chems)
-dup.chems <- unique(dup.chems,
-                    subset(chem.physical_and_invitro.data, CAS %in%
-                    chem.physical_and_invitro.data$CAS[
-                      duplicated((chem.physical_and_invitro.data$CAS))])$DTXSID)
-# This should be true:
-length(dup.chems) == 0
+                    subset(chem.physical_and_invitro.data$chemicals, CASRN %in%
+                    chem.physical_and_invitro.data$chemicals$CASRN[
+                      duplicated((chem.physical_and_invitro.data$chemicals$CASRN))])$DTXSID)
+cat(length(dup.chems), "duplicated DTXSID's in chem.physical_and_invitro.data\n")
 
 # Create one table with all HTTK data to minimize calls to get_cheminfo.
 # Organize HTTK data by species:
@@ -147,7 +116,6 @@ for (this.model in tolower(MODELS.LIST))
           "DTXSID",
           "Clint",
           "Funbound.plasma"),
-        fup.lod.default = 0,
         median.only=TRUE,
         model=this.model,
         species=this.species))
@@ -161,8 +129,7 @@ for (this.species in names(HTTK.data.list))
 }
 
 # temporarily make it run fast:
-#short.list <- ivpkfit$Chemical[1:25]
-#all.ids <- all.ids[all.ids %in% short.list]
+#all.ids <- sample(all.ids, 10)
 
 # We want one parameter per line, but the code is pretty different wrt how we
 # retrieve/calculate these values:
@@ -187,7 +154,8 @@ make.ccd.table <- function(
   all.ids,
   RANDOM.SEED,
   which.quantiles,
-  num.samples
+  num.samples,
+  suppress.messages=FALSE
   ) {
   # Total number of unique chemicals:
   num.chems <- length(all.ids)
@@ -195,10 +163,10 @@ make.ccd.table <- function(
   # Initialize the local (chemical-specific) dashboard table:
   dashboard.table <- NULL
   
-  print(paste(this.id,"-",which(this.id==all.ids),"of",num.chems))
+  if (!suppress.messages) print(paste(this.id,"-",which(this.id==all.ids),"of",num.chems))
   for (this.species in tolower(species.list)) 
   {
-    print(this.species)
+    if (!suppress.messages) print(this.species)
     # To prevent calling get_cheminfo repeatedly, we stored all the chemical
     # data by species in HTTK.data.list:
     if (this.id %in% HTTK.data.list[[this.species]]$DTXSID) 
@@ -228,14 +196,17 @@ make.ccd.table <- function(
                                      default.to.human,
                                      "human",
                                      this.species))
+        this.info <- chem.physical_and_invitro.data$chemicals |>
+          dplyr::filter(DTXSID==this.id) |>
+          dplyr::inner_join(chem.physical_and_invitro.data$invitrotk, c("chem_id" = "chem_id_fk")) |>
+          dplyr::inner_join(chem.physical_and_invitro.data$ref, by=c("ref_id_fk" = "ref_id")) |>
+          dplyr::filter(species==this.species | species=="human")
   # Clint:
         if (this.param == "Clint" & !default.to.human) 
         {
-          clint.ref <- try(subset(chem.physical_and_invitro.data,
-                                  DTXSID==this.id)[,
-            paste(stringr::str_to_title(this.row["Data.Source.Species"]),
-                  "Clint.Reference",
-                  sep=".")])
+          clint.ref <- try(this.info |>
+            dplyr::filter(parameter==this.param) |>
+            dplyr::pull(reference))
           # clint.ref should be a single value, but just in case:
           clint.ref <- clint.ref[1]
           if (is.na(clint.ref) | inherits(clint.ref, "try-error"))
@@ -260,11 +231,9 @@ make.ccd.table <- function(
   # Fup:
         } else if (this.param == "Fup" & !default.to.human) 
         {
-          fup.ref <- try(subset(chem.physical_and_invitro.data,
-                                DTXSID==this.id)[,
-            paste(stringr::str_to_title(this.row["Data.Source.Species"]),
-                  "Funbound.plasma.Reference",
-                  sep=".")])
+          fup.ref <- try(this.info |>
+            dplyr::filter(parameter==this.param) |>
+            dplyr::pull(reference))
           # fup.ref should be a single value, but just in case:
           fup.ref <- fup.ref[1]
           if (is.na(fup.ref) | inherits(fup.ref, "try-error")) {
@@ -366,41 +335,46 @@ make.ccd.table <- function(
   return(dashboard.table)
 }
 
-# Create a multicore cluster:
-cl <- parallel::makeCluster(NUM.CPU)
+# Use forked multicore workers via mclapply instead of PSOCK cluster:
+mc.cores <- max(1, NUM.CPU - 1)
+#mc.cores <- 1
 
-# Load httk on all cores:
-clusterEvalQ(cl, library(httk))
-# Clear memory all cores:
-clusterEvalQ(cl, rm(list=ls()))
-
-# Define the table creator function on all cores:
-clusterExport(cl, "make.ccd.table")
-# Share data with all cores:
-clusterExport(cl, c(
-  "HTTK.data.list",
-  "SPECIES.LIST",
-  "MODELS.LIST",
-  "REFERENCE.LIST",
-  "QSPR.LIST",
-  "param.list",
-  "units.list",
-  "all.ids",
-  "RANDOM.SEED",
-  "WHICH.QUANTILES",
-  "NUM.SAMPLES"))
-# Load QSPR predicitons:
-clusterEvalQ(cl, sapply(QSPR.LIST,function(x) do.call(x,args=list())))
-
-#all.ids <- c("DTXSID0047379",all.ids[1:20])
-# Create a list with one table per chemical:
 cat(paste0("Building the table of HTTK predictions using ",
-           NUM.CPU,
+           mc.cores,
            " cores...\n"))
-dashboard.list <- ParallelLogger::clusterApply(cl,
-                               all.ids,
+if (mc.cores > 1) 
+{
+# Can't using forking with multithreaded datatable:
+  cat("NOTE: Setting data.table threads to 1 for compatibility with forked parallel processing.\n")
+  setDTthreads(1)
+  #output.list <- parallel::mclapply(all.ids,
+  # wrapper package with some interim feedback showing progress:
+  dashboard.list <- pbmcapply::pbmclapply(all.ids,  
+                                function(x)
+                                  try(
+                                    capture.output(
+                                      make.ccd.table(
+                                        this.id=x,
+                                        HTTK.data.list=HTTK.data.list,
+                                        species.list=SPECIES.LIST,
+                                        model.list=MODELS.LIST,
+                                        reference.list=REFERENCE.LIST,
+                                        param.list=param.list,
+                                        units.list=units.list,
+                                        all.ids=all.ids,
+                                        RANDOM.SEED=RANDOM.SEED,
+                                        which.quantiles=WHICH.QUANTILES,
+                                        num.samples=NUM.SAMPLES,
+                                        suppress.messages=TRUE
+                                      ), 
+                                      file="out.txt"),
+                                    silent=TRUE), 
+                                mc.cores = mc.cores)
+} else {
+# Non-parallel version for testing on a single core:
+  dashboard.list <- lapply(all.ids,
                                function(x)
-                                 try(make.ccd.table(
+                                 make.ccd.table(
                                    this.id=x,
                                    HTTK.data.list=HTTK.data.list,
                                    species.list=SPECIES.LIST,
@@ -411,27 +385,11 @@ dashboard.list <- ParallelLogger::clusterApply(cl,
                                    all.ids=all.ids,
                                    RANDOM.SEED=RANDOM.SEED,
                                    which.quantiles=WHICH.QUANTILES,
-                                   num.samples=NUM.SAMPLES
-                                   )))
+                                   num.samples=NUM.SAMPLES,
+                                   suppress.messages=FALSE
+                                   ))
+}
 
-# Non-parallel version for testing on a single core:
-#dashboard.list <- lapply(all.ids,
-#                               function(x)
-#                                 make.ccd.table(
-#                                   this.id=x,
-#                                   HTTK.data.list=HTTK.data.list,
-#                                   species.list=SPECIES.LIST,
-#                                   model.list=MODELS.LIST,
-#                                   reference.list=REFERENCE.LIST,
-#                                   param.list=param.list,
-#                                   units.list=units.list,
-#                                   all.ids=all.ids,
-#                                   RANDOM.SEED=RANDOM.SEED,
-#                                   which.quantiles=WHICH.QUANTILES,
-#                                   num.samples=NUM.SAMPLES
-#                                   ))
-
-stopCluster(cl)
 # Combine all the individual tables into a single table:
 dashboard.table <- rbindlist(dashboard.list)
 

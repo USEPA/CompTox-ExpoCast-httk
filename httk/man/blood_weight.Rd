@@ -17,16 +17,16 @@ A vector of blood masses in kg the same length as \code{BSA} and
 }
 \description{
 Predict blood mass based on body surface area and gender, using equations
-from Bosgra et al. 2012
+from \insertCite{bosgra2012improved;textual}{httk} (\doi{10.3109/10408444.2012.709225}).
 }
 \references{
-Bosgra, Sieto, et al. "An improved model to predict 
-physiologically based model parameters and their inter-individual variability 
-from anthropometry." Critical reviews in toxicology 42.9 (2012): 751-767.
+\insertRef{bosgra2012improved}{httk}
+\insertAllCited{}
 
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

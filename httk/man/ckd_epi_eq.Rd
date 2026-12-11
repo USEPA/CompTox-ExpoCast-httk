@@ -24,14 +24,16 @@ Vector of GFR values in mL/min/1.73m^2.
 Predict GFR from serum creatinine, gender, and age.
 }
 \details{
-From Levey AS, Stevens LA, Schmid CH, Zhang YL, Castro AF, Feldman HI, et al. A new
-equation to estimate glomerular filtration rate. Ann Intern Med 2009;
-150(9):604-612. doi:10.7326/0003-4819-150-9-200905050-00006
+From \insertCite{levey2009new;textual}{httk}
+(\doi{10.7326/0003-4819-150-9-200905050-00006})
 }
 \references{
+\insertAllCited{}
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{model parameterization}
+\concept{physiological parameters}

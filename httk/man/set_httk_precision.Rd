@@ -21,9 +21,10 @@ numeric values
 \description{
 Although the ODE solver and other functions return very precise numbers,
 we cannot (or at least do not spend enough computing time to) be sure of the 
-precioion to an arbitrary level. This function both limits the number of
-signficant figures reported and truncates the numerical precision.
+precision to an arbitrary level. This function both limits the number of
+significant figures reported and truncates the numerical precision.
 }
 \author{
 John Wambaugh
 }
+\keyword{internal}

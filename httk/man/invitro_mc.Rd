@@ -26,7 +26,8 @@ invitro_mc(
   adjusted.Funbound.plasma = TRUE,
   adjusted.Clint = TRUE,
   clint.pvalue.threshold = 0.05,
-  minimum.Funbound.plasma = 1e-04
+  minimum.Funbound.plasma = 1e-04,
+  suppress.messages = FALSE
 )
 }
 \arguments{
@@ -35,7 +36,7 @@ invitro_mc(
 \item{samples}{The number of samples to draw.}
 
 \item{fup.meas.mc}{Logical -- should we perform measurment (uncertainty)
-Monte Carlo for \code{Funbound.plasma} values (Default TRUE). If FALSE, 
+Monte Carlo for \code{Funbound.plasma} values (Default TRUE). If FALSE,
 the user may choose to provide columns for "unadjusted.Funbound.plasma" or
 "fup.mean" from their own methods.}
 
@@ -51,7 +52,7 @@ Monte Carlo for \code{Clint} values (Default TRUE)}
 \item{fup.meas.cv}{Coefficient of variation of distribution of measured
 \code{Funbound.plasma} values.}
 
-\item{clint.meas.cv}{Coefficient of variation of distribution of measured 
+\item{clint.meas.cv}{Coefficient of variation of distribution of measured
 \code{Clint} values.}
 
 \item{fup.pop.cv}{Coefficient of variation of distribution of population
@@ -64,7 +65,7 @@ Monte Carlo for \code{Clint} values (Default TRUE)}
 
 \item{caco2.pop.sd}{Standard deviation of the population level oral absorption - numeric value (Default 0.3).}
 
-\item{Caco2.Fgut}{= TRUE uses Caco2.Pab to calculate 
+\item{Caco2.Fgut}{= TRUE uses Caco2.Pab to calculate
 fgut.oral, otherwise fgut.oral = \code{Fgut}.}
 
 \item{Caco2.Fabs}{= TRUE uses Caco2.Pab to calculate
@@ -93,9 +94,12 @@ binding adjustment for Clint when set to TRUE (Default).}
 vitro clearance assay result has a p-values greater than the threshold are
 set to zero.}
 
-\item{minimum.Funbound.plasma}{Monte Carlo draws less than this value are set 
+\item{minimum.Funbound.plasma}{Monte Carlo draws less than this value are set
 equal to this value (default is 0.0001 -- half the lowest measured Fup in our
 dataset).}
+
+\item{suppress.messages}{Whether or not the output messages are suppressed
+(default FALSE).}
 
 \item{parameters}{A list of chemical-specific model parameters containing at
 least Funbound.plasma, Clint, and Fhep.assay.correction.}
@@ -147,5 +151,5 @@ parameters.dt <- invitro_mc(parameters.dt,samples=100)
 \author{
 Caroline Ring and John Wambaugh
 }
-\keyword{in-vitro}
-\keyword{monte-carlo}
+\concept{in vitro toxicokinetic properties}
+\concept{monte carlo}

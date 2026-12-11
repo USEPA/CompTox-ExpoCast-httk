@@ -54,7 +54,7 @@ intrinsic clearance data, 1 or 10 uM.}
 Equivalent dose in specified units, default of mg/kg BW/day.
 }
 \description{
-This function converts a chemical plasma concetration to an oral equivalent
+This function converts a chemical plasma concentration to an oral equivalent
 dose using the values from the Wetmore et al. (2012) and (2013) publications
 and other literature.
 }
@@ -82,5 +82,4 @@ get_lit_oral_equiv(0.1,chem.cas="34256-82-1",which.quantile=c(0.05,0.5,0.95))
 \author{
 John Wambaugh
 }
-\keyword{Literature}
-\keyword{Monte-Carlo}
+\concept{retrieval of literature HTTK predictions}

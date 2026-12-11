@@ -24,10 +24,16 @@
 #' gswat_n \tab The log10 water solubility at 25C (logWSol) \tab log10 mg/L \cr
 #' }
 #' 
+#' @concept model parameterization
+#' @concept armitage model
+#' @concept in vitro disposition
+#' 
 #' @author Meredith Scherer
 #' 
 #' @references
 #' \insertRef{armitage2014application}{httk}
+#' 
+#' \insertRef{scherer2026characterizing}{httk}
 #' 
 #' @import magrittr
 #'

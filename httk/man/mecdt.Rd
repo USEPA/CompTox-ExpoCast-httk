@@ -41,5 +41,6 @@ cleaned and combined into a single data set.
 \author{
 Caroline Ring
 }
-\keyword{data}
-\keyword{httk-pop}
+\concept{data}
+\concept{httk-pop}
+\keyword{datasets}

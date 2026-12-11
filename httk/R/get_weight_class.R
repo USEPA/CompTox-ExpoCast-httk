@@ -10,13 +10,15 @@
 #'between 25 and 30} \item{Obese}{BMI greater than 30} }
 #'
 #'For children ages 2 years and older, weight classes are defined using
-#'percentiles of sex-specific BMI for age, as follows (Barlow et al., 2007):
+#'percentiles of sex-specific BMI for age, as follows 
+#'\insertCite{barlow2007expert}{httk}:
 #'\describe{ \item{Underweight}{Below 5th percentile BMI for age}
 #'\item{Normal}{5th-85th percentile BMI for age} \item{Overweight}{85th-95th
 #'percentile BMI for age} \item{Obese}{Above 95th percentile BMI for age} }
 #'
 #'For children birth to age 2, weight classes are defined using percentiles of
-#'sex-specific weight-for-length (Grummer-Strawn et al., 2009). Weight above the
+#'sex-specific weight-for-length \insertCite{grummer2010use}{httk}. 
+#'Weight above the
 #'97.7th percentile, or below the 2.3rd percentile, of weight-for-length is
 #'considered potentially indicative of adverse health conditions. Here, weight
 #'below the 2.3rd percentile is categorized as "Underweight" and weight above
@@ -34,22 +36,15 @@
 #'@return A character vector of weight classes. Each element will be one of
 #'  'Underweight', 'Normal', 'Overweight', or 'Obese'.
 #'
-#'@keywords httk-pop
-#'
+#'@concept httk-pop
+#' @concept literature data retrieval
+#' 
 #'@author Caroline Ring
 #'
 #'@references
+#'\insertAllCited{}
 #'
 #'\insertRef{ring2017identifying}{httk}
-#'
-#'Barlow SE. Expert committee recommendations regarding the prevention,
-#'assessment, and treatment of child and adolescent overweight and obesity:
-#'summary report. Pediatrics. 2007;120 Suppl 4. doi:10.1542/peds.2007-2329C
-#'
-#'Grummer-Strawn LM, Reinold C, Krebs NF. Use of World Health Organization and
-#'CDC growth charts for children Aged 0-59 months in the United States. Morb
-#'Mortal Wkly Rep. 2009;59(RR-9).
-#'https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5909a1.htm
 #'
 #'@import stats
 #'@export get_weight_class

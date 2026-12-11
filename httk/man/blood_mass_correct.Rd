@@ -23,16 +23,15 @@ A vector of blood masses in kg.
 }
 \description{
 If blood mass from \code{\link{blood_weight}} is negative or very small,
-then just default to the mean blood mass by age. (Geigy Scientific Tables,
-7th ed.)
+then just default to the mean blood mass by age \insertCite{diem1970scientific}{httk}.
 }
 \references{
-Geigy Pharmaceuticals, "Scientific Tables", 7th Edition, 
-John Wiley and Sons (1970)
+\insertAllCited{}
 
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

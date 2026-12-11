@@ -89,4 +89,6 @@ calc_rblood2plasma(chem.name="Bisphenol A",species="Rat")
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{Parameter}
+\concept{in vitro toxicokinetics}
+\concept{model parameterization}
+\concept{physiological parameters}

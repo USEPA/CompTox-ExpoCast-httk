@@ -13,17 +13,17 @@ skin_mass_bosgra(BSA)
 Vector of skin masses in kg.
 }
 \description{
-Using equation from Bosgra et al. 2012, predict skin mass from body surface
+Using equation from \insertCite{bosgra2012improved;textual}{httk} 
+(\doi{10.3109/10408444.2012.709225}), predict skin mass from body surface
 area.
 }
 \references{
-Bosgra, Sieto, et al. "An improved model to predict 
-physiologically based model parameters and their inter-individual variability 
-from anthropometry." Critical reviews in toxicology 42.9 (2012): 751-767.
+\insertAllCited{}
 
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

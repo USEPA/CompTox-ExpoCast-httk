@@ -2,7 +2,7 @@
 % Please edit documentation in R/calc_half_life.R
 \name{calc_half_life}
 \alias{calc_half_life}
-\title{Calculates the half-life for a one compartment model.}
+\title{Calculate the half-life for a toxicokinetic model}
 \usage{
 calc_half_life(
   chem.cas = NULL,
@@ -10,59 +10,93 @@ calc_half_life(
   dtxsid = NULL,
   parameters = NULL,
   species = "Human",
-  model = "3compartmentss",
-  suppress.messages = TRUE,
+  model = "sumclearances",
+  suppress.messages = FALSE,
+  parameterize.args.list = list(),
   ...
 )
 }
 \arguments{
-\item{chem.cas}{Either the cas number or the chemical name must be specified.}
+\item{chem.cas}{Either the DTXSID, CAS number, or the chemical name must be
+specified.}
 
-\item{chem.name}{Either the chemical name or the cas number must be specified.}
+\item{chem.name}{Either the DTXSID, CAS number, or the chemical name must be
+specified.}
 
-\item{dtxsid}{EPA's 'DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
+\item{dtxsid}{EPA's 'DSSTox Structure ID
+(\url{https://comptox.epa.gov/dashboard})
 the chemical must be identified by either CAS, name, or DTXSIDs}
 
-\item{parameters}{Chemical parameters from parameterize_steadystate or
-1compartment function, overrides chem.name and chem.cas.}
+\item{parameters}{List of HTTK toxicokinetic model parameters, overrides
+dtxsid, chem.name, and chem.cas.}
 
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
 default "Human").}
 
-\item{model}{The model used to calculate elimination rate (defaults to "3compartmentss")}
+\item{model}{The model used to calculate elimination rate
+(defaults to "sumclearances")}
 
 \item{suppress.messages}{Whether or not the output message is suppressed.}
 
-\item{...}{Additional parameters passed to parameterize function if 
-parameters is NULL.}
+\item{parameterize.args.list}{Additional parameters passed to the model
+parameterization function (other than chemical identifier, `species`,
+and `suppress.messages`)}
+
+\item{...}{Additional parameters passed to
+\code{\link{calc_elimination_rate}}.}
 }
 \value{
 \item{Half life}{Units of h.}
 }
 \description{
-This function calculates the half life from the three compartment
-steady state model where elimination is entirely due to metabolism by the
-liver and glomerular filtration in the kidneys.
+This function calculates the whole model chemical elimination half life.
+Half life is calculated using the elimination
+rate from \code{\link{calc_elimination_rate}}:
+\ifelse{html}{\out{t<sub>1/2</sub> = ln(2) / k<sub>elim</sub}}{\deqn{t_{1/2} = ln(2) / k_{elim}}}
 }
 \details{
-Half life is calculated by dividing the natural-log of 2 by the elimination
-rate from the one compartment model.
+Half-life is calculated using the total clearance
+(from \code{\link{calc_total_clearance}} based on the analytic steady-state
+concentration (see \code{\link{calc_analytic_css}}), therefore this function
+only works for models with an analytic steady-state solution
+(see \code{\link{list_models}}). Further, a total volume of distribution
+must be calculable for half-life to be estimated from clearance
+(see \code{\link{calc_vdist}}).
 }
 \examples{
-calc_half_life(chem.name="Bisphenol A")
+calc_half_life(chem.cas="80-05-7")
 \donttest{
+calc_half_life(chem.name="bisphenola",model="1compartment")
+
+calc_half_life(chem.name="Ibuprofen")
+
+calc_half_life(chem.name="bisphenola")
+
+calc_half_life(chem.name="bisphenola",species="monkey",
+  parameterize.args.list=list(default.to.human=TRUE))
+
+calc_half_life(dtxsid="DTXSID7040150",model="pfas1compartment")
+
+calc_half_life(dtxsid="DTXSID7040150",model="pfas1compartment",species="Rat")
+
+calc_half_life(dtxsid="DTXSID7040150",model="pfas1compartment",species="mouse")
+
+calc_half_life(dtxsid="DTXSID7040150",model="pfas1compartment",species="monkey")
+
 calc_half_life(chem.name="Bisphenol A",species="Rat")
 
 calc_half_life(chem.cas="80-05-7")
 
 # Volatiles are outside the domain of default model:
 try(calc_half_life(
-     chem.name="toluene"))
+     chem.name="toluene",
+     model="3compartmentss"))
 
 # We can turn off physchem checking:
 calc_half_life(
      chem.name="toluene",
-     physchem.exclude=FALSE)
+     model="3compartmentss",
+     parameterize.args.list=list(physchem.exclude=FALSE))
 
 # Or use an appropriate model for volatiles:
 calc_half_life(
@@ -78,7 +112,7 @@ try(calc_half_life(
 calc_half_life(
   dtxsid="DTXSID8031865",
   model="sumclearances",
-  class.exclude=FALSE,
+  parameterize.args.list=list(class.exclude=FALSE),
   suppress.messages=TRUE)
 
 # For a metabolized compound, non-restrictive clearance should be faster:
@@ -94,23 +128,30 @@ h2 <- calc_half_life(
 # Check that h2 < h1:
 if (!(h2 < h1)) stop("h2 not less than h1")
 
-# Change species: 
+# Change species:
 calc_half_life(
   dtxsid="DTXSID8031865",
   species="rat",
   model="sumclearances",
   default.to.human=TRUE,
-  class.exclude=FALSE,
-  physchem.exclude=FALSE,
+  parameterize.args.list=list(class.exclude=FALSE),
   suppress.messages=TRUE)
 }
 
 }
 \seealso{
 \code{\link{calc_elimination_rate}}
+
+\code{\link{calc_total_clearance}}
+
+\code{\link{calc_analytic_css}}
+
+\code{\link{calc_vdist}}
+
+\code{\link{list_models}}
 }
 \author{
-Sarah E. Davidson
+Sarah E. Davidson and John Wambaugh
 }
-\keyword{1compartment}
-\keyword{Parameter}
+\concept{basic toxicokinetic parameters}
+\concept{standard model tools}

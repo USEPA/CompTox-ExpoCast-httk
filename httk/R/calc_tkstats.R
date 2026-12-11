@@ -67,8 +67,10 @@
 #' 
 #' @author Robert Pearce and John Wambaugh 
 #' 
-#' @keywords Solve Statistics
-#' 
+#' @concept model solver
+#' @concept toxicokinetic summary statistics
+#' @concept standard model tools
+#'  
 #' @examples
 #' 
 #' calc_tkstats(chem.name='Bisphenol-A',days=100,stats='mean',model='3compartment')
@@ -366,7 +368,9 @@ calc_tkstats <-function(
 #'
 #' @author Robert Pearce and John Wambaugh 
 #'
-#' @keywords Solve Statistics
+#' @concept model solver
+#' @concept toxicokinetic summary statistics
+#' @concept standard model tools
 #' 
 #' @export calc_stats
 calc_stats <-function(

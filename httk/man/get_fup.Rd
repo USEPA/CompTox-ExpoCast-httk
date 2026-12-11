@@ -25,7 +25,7 @@ parameters is not specified then the chemical must be identified by either
 CAS, name, or DTXISD}
 
 \item{dtxsid}{EPA's DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
- -- if parameters is not specified then the chemical must be identified by 
+ -- if parameters is not specified then the chemical must be identified by
 either CAS, name, or DTXSIDs}
 
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
@@ -50,10 +50,10 @@ list containing:
 }
 \description{
 This function retrieves the chemical- and species-specific fraction
-unbound in plasma (\ifelse{html}{\out{f<sub>up</sub>}}{\eqn{f_{up}}}) 
-from \code{\link{chem.physical_and_invitro.data}}. 
-If that parameter is described by a distribution (that is, a median, 
-lower-, and upper-95th percentile separated by commas) this 
+unbound in plasma (\ifelse{html}{\out{f<sub>up</sub>}}{\eqn{f_{up}}})
+from \code{\link{chem.physical_and_invitro.data}}.
+If that parameter is described by a distribution (that is, a median,
+lower-, and upper-95th percentile separated by commas) this
 function splits those quantiles into separate values.
 }
 \seealso{
@@ -62,5 +62,6 @@ function splits those quantiles into separate values.
 \author{
 John Wambaugh
 }
-\keyword{Parameter}
-\keyword{in-vitro}
+\concept{in vitro toxicokinetic properties}
+\concept{literature data retrieval}
+\concept{model parameterization}

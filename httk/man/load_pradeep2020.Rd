@@ -7,13 +7,14 @@
 load_pradeep2020(
   overwrite = FALSE,
   chem_include = NULL,
-  target.env = .GlobalEnv
+  target.env = .GlobalEnv,
+  suppress.messages = FALSE
 )
 }
 \arguments{
 \item{overwrite}{Only matters if load.image=FALSE. If overwrite=TRUE then
 existing data in chem.physical_and_invitro.data will be replaced by any
-predictions in Pradeep et al. (2020) that is for the same chemical and
+predictions in \insertCite{pradeep2020chemstr}{httk} that is for the same chemical and
 property. If overwrite=FALSE (DEFAULT) then new data for the same chemical
 and property are ignored.  Funbound.plasma values of 0 (below limit of
 detection) are overwritten either way.}
@@ -24,6 +25,8 @@ loaded. (Default is `NULL`.)}
 
 \item{target.env}{The environment where the new
 \code{\link{chem.physical_and_invitro.data}} is loaded. Defaults to global environment.}
+
+\item{suppress.messages}{Logical. If TRUE, messages about the loading process are not printed to the console. Default is FALSE.}
 }
 \value{
 \item{data.frame}{An updated version of
@@ -35,7 +38,7 @@ This function returns an updated version of
 that includes quantitative 
 structure-property relationship (QSPR) predictions from
 Support Vector Machine and Random Forest 
-models developed and presented in Pradeep et al. 2020, included in
+models developed and presented in \insertCite{pradeep2020chemstr}{httk}, included in
 \code{\link{pradeep2020}}.
 }
 \details{
@@ -75,7 +78,19 @@ num.chems == length(get_cheminfo())
 # Demonstrate loading data for specific chemicals:
 #
 # Find chemicals with a clint and no fup:
-subset(chem.physical_and_invitro.data,!is.na(Human.Clint) & Human.Funbound.plasma==0)$CAS
+library(dplyr)
+library(magrittr)
+chem.physical_and_invitro.data$invitrotk \%>\%
+  # Organize by chemical:
+  dplyr::group_by(chem_id_fk) \%>\%
+  # Focus on human data:
+  dplyr::filter(species == "Human") \%>\%
+  # Check for chemicals with a Clint but no Funbound.plasma:
+  dplyr::filter(any(parameter == "Clint") & !any(parameter == "Funbound.plasma")) \%>\%
+  # Get the chemical CASRN:
+  dplyr::left_join(chem.physical_and_invitro.data$chemicals, 
+    by=c("chem_id_fk"="chem_id")) \%>\%
+  dplyr::pull(CASRN)
 chem1 <- "101-05-3"
 chem2 <- "2971-36-0"
 # Take a look at what parameterize_steadystate gives (working from a default fup of 0.005):
@@ -128,7 +143,7 @@ a2[["Funbound.plasma"]] != a10[["Funbound.plasma"]]
 
 }
 \references{
-\insertRef{pradeep2020chemstr}{httk}
+\insertAllCited{}
 }
 \seealso{
 \code{\link{reset_httk}}

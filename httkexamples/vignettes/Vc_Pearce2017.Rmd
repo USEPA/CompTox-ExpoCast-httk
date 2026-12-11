@@ -59,7 +59,13 @@ predictions in humans and rats.
 ## HTTK Version
 
 This vignette was created with **httk** v1.6. It was updated to httk v2.2.3 in
-April of 2023. Although we attempt to maintain 
+April of 2023, and to httk v3.0.0+ subsequently. Starting with v3.0.0, the
+core chemical data table \code{chem.physical_and_invitro.data} was refactored
+from a single wide table into five normalized tables ("chemicals",
+"synonyms", "chemprop", "refs", and "invitrotk") joined by internal chemical
+IDs; code that directly accessed \code{chem.physical_and_invitro.data}
+columns (e.g. logMA, Human.Rblood2plasma) was updated to instead filter and
+join across these normalized tables. Although we attempt to maintain 
 backward compatibility, if you encounter issues with the latest release of 
 **httk**
 and cannot easily address the changes, historical versions of httk are 
@@ -71,6 +77,7 @@ Each bit of code that follows is known as a "chunk". We start by telling
 **knitr** how we want our chunks to look.
 ```{r knitrPrep, include=FALSE, eval = TRUE}
 knitr::opts_chunk$set(echo = TRUE, fig.width=5, fig.height=4)
+options(rmarkdown.html_vignette.check_title = FALSE)
 ```
 
 ### Clear the memory
@@ -78,6 +85,10 @@ It is a bad idea to let variables and other information from previous R
 sessions float around, so we first remove everything in the R memory.
 ```{r clear_memory, eval = TRUE}
 rm(list=ls()) 
+# Folder where all files written by this vignette are saved, defaulting to a
+# session temp directory so the vignette does not write into the user's
+# working directory.
+OUTPUT.FOLDER <- tempdir()
 ```
 
 ### eval = execute.vignette
@@ -137,7 +148,17 @@ pc.data <- subset(pc.data,fu != 0 & Exp_PC != 0 & Tissue %in% c("Adipose","Bone"
     '57562-99-9','59-99-4','2955-38-6','155-97-5','41903-57-5','58-55-9','77-32-7','59-05-2','60-54-8'))
 cas.list <- get_cheminfo(model='schmitt',species='rat',suppress.messages=TRUE)
 cas.list <-  cas.list[cas.list %in% pc.data[,'CAS']]
-ma.data.list <- subset(chem.physical_and_invitro.data,!is.na(logMA))[,'CAS']
+# httk v3.0.0+: chem.physical_and_invitro.data is now a list of five
+# normalized tables ("chemicals", "synonyms", "chemprop", "refs",
+# "invitrotk") rather than one wide table, so logMA must be pulled from
+# "chemprop" and joined back to "chemicals" to get the CAS numbers. Note
+# some rows store a literal "NaN" string (not NA) for missing logMA values,
+# so both must be excluded to match the original !is.na(logMA) filter.
+ma.chem_ids <- dplyr::filter(chem.physical_and_invitro.data$chemprop,
+                             property == "logMA",
+                             !is.na(value), value != "NaN")
+ma.data.list <- dplyr::filter(chem.physical_and_invitro.data$chemicals,
+                              chem_id %in% ma.chem_ids$chem_id_fk)[['CASRN']]
 for(this.cas in cas.list){
   parameters <- parameterize_schmitt(
     chem.cas=this.cas,
@@ -321,7 +342,7 @@ knitr::kable(regressions, caption = "Table 1: The regressions for each tissue, a
 predicted Kp")
 
 write.table(regressions,
-            file=paste0("Pearce2017PCCalibration=",Sys.Date(),".txt"),
+            file=file.path(OUTPUT.FOLDER, paste0("Pearce2017PCCalibration=",Sys.Date(),".txt")),
             sep="/t",
             row.names=FALSE)
 ```
@@ -502,7 +523,20 @@ values.
 A censored regressions is performed, and predictions are plotted against errors.
 
 ```{r bloodtoplasmaevaluation, eval=execute.vignette}
-rb2p.data <- subset(chem.physical_and_invitro.data,!is.na(Human.Rblood2plasma))
+# httk v3.0.0+: Human.Rblood2plasma now lives in the "invitrotk" table
+# (parameter == "Rblood2plasma", species == "Human"), joined back to
+# "chemicals" to recover CAS numbers.
+rb2p.chem_ids <- dplyr::filter(chem.physical_and_invitro.data$invitrotk,
+                               parameter == "Rblood2plasma",
+                               species == "Human",
+                               !is.na(value))
+rb2p.data <- dplyr::filter(chem.physical_and_invitro.data$chemicals,
+                           chem_id %in% rb2p.chem_ids$chem_id_fk)
+names(rb2p.data)[names(rb2p.data) == "CASRN"] <- "CAS"
+# Convert from tibble to plain data.frame: tibble's `[` does not drop to a
+# bare vector like a classic data.frame's does, which breaks the
+# single-bracket CAS subsetting used below.
+rb2p.data <- as.data.frame(rb2p.data)
 measured.rb2p <- NULL
 measured.krbc <- NULL
 predicted.rb2p <- NULL
@@ -586,9 +620,14 @@ Lastly, we make the heatmap.
 ```{r summarytable, eval=execute.vignette}
 heatmap.table <- NULL
 for(this.cas in get_cheminfo(model='schmitt')){
-    parms <- parameterize_schmitt(
+    # A handful of chemicals have a non-numeric Funbound.plasma value (e.g.
+    # "No analytical method") that get_cheminfo(model='schmitt') does not
+    # filter out (the schmitt model does not require Funbound.plasma), so
+    # parameterize_schmitt() can fail for them; skip those chemicals.
+    parms <- try(parameterize_schmitt(
       chem.cas=this.cas,
-      suppress.messages = TRUE)
+      suppress.messages = TRUE), silent = TRUE)
+    if (inherits(parms, "try-error")) next
     pcs <- predict_partitioning_schmitt(
       parameters=parms, 
       suppress.messages = TRUE)

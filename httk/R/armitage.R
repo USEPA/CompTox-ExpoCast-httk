@@ -39,6 +39,8 @@
 #' \insertRef{armitage2014application}{httk} 
 #'
 #' @import magrittr
+#' 
+#' @concept in vitro distribution
 #'
 #' @export armitage_estimate_sarea
 armitage_estimate_sarea <- function(tcdata = NA, # optionally supply columns v_working,sarea, option.bottom, and option.plastic
@@ -146,15 +148,18 @@ armitage_estimate_sarea <- function(tcdata = NA, # optionally supply columns v_w
 
 #' Armitage In Vitro Distribution Model
 #' 
-#' 
-#' Evaluate the Armitage model for chemical distributon \emph{in vitro}. Takes input
-#' as data table or vectors of values. Outputs a data table. Updates over
-#' the model published in Armitage et al. (2014) include binding to plastic walls
+#' Evaluate the \insertCite{armitage2014application}{httk} model for 
+#' chemical distributon \emph{in vitro}. Takes input
+#' as data table or vectors of values. Outputs a data table. Updates to the original
+#' the model, made to be somewhat consistent with \insertCite{armitage2021update}{httk}, 
+#' include binding to plastic walls
 #' and lipid and protein compartments in cells.
 #' 
 #' @param chem.name A single or vector of name(s)) of desired chemical(s).
+#' 
 #' @param chem.cas A single or vector of Chemical Abstracts Service Registry 
 #' Number(s) (CAS-RN) of desired chemical(s).
+#' 
 #' @param dtxsid A single or vector ofEPA's DSSTox Structure ID(s) 
 #' (\url{https://comptox.epa.gov/dashboard})  
 #' 
@@ -346,11 +351,16 @@ armitage_estimate_sarea <- function(tcdata = NA, # optionally supply columns v_w
 #' @author Greg Honda, Meredith Scherer adapted from code by James Armitage, Jon Arnot
 #'
 #' @references
-#' \insertRef{armitage2014application}{httk}
+#' \insertAllCited{}
 #' 
 #' \insertRef{honda2019using}{httk} 
+#' 
+#' \insertRef{scherer2026characterizing}{httk} 
 #'
 #' @import magrittr
+#'
+#' @concept in vitro distribution
+#' @concept armitage model
 #'
 #' @examples 
 #'
@@ -394,7 +404,8 @@ armitage_estimate_sarea <- function(tcdata = NA, # optionally supply columns v_w
 #'   logWSol="logWSol",
 #'   MP="MP"),
 #'   species="Human",
-#'   reference="CompTox Dashboard 31921")
+#'   reference="CompTox Dashboard 31921",
+#' overwrite=TRUE)
 #' 
 #' # Run the Armitage et al. (2014) model:
 #' out <- armitage_eval(

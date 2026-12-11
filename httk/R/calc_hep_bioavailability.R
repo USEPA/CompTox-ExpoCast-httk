@@ -34,15 +34,16 @@
 #'
 #' @param suppress.messages Whether or not to suppress the output message.
 #'
-#'@return A data.table whose columns are the parameters of the HTTK model
+#' @return A data.table whose columns are the parameters of the HTTK model
 #'  specified in \code{model}.
 #'
 #' @author John Wambaugh
 #'
-#'@references 
+#' @references 
 #' \insertRef{rowland1973clearance}{httk}
 #' 
-#' @keywords physiology 
+#' @concept model parameterization
+#' @concept oral bioavailability 
 #'
 #' @import utils
 #'                                                                 

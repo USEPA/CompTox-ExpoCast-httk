@@ -126,5 +126,5 @@ and dose rate has  units of mg/kg/day.
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{pbtk}
-\keyword{steady-state}
+\concept{pbtk model}
+\concept{steady-state concentration}

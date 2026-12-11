@@ -16,10 +16,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: John Wambaugh \email{wambaugh.research@gmail.com} (\href{https://orcid.org/0000-0002-4024-534X}{ORCID})
+\strong{Maintainer}: John Wambaugh \email{John.Wambaugh@UL.org} (\href{https://orcid.org/0000-0002-4024-534X}{ORCID})
 
 Authors:
 \itemize{
+  \item John Wambaugh \email{John.Wambaugh@UL.org} (\href{https://orcid.org/0000-0002-4024-534X}{ORCID})
   \item Sarah Davidson-Fritz \email{davidsonfritz.sarah@epa.gov} (\href{https://orcid.org/0000-0002-2891-9380}{ORCID})
   \item Robert Pearce (\href{https://orcid.org/0000-0003-3168-4049}{ORCID})
   \item Caroline Ring \email{Ring.Caroline@epa.gov} (\href{https://orcid.org/0000-0002-0463-1251}{ORCID})

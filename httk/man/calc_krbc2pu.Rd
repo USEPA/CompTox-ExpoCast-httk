@@ -48,4 +48,5 @@ coefficient that would be consistent with that observation.
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{Parameter}
+\concept{model parameterization}
+\concept{tissue partition coefficients}

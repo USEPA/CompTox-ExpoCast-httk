@@ -6,6 +6,8 @@
 #' 
 #' @param names.only If true, only return the model names
 #' 
+#' @concept standard model tools
+#' 
 #' @export list_models
 list_models <- function(names.only=FALSE)
 {

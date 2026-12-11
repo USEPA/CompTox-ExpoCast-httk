@@ -146,7 +146,11 @@
 #' @references 
 #' \insertRef{truong2025fullpregnancy}{httk}
 #'
-#' @keywords Solve
+#' @concept model solvers
+#' @concept 1tri_pbtk model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept gestational
 #'
 #' @seealso \code{\link{solve_model}}
 #'

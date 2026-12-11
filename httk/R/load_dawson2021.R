@@ -4,7 +4,7 @@
 #' \code{\link{chem.physical_and_invitro.data}}
 #' that includes Clint and Fup predictions from the Random Forest quantitative 
 #' structure-property relationship (QSPR) models developed and
-#' presented in Dawson et al. 2021, included in table \code{\link{dawson2021}}.
+#' presented in \insertCite{dawson2021qsar}{httk}, included in table \code{\link{dawson2021}}.
 #' 
 #' Because Clint and Fup are the only measurements required for many HTTK models,
 #' changing the number of chemicals for which a value is available will change 
@@ -15,7 +15,7 @@
 #' 
 #' @param overwrite Only matters if load.image=FALSE. If overwrite=TRUE then
 #' existing data in chem.physical_and_invitro.data will be replaced by any
-#' predictions in Dawson et al. (2021) that is for the same chemical and
+#' predictions in \insertCite{dawson2021qsar}{httk}, that is for the same chemical and
 #' property. If overwrite=FALSE (DEFAULT) then new data for the same chemical
 #' and property are ignored.  Funbound.plasma values of 0 (below limit of
 #' detection) are overwritten either way.
@@ -31,6 +31,8 @@
 #' @param target.env The environment where the new
 #' \code{\link{chem.physical_and_invitro.data}} is loaded. Defaults to global environment.
 #' 
+#' @param suppress.messages Logical. If TRUE, messages about the loading process are not printed to the console. Default is FALSE.
+#' 
 #' @return \item{data.frame}{An updated version of
 #' \code{\link{chem.physical_and_invitro.data}}.}
 #' 
@@ -40,7 +42,7 @@
 #' @seealso \code{\link{get_cheminfo}}
 #' 
 #' @references
-#' \insertRef{dawson2021qsar}{httk}
+#' \insertAllCited{}
 #' 
 #' @examples
 #' 
@@ -70,7 +72,19 @@
 #' # Demonstrate loading data for specific chemicals:
 #' #
 #' # Find chemicals with a clint and no fup:
-#' subset(chem.physical_and_invitro.data,!is.na(Human.Clint) & Human.Funbound.plasma==0)$CAS
+#' library(dplyr)
+#' library(magrittr)
+#' chem.physical_and_invitro.data$invitrotk %>%
+#'   # Organize by chemical:
+#'   dplyr::group_by(chem_id_fk) %>%
+#'   # Focus on human data:
+#'   dplyr::filter(species == "Human") %>%
+#'   # Check for chemicals with a Clint but no Funbound.plasma:
+#'   dplyr::filter(any(parameter == "Clint") & !any(parameter == "Funbound.plasma")) %>%
+#'   # Get the chemical CASRN:
+#'   dplyr::left_join(chem.physical_and_invitro.data$chemicals, 
+#'     by=c("chem_id_fk"="chem_id")) %>%
+#'   dplyr::pull(CASRN)
 #' chem1 <- "32598-13-3"
 #' chem2 <- "2971-36-0"
 #' # Take a look at what parameterize_steadystate gives (working from a default fup of 0.005):
@@ -128,7 +142,8 @@ load_dawson2021 <- function(
     overwrite=FALSE,
     exclude_oad=TRUE,
     chem_include = NULL,
-    target.env=.GlobalEnv)
+    target.env=.GlobalEnv,
+    suppress.messages=FALSE)
 {
   #R CMD CHECK throws notes about "no visible binding for global variable", for
   #each time a data.table column name is used without quotes. To appease R CMD
@@ -139,31 +154,41 @@ load_dawson2021 <- function(
   `QSAR_Clint` <- `QSAR_Fup` <- NULL
   #End R CMD CHECK appeasement.
 
-  cat(paste("Chemicals outside the applicabilty domain are",
-            ifelse(exclude_oad,""," not"),
-            " excluded when predictions were loaded.\n",sep=""))
+  if (!suppress.messages) 
+  {
+    cat("Loading CLint and Fup predictions from Dawson et al. (2021) QSPRs...\n")
+    cat(paste("Chemicals outside the applicabilty domain will",
+              ifelse(exclude_oad,""," not"),
+              " be excluded when predictions are loaded.\n",sep=""))
+  }
   if(exclude_oad){
     tmp_dawson2021 <- httk::dawson2021 %>%
       dplyr::filter(`Clint QSAR AD Outlier`==0) %>%
       dplyr::filter(`Fup QSAR AD Outlier`==0) %>% 
       dplyr::select(`CASRN`,`QSAR_Clint`,`QSAR_Fup`) %>%
       as.data.frame()
-  }else{
+    if (!suppress.messages) cat(paste(nrow(httk::dawson2021) - nrow(tmp_dawson2021),
+              "chemicals excluded.\n"))
+  } else {
     tmp_dawson2021 <- httk::dawson2021 %>%
       dplyr::select(`CASRN`,`QSAR_Clint`,`QSAR_Fup`) %>% 
       as.data.frame()
   }
   # check whether there is any information on specific chemicals to include
-  if(!is.null(chem_include)){
+  if(!is.null(chem_include))
+  {
     tmp_dawson2021 <- httk_chem_subset(tmp_dawson2021,chem_include = chem_include)
   }
   
-  cat(paste("Loading CLint and Fup predictions from Dawson et al. (2021) for",
-            dim(tmp_dawson2021)[1],"chemicals.\n"))
-  cat(paste("Existing data are",
-            ifelse(overwrite,""," not"),
-            " being overwritten.\n",sep=""))
-  cat("Please wait...\n")
+  if (!suppress.messages)
+  {
+    cat(paste("Loading predictions for",
+              dim(tmp_dawson2021)[1],"chemicals.\n"))
+    cat(paste("Existing data are",
+              ifelse(overwrite,""," not"),
+              " being overwritten.\n",sep=""))
+    cat("Please wait...\n")
+  }
   assign("chem.physical_and_invitro.data", 
          add_chemtable(tmp_dawson2021,
                        current.table=chem.physical_and_invitro.data,
@@ -171,9 +196,10 @@ load_dawson2021 <- function(
                          CAS='CASRN',
                          Funbound.plasma = 'QSAR_Fup',
                          Clint = 'QSAR_Clint'),
-                       reference = 'Dawson 2021', 
+                       reference = 'Dawson 2021 QSPR', 
                        species= 'Human', 
                        overwrite=overwrite,
+                       type="predicted",
                        suppress.messages=TRUE),
          envir=target.env)
-}
+  }

@@ -23,4 +23,5 @@ Predict brain mass from gender and age.
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

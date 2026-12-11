@@ -24,14 +24,16 @@ In general GFR > 60 is considered normal
 GFR < 15 is considered kidney failure
 }
 \details{
-These values can also be used for children 2 years old and greater (see PEDIATRICS IN
-REVIEW Vol. 29 No. 10 October 1, 2008 pp. 335-341 (doi:
-10.1542/pir.29-10-335))
+These values can also be used for children 2 years old and greater 
+(see \insertCite{whyte2008chronic;textual}{httk} 
+(\doi{10.1542/pir.29-10-335})).
 }
 \references{
+\insertAllCited{}
+
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}

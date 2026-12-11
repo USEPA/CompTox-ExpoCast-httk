@@ -80,5 +80,4 @@ get_lit_oral_equiv(0.1,chem.cas="34256-82-1",which.quantile=c(0.05,0.5,0.95))
 \author{
 John Wambaugh
 }
-\keyword{Literature}
-\keyword{Monte-Carlo}
+\concept{retrieval of literature HTTK predictions}

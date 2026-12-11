@@ -32,10 +32,10 @@
 #' 
 #' @param pH pH where ionization is evaluated.
 #' 
-#' @param pKa_Donor Compound H dissociation equilibirum constant(s).
+#' @param pKa_Donor Compound H dissociation equilibrium constant(s).
 #' Overwrites chem.name and chem.cas.
 #' 
-#' @param pKa_Accept Compound H association equilibirum constant(s).
+#' @param pKa_Accept Compound H association equilibrium constant(s).
 #' Overwrites chem.name and chem.cas.
 #' 
 #' @return Distribution coefficient (numeric)
@@ -49,7 +49,9 @@
 #'
 #' \insertRef{strope2018high}{httk}
 #'
-#' @keywords Parameter
+#' @concept model parameterization
+#' @concept chemical ionization
+#' @concept physico-chemical properties
 #' 
 #' @seealso \code{\link{calc_ionization}}
 #' 
@@ -256,7 +258,8 @@ calc_dow <- function(Pow=NULL,
 #'
 #' \insertRef{strope2018high}{httk}
 #'
-#' @keywords Parameter
+#' @concept model parameterization
+#' @concept chemical ionization
 #' 
 #' @examples
 #'

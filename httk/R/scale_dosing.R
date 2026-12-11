@@ -13,19 +13,26 @@
 #' columns or rows named "time" and "dose" containing the time and amount,
 #' in mg/kg BW, of each dose. The minimal usage case involves all entries but
 #' "initial.dose" set to NULL in value.
+#' 
 #' @param parameters  Chemical parameters from parameterize_pbtk function,
 #' overrides chem.name and chem.cas.
+#' 
 #' @param route String specification of route of exposure for simulation:
 #' "oral", "iv", "inhalation", ...
+#' 
 #' @param input.units Units of the dose values being scaled. (Default is NULL.) 
 #' Currently supported units "mg/L", "ug/L","ug/mL", "uM", "umol/L", "ug/dL",
+#' 
 #' "ug/g", "nmol/L", "nM", and "ppmw" (supported input.units subject to change).
 #' @param output.units Desired units (either "mg/L", "mg", "umol", or default
 #' "uM").
+#' 
 #' @param vol Volume for the target tissue of interest.
 #' NOTE: Volume should not be in units of per BW, i.e. "kg".
+#' 
 #' @param state Chemical state of matter (gas or default liquid).
 #' 
+#' @concept dosing
 #' 
 #' @return
 #' A list of numeric values for doses converted to output.units, potentially
@@ -37,7 +44,7 @@
 #'
 #' @author John Wambaugh and Sarah E. Davidson
 #'
-#' @keywords Dynamic
+#' @keywords internal
 scale_dosing <- function(
   dosing,
   parameters,                   

@@ -21,6 +21,12 @@ model.list[[THIS.MODEL]]$monte.carlo <- TRUE
 # Analytic expression for steady-state plasma concentration.
 model.list[[THIS.MODEL]]$analytic.css.func <- "calc_analytic_css_1comp"
 
+# This is an empirical (not physiologically-based) model whose analytic Css
+# calculation genuinely requires Vdist (unlike PBTK-style models, where
+# Vdist is only included for calculating elimination rate/half-life
+# elsewhere and is not needed for the Css calculation itself):
+model.list[[THIS.MODEL]]$empirical <- TRUE
+
 # When calculating steady-state, which compartment do we test? 
 # ("C" is preprended):
 model.list[[THIS.MODEL]]$steady.state.compartment <- "compartment"

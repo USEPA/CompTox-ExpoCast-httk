@@ -26,18 +26,18 @@ calc_analytic_css(
 )
 }
 \arguments{
-\item{chem.name}{Either the chemical name, CAS number, or the parameters must 
+\item{chem.name}{Either the chemical name, CAS number, or the parameters must
 be specified.}
 
-\item{chem.cas}{Either the chemical name, CAS number, or the parameters must 
+\item{chem.cas}{Either the chemical name, CAS number, or the parameters must
 be specified.}
 
 \item{dtxsid}{EPA's DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
 the chemical must be identified by either CAS, name, or DTXSIDs}
 
-\item{parameters}{Chemical parameters from parameterize_pbtk (for model = 
-'pbtk'), parameterize_3comp (for model = '3compartment), 
-parameterize_1comp(for model = '1compartment') or parameterize_steadystate 
+\item{parameters}{Chemical parameters from parameterize_pbtk (for model =
+'pbtk'), parameterize_3comp (for model = '3compartment),
+parameterize_1comp(for model = '1compartment') or parameterize_steadystate
 (for model = '3compartmentss'), overrides chem.name and chem.cas.}
 
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
@@ -52,20 +52,20 @@ default "Human").}
 \item{route}{Route of exposure (either "oral", "iv", or "inhalation"
 default "oral").}
 
-\item{output.units}{Units for returned concentrations, defaults to uM 
+\item{output.units}{Units for returned concentrations, defaults to uM
 (specify units = "uM") but can also be mg/L.}
 
-\item{model}{Model used in calculation,'gas_pbtk' for the gas pbtk model, 
+\item{model}{Model used in calculation,'gas_pbtk' for the gas pbtk model,
 'pbtk' for the multiple compartment model,
-'3compartment' for the three compartment model, '3compartmentss' for 
-the three compartment steady state model, and '1compartment' for one 
+'3compartment' for the three compartment model, '3compartmentss' for
+the three compartment steady state model, and '1compartment' for one
 compartment model.}
 
-\item{concentration}{Desired concentration type: 'blood','tissue', or default 
+\item{concentration}{Desired concentration type: 'blood','tissue', or default
 'plasma'. In the case that the concentration is for plasma, selecting "blood"
 will use the blood:plasma ratio to estimate blood concentration. In the case
-that the argument 'tissue' specifies a particular tissue of the body, 
-concentration defaults to 'tissue' -- that is, the concentration in the 
+that the argument 'tissue' specifies a particular tissue of the body,
+concentration defaults to 'tissue' -- that is, the concentration in the
 If cocentration is set to 'blood' or 'plasma' and 'tissue' specifies a
 specific tissue then the value returned is for the plasma or blood in that
 specific tissue.}
@@ -76,50 +76,50 @@ specific tissue.}
 typically gives whole body plasma concentration.}
 
 \item{bioactive.free.invivo}{If FALSE (default), then the total concentration is treated
-as bioactive in vivo. If TRUE, the the unbound (free) plasma concentration is treated as 
+as bioactive in vivo. If TRUE, the the unbound (free) plasma concentration is treated as
 bioactive in vivo. Only works with tissue = NULL in current implementation.}
 
-\item{IVIVE}{Honda et al. (2019) identified four plausible sets of 
-assumptions for \emph{in vitro-in vivo} extrapolation (IVIVE) assumptions. 
-Argument may be set to "Honda1" through "Honda4". If used, this function 
-overwrites the tissue, restrictive.clearance, and bioactive.free.invivo arguments. 
+\item{IVIVE}{Honda et al. (2019) identified four plausible sets of
+assumptions for \emph{in vitro-in vivo} extrapolation (IVIVE) assumptions.
+Argument may be set to "Honda1" through "Honda4". If used, this function
+overwrites the tissue, restrictive.clearance, and bioactive.free.invivo arguments.
 See Details below for more information.}
 
 \item{parameterize.args.list}{List of arguments passed to model's associated
-parameterization function, including default.to.human, 
-adjusted.Funbound.plasma, regression, and minimum.Funbound.plasma. The 
+parameterization function, including default.to.human,
+adjusted.Funbound.plasma, regression, and minimum.Funbound.plasma. The
 default.to.human argument substitutes missing animal values with human values
-if true, adjusted.Funbound.plasma returns adjusted Funbound.plasma when set 
-to TRUE along with parition coefficients calculated with this value, 
+if true, adjusted.Funbound.plasma returns adjusted Funbound.plasma when set
+to TRUE along with parition coefficients calculated with this value,
 regression indicates whether or not to use the regressions in calculating
 partition coefficients, and minimum.Funbound.plasma is the value to which
 Monte Carlo draws less than this value are set (default is 0.0001 -- half
 the lowest measured Fup in our dataset).}
 
-\item{...}{Additional parameters passed to parameterize function if 
+\item{...}{Additional parameters passed to parameterize function if
 parameters is NULL.}
 
-\item{parameterize.args}{Additional parameters passed to parameterize function if 
+\item{parameterize.args}{Additional parameters passed to parameterize function if
 parameters is NULL.}
 }
 \value{
 Steady state plasma concentration in specified units
 }
 \description{
-This function calculates the analytic steady state plasma or venous blood 
-concentrations as a result of infusion dosing for the three compartment and 
+This function calculates the analytic steady state plasma or venous blood
+concentrations as a result of infusion dosing for the three compartment and
 multiple compartment PBTK models.
 }
 \details{
-Concentrations are calculated for the specifed model with constant 
-oral infusion dosing.  All tissues other than gut, liver, and lung are the 
-product of the steady state plasma concentration and the tissue to plasma 
-partition coefficient. 
+Concentrations are calculated for the specifed model with constant
+oral infusion dosing.  All tissues other than gut, liver, and lung are the
+product of the steady state plasma concentration and the tissue to plasma
+partition coefficient.
 
-Only four sets of IVIVE assumptions that performed well in Honda et al. 
+Only four sets of IVIVE assumptions that performed well in Honda et al.
 (2019) are currently included in \code{\link{honda.ivive}}:
-"Honda1" through "Honda4". The use of max (peak) 
-concentration can not be currently be calculated with \code{\link{calc_analytic_css}}. 
+"Honda1" through "Honda4". The use of max (peak)
+concentration can not be currently be calculated with \code{\link{calc_analytic_css}}.
 The httk default settings correspond to "Honda3":
 
 \tabular{lrrrrr}{
@@ -130,10 +130,10 @@ Honda3 \tab Veinous \tab Restrictive \tab Total \tab Mean Conc. In Vivo \tab Nom
 Honda4 \tab Target Tissue \tab Non-restrictive \tab Total \tab Mean Conc. In Vivo \tab Nominal Conc. In Vitro \cr
 }
 
-"Honda1" uses plasma concentration, restrictive clearance, and treats the 
-unbound invivo concentration as bioactive. For IVIVE, any input nominal 
-concentration in vitro should be converted to cfree.invitro using 
-\code{\link{armitage_eval}}, otherwise performance will be the same as 
+"Honda1" uses plasma concentration, restrictive clearance, and treats the
+unbound invivo concentration as bioactive. For IVIVE, any input nominal
+concentration in vitro should be converted to cfree.invitro using
+\code{\link{armitage_eval}}, otherwise performance will be the same as
 "Honda2".
 }
 \examples{
@@ -158,7 +158,7 @@ calc_analytic_css(chem.name="bisphenol a",model="1compartment")
 
 calc_analytic_css(chem.cas="80-05-7",model="3compartmentss")
 
-params <- parameterize_pbtk(chem.cas="80-05-7") 
+params <- parameterize_pbtk(chem.cas="80-05-7")
 
 calc_analytic_css(parameters=params,model="pbtk")
 
@@ -228,5 +228,5 @@ calc_analytic_css(chem.name="bisphenol a",
 \author{
 Robert Pearce, John Wambaugh, Greg Honda, Miyuki Breen
 }
-\keyword{Solve}
-\keyword{steady-state}
+\concept{standard model tools}
+\concept{steady-state concentration}

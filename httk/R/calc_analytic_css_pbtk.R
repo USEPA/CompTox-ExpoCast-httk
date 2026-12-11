@@ -98,7 +98,8 @@
 #' @references 
 #' \insertAllCited{}
 #'
-#' @keywords pbtk steady-state
+#' @concept steady-state concentration
+#' @concept pbtk model
 calc_analytic_css_pbtk <- function(chem.name=NULL,
                                    chem.cas = NULL,
                                    dtxsid = NULL,
@@ -164,10 +165,17 @@ calc_analytic_css_pbtk <- function(chem.name=NULL,
       warning("Argument recalc.blood2plasma=TRUE ignored because parameters is NULL.")
     }
   } else {
-    if (!all(param.names %in% names(parameters)))
+    # Vdist is not actually used in this analytic Css calculation (it is
+    # only included in parameterize_pbtk's output for calculating
+    # elimination rate/half-life elsewhere), so do not require it here.
+    # This keeps calc_analytic_css(model = "pbtk") usable with parameter
+    # sets that were built without Vdist (e.g. hand-assembled parameter
+    # lists, or parameters recalculated from a fitted model's parameters).
+    required.param.names <- param.names[param.names != "Vdist"]
+    if (!all(required.param.names %in% names(parameters)))
     {
       stop(paste("Missing parameters:",
-           paste(param.names[which(!param.names %in% names(parameters))],
+           paste(required.param.names[which(!required.param.names %in% names(parameters))],
              collapse=', '),
            ".  Use parameters from parameterize_pbtk.")) 
     }

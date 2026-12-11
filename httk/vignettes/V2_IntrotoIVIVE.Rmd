@@ -170,7 +170,7 @@ don't want to keep the only copies of your files there.
 ## Installing Necessary Software
 
 * Users will need the freely available R statistical computing language: <https://www.r-project.org/>
-* Users will likely want a development environment like RStudio: <https://posit.co/download/rstudio-desktop/>
+* Users will likely want a development environment like RStudio: <https://docs.posit.co/ide/user/download.html>
 * If you get the message "Error in library(X) : there is no package called 'X'" then you will need to install that package: 
 	From the R command prompt: install.packages("X") 
   Or, if using RStudio, look for 'Install Packages' under the 'Tools' tab.

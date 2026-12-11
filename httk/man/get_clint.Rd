@@ -25,7 +25,7 @@ parameters is not specified then the chemical must be identified by either
 CAS, name, or DTXISD}
 
 \item{dtxsid}{EPA's DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
- -- if parameters is not specified then the chemical must be identified by 
+ -- if parameters is not specified then the chemical must be identified by
 either CAS, name, or DTXSIDs}
 
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
@@ -35,7 +35,7 @@ default "Human").}
 human values if true.}
 
 \item{force.human.clint}{If a non-human species value (matching argument
-species) is available, it is ignored and the human intrinsic clearance is 
+species) is available, it is ignored and the human intrinsic clearance is
 used}
 
 \item{suppress.messages}{Whether or not the output message is suppressed.}
@@ -53,13 +53,13 @@ list containing:
 \description{
 This function retrieves the chemical- and species-specific intinsic
 hepatic clearance (\ifelse{html}{\out{Cl<sub>int</sub>}}{\eqn{Cl_{int}}},
-inits of uL/min/million hepatocytes)  
-from \code{\link{chem.physical_and_invitro.data}}. 
-If that parameter is described by a distribution (that is, a median, 
-lower-, upper-95th percentile and p-value separated by commas) this 
-function splits those quantiles into separate values. Most 
+inits of uL/min/million hepatocytes)
+from \code{\link{chem.physical_and_invitro.data}}.
+If that parameter is described by a distribution (that is, a median,
+lower-, upper-95th percentile and p-value separated by commas) this
+function splits those quantiles into separate values. Most
 \ifelse{html}{\out{Cl<sub>int</sub>}}{\eqn{Cl_{int}}} values have an
-accompanying p-value indicating the probability that no decrease was 
+accompanying p-value indicating the probability that no decrease was
 observed. If the p-values exceeds a threhsold (default 0.05) the clearance is
 set to zero (no clearance). Some values extracted from the literature do not
 have a p-value.
@@ -70,5 +70,6 @@ have a p-value.
 \author{
 John Wambaugh
 }
-\keyword{Parameter}
-\keyword{in-vitro}
+\concept{in vitro toxicokinetic properties}
+\concept{literature data retrieval}
+\concept{model parameterization}

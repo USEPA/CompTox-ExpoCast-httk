@@ -48,7 +48,7 @@ be specified.}
 the chemical must be identified by either CAS, name, or DTXSIDs}
 
 \item{times}{Optional time sequence for specified number of days.  Dosing
-sequence begins at the beginning of times.}
+sequence begins at the beginning of times. Units of days.}
 
 \item{parameters}{Chemical parameters from parameterize_pbtk function,
 overrides chem.name and chem.cas.}
@@ -290,5 +290,7 @@ head(solve_pbtk(parameters=parameterize_pbtk(chem.cas="80-05-7"),days=1))
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{Solve}
-\keyword{pbtk}
+\concept{intravenous route}
+\concept{model solvers}
+\concept{oral route}
+\concept{pbtk model}

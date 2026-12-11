@@ -2,59 +2,84 @@
 % Please edit documentation in R/calc_total_clearance.R
 \name{calc_total_clearance}
 \alias{calc_total_clearance}
-\title{Calculate the total plasma clearance.}
+\title{Calculate the total plasma clearance}
 \usage{
 calc_total_clearance(
   chem.cas = NULL,
   chem.name = NULL,
   dtxsid = NULL,
   parameters = NULL,
-  model = "3compartmentss",
+  model = "sumclearances",
   suppress.messages = FALSE,
   species = "Human",
+  parameterize.args.list = list(),
   ...
 )
 }
 \arguments{
-\item{chem.cas}{Either the chemical name, CAS number, or the parameters must
-be specified.}
+\item{chem.cas}{Either the DTXSID, CAS number, or the chemical name must be
+specified.}
 
-\item{chem.name}{Either the chemical name, CAS number, or the parameters
-must be specified.}
+\item{chem.name}{Either the DTXSID, CAS number, or the chemical name must be
+specified.}
 
-\item{dtxsid}{EPA's 'DSSTox Structure ID (https://comptox.epa.gov/dashboard)
+\item{dtxsid}{EPA's 'DSSTox Structure ID
+(\url{https://comptox.epa.gov/dashboard})
 the chemical must be identified by either CAS, name, or DTXSIDs}
 
-\item{parameters}{Chemical parameters from parameterize_steadystate
-function, overrides chem.name and chem.cas.}
+\item{parameters}{List of HTTK toxicokinetic model parameters, overrides
+dtxsid, chem.name, and chem.cas.}
 
-\item{model}{The model used to calculate total clearance (defaults to "3compartmentss")}
+\item{model}{The model used to calculate total clearance
+(defaults to "sumclearances")}
 
 \item{suppress.messages}{Whether or not the output message is suppressed.}
 
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
 default "Human").}
 
-\item{...}{Additional parameters passed to parameterize function if 
-parameters is NULL.}
+\item{parameterize.args.list}{Additional parameters passed to the model
+parameterization function (other than chemical identifier, `species`,
+and `suppress.messages`)}
+
+\item{...}{Additional parameters passed to both
+\code{\link{calc_analytic_css}} and \code{\link{calc_fbio.oral}}.}
 }
 \value{
 \item{Total Clearance}{Units of L/h/kg BW.}
 }
 \description{
-This function calculates the total clearance rate for a one compartment model
-for plasma
-where clearance is entirely due to metablism by the liver and glomerular
-filtration in the kidneys, identical to clearance of three compartment
-steady state model.
+This function calculates the total clearance rate using the oral analytic
+solution for the steady state plasma concentration (see
+\code{\link{calc_analytic_css}}) adjusted for oral
+bioavailability (see \code{\link{calc_fbio.oral}}):
+\ifelse{html}{\out{Cl<sub>tot</sub> = F<sub>bio</sub> / C<sub>ss</sub}}{\deqn{Cl_{tot} = F_{bio} / C_{ss}}}
+}
+\details{
+\code{\link{calc_fbio.oral}} is only called if the parameters
+"Fabsgut" and "hepatic.bioavailability" are not available in the parameter
+list for the selected model.
 }
 \examples{
+calc_total_clearance(chem.name="Ibuprofen")
+\donttest{
+calc_total_clearance(chem.name="bisphenola")
 
-calc_total_clearance(chem.name="Ibuprofen") 
+calc_total_clearance(chem.name="bisphenola",species="monkey",
+  parameterize.args.list=list(default.to.human=TRUE))
 
+calc_total_clearance(dtxsid="DTXSID7040150",model="pfas1compartment")
+
+calc_total_clearance(dtxsid="DTXSID7040150",model="pfas1compartment",species="Rat")
+
+calc_total_clearance(dtxsid="DTXSID7040150",model="pfas1compartment",species="mouse")
+
+calc_total_clearance(dtxsid="DTXSID7040150",model="pfas1compartment",species="monkey")
+}
 }
 \author{
 John Wambaugh
 }
-\keyword{1compartment}
-\keyword{Parameter}
+\concept{basic toxicokinetic parameters}
+\concept{physiological parameters}
+\concept{standard model tools}

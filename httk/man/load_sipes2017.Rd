@@ -4,12 +4,17 @@
 \alias{load_sipes2017}
 \title{Load CLint and Fup QSPR predictions from Sipes et al 2017.}
 \usage{
-load_sipes2017(overwrite = FALSE, chem_include = NULL, target.env = .GlobalEnv)
+load_sipes2017(
+  overwrite = FALSE,
+  chem_include = NULL,
+  target.env = .GlobalEnv,
+  suppress.messages = FALSE
+)
 }
 \arguments{
 \item{overwrite}{Only matters if load.image=FALSE. If overwrite=TRUE then
 existing data in chem.physical_and_invitro.data will be replaced by any
-predictions in Sipes et al. (2017) that is for the same chemical and
+predictions in \insertCite{sipes2017intuitive}{httk} that is for the same chemical and
 property. If overwrite=FALSE (DEFAULT) then new data for the same chemical
 and property are ignored. Funbound.plasma values of 0 (below limit of
 detection) are overwritten either way.}
@@ -20,24 +25,26 @@ loaded. (Default is `NULL`.)}
 
 \item{target.env}{The environment where the new
 \code{\link{chem.physical_and_invitro.data}} is loaded. Defaults to global environment.}
+
+\item{suppress.messages}{Logical. If TRUE, messages about the loading process are not printed to the console. Default is FALSE.}
 }
 \value{
 \item{data.frame}{An updated version of
 \code{\link{chem.physical_and_invitro.data}}.}
 }
 \description{
-This function returns an updated version of 
+This function returns an updated version of
 \code{\link{chem.physical_and_invitro.data}}
-that includes quantitative 
-structure-property relationship (QSPR) predictions from Simulations Plus' 
-ADMET predictor as 
-used in Sipes et al. 2017, included in \code{\link{sipes2017}}.
+that includes quantitative
+structure-property relationship (QSPR) predictions from Simulations Plus'
+ADMET predictor as
+used in \insertCite{sipes2017intuitive}{httk}, included in \code{\link{sipes2017}}.
 }
 \details{
 Because Clint and Fup are the only measurements required for many HTTK models,
-changing the number of chemicals for which a value is available will change 
+changing the number of chemicals for which a value is available will change
 the number of chemicals which are listed with the \code{\link{get_cheminfo}}
-command. Use the command \code{\link{reset_httk}} to return to the initial 
+command. Use the command \code{\link{reset_httk}} to return to the initial
 (measured only) \code{\link{chem.physical_and_invitro.data}} (for all
 parameters).
 }
@@ -48,16 +55,16 @@ parameters).
 num.chems <- length(get_cheminfo())
 print(num.chems)
 
-# For chemicals with Sipes et al. (2017) Clint and Fup QSPR predictions, 
-# add them to our chemical information wherever measured values are 
+# For chemicals with Sipes et al. (2017) Clint and Fup QSPR predictions,
+# add them to our chemical information wherever measured values are
 # unavailable:
 load_sipes2017()
 
-# Here's a chemical we didn't have before (this one is a good test since the 
+# Here's a chemical we didn't have before (this one is a good test since the
 # logP is nearly 10 and it probably wouldn't work in vitro):
 calc_css(chem.cas="26040-51-7")
 
-# Let's see how many chemicals we have now with the Sipes et al. (2017) 
+# Let's see how many chemicals we have now with the Sipes et al. (2017)
 # predictions data loaded:
 length(get_cheminfo())
 
@@ -70,7 +77,19 @@ num.chems == length(get_cheminfo())
 # Demonstrate loading data for specific chemicals:
 #
 # Find chemicals with a clint and no fup:
-subset(chem.physical_and_invitro.data,!is.na(Human.Clint) & Human.Funbound.plasma==0)$CAS
+library(dplyr)
+library(magrittr)
+chem.physical_and_invitro.data$invitrotk \%>\%
+  # Organize by chemical:
+  dplyr::group_by(chem_id_fk) \%>\%
+  # Focus on human data:
+  dplyr::filter(species == "Human") \%>\%
+  # Check for chemicals with a Clint but no Funbound.plasma:
+  dplyr::filter(any(parameter == "Clint") & !any(parameter == "Funbound.plasma")) \%>\%
+  # Get the chemical CASRN:
+  dplyr::left_join(chem.physical_and_invitro.data$chemicals,
+    by=c("chem_id_fk"="chem_id")) \%>\%
+  dplyr::pull(CASRN)
 chem1 <- "101-05-3"
 chem2 <- "2971-36-0"
 # Take a look at what parameterize_steadystate gives (working from a default fup of 0.005):
@@ -119,13 +138,11 @@ a1[["Clint"]] != a9[["Clint"]]
 a1[["Funbound.plasma"]] != a9[["Funbound.plasma"]]
 a2[["Clint"]] != a10[["Clint"]]
 a2[["Funbound.plasma"]] != a10[["Funbound.plasma"]]
-}                        
+}
 
 }
 \references{
-Sipes, Nisha S., et al. "An intuitive approach for predicting
-potential human health risk with the Tox21 10k library." Environmental
-Science & Technology 51.18 (2017): 10786-10796.
+\insertAllCited{}
 }
 \seealso{
 \code{\link{reset_httk}}

@@ -184,7 +184,7 @@ list(overwrite.invivo = TRUE`.
 
 \donttest{
 NSAMP <- 50
-chemname="Abamectin"
+chemname="Bisphenol A"
 times<- c(0,0.25,0.5,0.75,1,1.5,2,2.5,3,4,5)
 age.ranges <- seq(6,80,by=10)
 forward <- NULL
@@ -213,6 +213,6 @@ lapply(calc_mc_tk(chem.cas="80-05-7",samples=NSAMP),function(x) x[-2,])
 \author{
 John Wambaugh
 }
-\keyword{Monte-Carlo}
-\keyword{dynamic}
-\keyword{simulation}
+\concept{model solver}
+\concept{monte carlo}
+\concept{standard model tools}

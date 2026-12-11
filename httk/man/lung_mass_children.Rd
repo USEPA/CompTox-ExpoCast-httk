@@ -18,19 +18,17 @@ A vector of lung masses in kg.
 }
 \description{
 For individuals under 18, predict the liver mass from height, weight, and
-gender, using equations from Ogiu et al. 1997
+gender, using equations from 
+\insertCite{ogiu1997statistical;textual}{httk} (\doi{10.1097/00004032-199703000-00004}).
+See also \insertCite{price2003modeling;textual}{httk} (\doi{10.1080/10408440390242324}).
 }
 \references{
-Ogiu, Nobuko, et al. "A statistical analysis of the internal 
-organ weights of normal Japanese people." Health physics 72.3 (1997): 368-383.
-
-Price, Paul S., et al. "Modeling interindividual variation in physiological 
-factors used in PBPK models of humans." Critical reviews in toxicology 33.5 
-(2003): 469-503.
+\insertAllCited{}
 
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

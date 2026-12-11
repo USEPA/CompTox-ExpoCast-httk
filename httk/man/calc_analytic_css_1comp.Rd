@@ -97,5 +97,5 @@ concentrations as a result of infusion dosing.
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{1compartment}
-\keyword{steady-state}
+\concept{1compartment model}
+\concept{steady-state concentration}

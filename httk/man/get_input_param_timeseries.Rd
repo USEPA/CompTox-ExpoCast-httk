@@ -15,16 +15,17 @@ get_input_param_timeseries(
   days = 10,
   ref.params = NULL,
   bandwidth = 12,
-  get.median.param.vals = FALSE
+  get.median.param.vals = FALSE,
+  suppress.messages = FALSE
 )
 }
 \arguments{
 \item{model}{The name of a model which can accept timeseries as forcing functions.}
 
-\item{chem.cas}{Chemical Abstract Services Registry Number (CAS-RN) -- the 
+\item{chem.cas}{Chemical Abstract Services Registry Number (CAS-RN) -- the
 chemical must be identified by either CAS, name, or DTXISD}
 
-\item{chem.name}{Chemical name (spaces and capitalization ignored) --  the 
+\item{chem.name}{Chemical name (spaces and capitalization ignored) --  the
 chemical must be identified by either CAS, name, or DTXISD}
 
 \item{dtxsid}{EPA's 'DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
@@ -35,12 +36,12 @@ All compiled parameters should be present. The output of the parameterize_<model
 function is appropriate for \code{initial.params}.}
 
 \item{initial.percentiles}{If \code{initial.params} are not provided, \code{initial.percentiles}
-will designate a starting value for each parameter according to the corresponding 
-percentile within the NHANES population. Values should be between zero and one. If 
+will designate a starting value for each parameter according to the corresponding
+percentile within the NHANES population. Values should be between zero and one. If
 neither \code{initial.params} nor \code{initial.percentiles} are provided, the initial
 value for the parameter is taken to be the median of the population value.}
 
-\item{start.age}{The age in months of the individual at the beginning of the simulation. 
+\item{start.age}{The age in months of the individual at the beginning of the simulation.
 Used for determining the percentile score of the initial parameter values when producing
 the timeseries determining parameter changes.}
 
@@ -56,21 +57,23 @@ when calculating non-parametric regressions.}
 
 \item{get.median.param.vals}{Return, instead of the timeseries, the median values
 for the dynamic model parameters at the given start age.}
+
+\item{suppress.messages}{Whether or not the output messages are suppressed.}
 }
 \value{
 A list of two-column matrices indexed by names of compiled parameters for
-the designated model. The first column contains a list of times (in days) and the 
+the designated model. The first column contains a list of times (in days) and the
 second the total change in that parameter from the initial value.
 }
 \description{
 The \code{deSolve} package uses timeseries as forcing functions. In lieu of hard-
 coding time evolution of parameters into a model, these timeseries may be used
 to change the value of parameters in time. The function \code{get_input_parm_timeseries}
-queries a virutal population and non-parametrically produces timeseries that 
+queries a virutal population and non-parametrically produces timeseries that
 preserve the percentile score of the given starting values.
 }
 \details{
-For each time-dependent model, there should be a function 
+For each time-dependent model, there should be a function
 that determines the model parameter values for each individual in the NHANES dataset.
 The resulting value are used to form the non-parametric regression curve.
 }
@@ -104,4 +107,4 @@ ts <- get_input_param_timeseries(model = 'pbtk_lifestage',
 \author{
 Colin Thomson
 }
-\keyword{lifestage}
+\concept{lifestage}

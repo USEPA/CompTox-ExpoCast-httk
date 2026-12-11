@@ -9,7 +9,7 @@
 #'@return Allometrically scaled tissue mass or flow, in the same units as
 #'  \code{tissue_mean_ref}.
 #'
-#'@keywords httk-pop
+#'@concept httk-pop
 #'
 #'@author Caroline Ring
 #'

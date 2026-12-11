@@ -17,6 +17,12 @@ if(getRversion() >= "2.15.1")
                               " successfully loaded. For help type: help(\"httk\")"
                               )
     }
+  
+  # Clear the good chemical cache:
+    if (exists("good.chem.cache", envir = globalenv())) {
+    cache <- get("good.chem.cache", envir = globalenv())
+    rm(list = ls(envir = cache), envir =cache)  
+  }
 }
 
 # Remove the memory object (DLL in windows) storing the models when the package 

@@ -43,9 +43,15 @@
 #'
 #' @author Meredith Scherer
 #'
+#' @concept model parameterization
+#' @concept kramer model
+#' @concept in vitro disposition
+#' 
 #' @references 
 #' \insertRef{kramer2010measuring}{httk}
 #'
+#' \insertRef{scherer2026characterizing}{httk}
+#' 
 #' @import magrittr
 #'
 #' @export parameterize_kramer

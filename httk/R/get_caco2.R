@@ -25,7 +25,10 @@
 #' 
 #' @author John Wambaugh
 #'
-#' @keywords Parameter oral_bioavailability 
+#' @concept model parameterization
+#' @concept literature data retrieval
+#' @concept in vitro toxicokinetic properties
+#' @concept oral bioavailability 
 #'
 #' @export get_caco2
 get_caco2 <- function(

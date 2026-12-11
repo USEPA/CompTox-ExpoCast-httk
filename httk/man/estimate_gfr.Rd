@@ -28,9 +28,13 @@ Predict GFR using CKD-EPI equation (for adults) or BSA-based equation (for child
 Add residual variability based on reported residuals for each equation.
 }
 \references{
+\insertRef{levey2009new}{httk}
+ 
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{model parameterization}
+\concept{physiological parameters}

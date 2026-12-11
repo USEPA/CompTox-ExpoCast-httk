@@ -166,7 +166,11 @@
 #'
 #' @seealso \code{\link{get_input_param_timeseries}}
 #'
-#' @keywords Solve pbtk lifestage
+#' @concept model solvers
+#' @concept pbtk model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept lifestage
 #'
 #' @examples
 #' \donttest{

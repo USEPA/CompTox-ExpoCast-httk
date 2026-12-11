@@ -114,5 +114,6 @@ calc_tkstats(dtxsid="DTXSID0020442",days=100)
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{Solve}
-\keyword{Statistics}
+\concept{model solver}
+\concept{standard model tools}
+\concept{toxicokinetic summary statistics}

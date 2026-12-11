@@ -29,7 +29,7 @@ parameters is not specified then the chemical must be identified by either
 CAS, name, or DTXISD}
 
 \item{dtxsid}{EPA's DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
- -- if parameters is not specified then the chemical must be identified by 
+ -- if parameters is not specified then the chemical must be identified by
 either CAS, name, or DTXSIDs}
 
 \item{parameters}{Chemcial and physiological description parameters needed
@@ -51,10 +51,10 @@ for Funbound.plasma (which impacts partition coefficients) when set to TRUE (Def
 
 \item{suppress.messages}{Whether or not the output message is suppressed.}
 
-\item{class.exclude}{Exclude chemical classes identified as outside of 
+\item{class.exclude}{Exclude chemical classes identified as outside of
 domain of applicability by relevant modelinfo_[MODEL] file (default TRUE).}
 
-\item{minimum.Funbound.plasma}{Monte Carlo draws less than this value are set 
+\item{minimum.Funbound.plasma}{Monte Carlo draws less than this value are set
 equal to this value (default is 0.0001 -- half the lowest measured Fup in our
 dataset).}
 
@@ -74,11 +74,11 @@ affinity} \item{Fprotein.plasma}{protein fraction in plasma}
 \description{
 This function provides the necessary parameters to run
 \code{\link{predict_partitioning_schmitt}}, excluding the data in table
-\code{\link{tissue.data}}. The model is based on the  
+\code{\link{tissue.data}}. The model is based on the
 Schmitt (2008) (\doi{10.1016/j.tiv.2007.09.010})
-method for predicting tissue:plasma partition coefficients as modified by 
-Pearce et al. (2017) (\doi{10.1007/s10928-017-9548-7}). 
-The modifications include approaches adapted from 
+method for predicting tissue:plasma partition coefficients as modified by
+Pearce et al. (2017) (\doi{10.1007/s10928-017-9548-7}).
+The modifications include approaches adapted from
 Peyret et al. (2010) (\doi{10.1016/j.taap.2010.09.010}).
 }
 \examples{
@@ -121,5 +121,6 @@ calc_vdist(parameters=c(p, PCs))
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{Parameter}
-\keyword{schmitt}
+\concept{Schmitt's method}
+\concept{model parameterization}
+\concept{partition coefficients}

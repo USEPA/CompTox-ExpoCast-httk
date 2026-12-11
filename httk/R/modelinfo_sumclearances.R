@@ -39,6 +39,7 @@ model.list[[THIS.MODEL]]$param.names <- c("BW",
                        "Funbound.plasma.dist",
                        "Funbound.plasma.adjustment",
                        "hepatic.bioavailability",
+                       "Kblood2air",
                        "liver.density",
                        "logHenry",
                        "million.cells.per.gliver",
@@ -46,12 +47,13 @@ model.list[[THIS.MODEL]]$param.names <- c("BW",
                        "pKa_Accept",
                        "pKa_Donor",
                        "Pow",
+                       "Qalvc",
                        "Qtotal.liverc",
                        "Qgfrc",
                        "Rblood2plasma",
                        "Vliverc",
-                       "Qalvc",
-                       "Kblood2air")
+                       "Vdist"
+                       )
 
 
 # Allowable units (and whether they are for amounts or concentration):
@@ -126,3 +128,23 @@ model.list[[THIS.MODEL]]$routes <- list(
   "inhalation" = list(
     "dosing.params" = c("Cinhppmv"))
   )
+
+# Here are the tissues from tissue.data that are considered (for example,
+# do we include placenta or not? Here, yes we do). They should correspond
+# in name to the names present in the tissue.data object, if the parameters
+# necessary for describing the tissue/compartment aren't going to be provided
+# otherwise.
+model.list[[THIS.MODEL]]$alltissues=c(
+  "adipose",
+  "bone",            
+  "brain",           
+  "gut",            
+  "heart",           
+  "kidney",          
+  "liver",           
+  "lung",           
+  "muscle", 
+  "skin",            
+  "spleen",          
+  "red blood cells",
+  "rest")

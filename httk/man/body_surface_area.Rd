@@ -18,19 +18,17 @@ A vector of body surface areas in cm^2.
 }
 \description{
 Predict body surface area from weight, height, and age, using Mosteller's
-formula for age>18 and Haycock's formula for age<18
+formula for age>18 and \insertCite{haycock1978geometric;textual}{httk} (\doi{10.1016/S0022-3476(78)80601-5})'s formula for age<18
 }
 \references{
-Mosteller, R. D. "Simplified calculation of body surface area." 
-N Engl J Med 317 (1987): 1098..
+\insertAllCited{}
 
-Haycock, George B., George J. Schwartz, and David H. Wisotsky. "Geometric 
-method for measuring body surface area: a height-weight formula validated in 
-infants, children, and adults." The Journal of pediatrics 93.1 (1978): 62-66.
+\insertRef{mosteller1987simplified}{httk}
 
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

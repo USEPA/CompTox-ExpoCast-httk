@@ -105,6 +105,11 @@ model.list[[THIS.MODEL]]$param.names <- c(
   "Qlungf", #MWL 9-13-19
   "Rblood2plasma",
   "Vartc",
+  # Volume of distribution, added for calculating elimination rate and
+  # half-life, even though this model does not explicitly use Vd in the
+  # model solution (mirrors parameterize_pbtk's Vdist, which calc_analytic_css
+  # requires when model = "pbtk"):
+  "Vdist",
   "Vgutc",
   "Vkidneyc",
   "Vliverc",

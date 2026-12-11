@@ -68,12 +68,12 @@
 #' Other optional inputs are "octanol" and "olive oil".
 #' 
 #' @param times Optional time sequence for specified number of days.  Dosing
-#' sequence begins at the beginning of times.
+#' sequence begins at the beginning of times. Units of days.
 #' 
 #' @param parameters Chemical parameters from parameterize_dermal_pbtk function,
 #' overrides chem.name and chem.cas.
 #' 
-#' @param days Length of the simulation.If "times" input is used, this is ignored.
+#' @param days Length of the simulation. If "times" input is used, this is ignored.
 #' 
 #' @param tsteps The number time steps per hour.
 #' 
@@ -159,7 +159,22 @@
 #' 
 #' @author Annabel Meade, John Wambaugh, Celia Schacht, and Robert Pearce
 #' 
-#' @keywords Solve
+#' @references 
+#' \insertRef{meade2026incorporating}{httk}
+#' 
+#' \insertRef{chen2015silico}{httk}
+#' 
+#' \insertRef{potts1992predicting}{httk}
+#' 
+#' \insertRef{sawyer2016development}{httk}
+#' 
+#' \insertRef{kilford2008hepatocellular}{httk}
+#'  
+#' @concept model solvers
+#' @concept dermal_pbtk
+#' @concept dermal route
+#' @concept oral route
+#' @concept intravenous route
 #' 
 #' @examples
 #' 

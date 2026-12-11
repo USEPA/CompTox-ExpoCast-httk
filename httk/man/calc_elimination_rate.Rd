@@ -2,7 +2,7 @@
 % Please edit documentation in R/calc_elimination_rate.R
 \name{calc_elimination_rate}
 \alias{calc_elimination_rate}
-\title{Calculate the elimination rate for a one compartment model}
+\title{Calculate the elimination rate for a toxicokinetic model}
 \usage{
 calc_elimination_rate(
   chem.cas = NULL,
@@ -10,54 +10,73 @@ calc_elimination_rate(
   dtxsid = NULL,
   parameters = NULL,
   species = "Human",
-  model = "3compartmentss",
-  suppress.messages = TRUE,
+  model = "sumclearances",
+  suppress.messages = FALSE,
+  parameterize.args.list = list(),
   ...
 )
 }
 \arguments{
-\item{chem.cas}{Either the cas number or the chemical name must be
+\item{chem.cas}{Either the DTXSID, CAS number, or the chemical name must be
 specified.}
 
-\item{chem.name}{Either the chemical name or the cas number must be
+\item{chem.name}{Either the DTXSID, CAS number, or the chemical name must be
 specified.}
 
-\item{dtxsid}{EPA's 'DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
+\item{dtxsid}{EPA's 'DSSTox Structure ID 
+(\url{https://comptox.epa.gov/dashboard})  
 the chemical must be identified by either CAS, name, or DTXSIDs}
 
-\item{parameters}{Chemical parameters from parameterize_steadystate or
-1compartment function, overrides chem.name and chem.cas.}
+\item{parameters}{List of HTTK toxicokinetic model parameters, overrides 
+dtxsid, chem.name, and chem.cas.}
 
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
 default "Human").}
 
-\item{model}{The model used to calculate total clearance (defaults to "3compartmentss")}
+\item{model}{The model used to calculate total clearance (defaults to 
+"sumclearances")}
 
 \item{suppress.messages}{Whether or not the output message is suppressed.}
 
-\item{...}{Additional parameters passed to parameterize function if 
-parameters is NULL.}
+\item{parameterize.args.list}{Additional parameters passed to the model
+parameterization function (other than chemical identifier, `species`,
+and `suppress.messages`)}
+
+\item{...}{Additional parameters passed to \code{\link{calc_total_clearance}}.}
 }
 \value{
 \item{Elimination rate}{Units of 1/h.}
 }
 \description{
-This function calculates an elimination rate from the three compartment
-steady state model where elimination is entirely due to metablism by the
-liver and glomerular filtration in the kidneys.
+Elimination rate is calculated from the total clearance 
+(\code{\link{calc_total_clearance}}) and the  
+volume of distribution (\code{\link{calc_vdist}}):
+\ifelse{html}{\out{k<sub>elim</sub> = Cl<sub>tot</sub> / V<sub>dist</sub}}{\deqn{k_{elim} = Cl_{tot} / V_{dist}}}
 }
 \details{
-Elimination rate calculated by dividing the total clearance (using the
-default -stirred hepatic model) by the volume of distribution. When
-species is specified as rabbit, dog, or mouse, the function uses the
-appropriate physiological data(volumes and flows) but substitues human
-fraction unbound, partition coefficients, and intrinsic hepatic clearance.
+Total clearance is derived from the analytical 
+steady-state solution (\code{\link{calc_analytic_css}}), 
+therefore this function
+only works for models with an analytic steady-state solution
+(see \code{\link{list_models}}).
 }
 \examples{
 
+calc_elimination_rate(chem.name="Ibuprofen") 
+
+\donttest{
 calc_elimination_rate(chem.name="Bisphenol A")
 
-\dontrun{
+calc_elimination_rate(chem.name="bisphenola",species="monkey",
+  parameterize.args.list=list(default.to.human=TRUE))
+  
+calc_elimination_rate(dtxsid="DTXSID7040150",model="pfas1compartment")
+
+calc_elimination_rate(dtxsid="DTXSID7040150",model="pfas1compartment",species="Rat")
+
+calc_elimination_rate(dtxsid="DTXSID7040150",model="pfas1compartment",species="mouse")
+
+calc_elimination_rate(dtxsid="DTXSID7040150",model="pfas1compartment",species="monkey")
 
 calc_elimination_rate(chem.name="Bisphenol A",species="Rat")
 
@@ -77,12 +96,16 @@ if (!(kelim2 > kelim1)) stop("kelim2 is not faster than kelim1")
 \insertRef{kilford2008hepatocellular}{httk}
 }
 \seealso{
-\code{\link{calc_total_clearance}} for calculation of total clearance
+\code{\link{calc_total_clearance}}
 
-\code{\link{calc_vdist}} for calculation of volume of distribution
+\code{\link{calc_analytic_css}}
+
+\code{\link{calc_vdist}}
+
+\code{\link{list_models}}
 }
 \author{
 John Wambaugh
 }
-\keyword{1compartment}
-\keyword{Parameter}
+\concept{basic toxicokinetic parameters}
+\concept{standard model tools}
