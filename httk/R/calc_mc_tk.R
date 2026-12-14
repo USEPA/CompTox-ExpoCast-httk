@@ -129,7 +129,7 @@
 #'
 #' @param parameterize.args.list Additional parameters passed to the
 #'   parameterize_* function for the model.
-#'   
+#'
 #' @param propagate.invitrouv.arg.list List of additional parameters passed to
 #'   \code{\link{create_mc_samples}}.
 #'
@@ -140,7 +140,9 @@
 #'
 #' @author  John Wambaugh
 #'
-#' @keywords Monte-Carlo dynamic simulation
+#' @concept model solver
+#' @concept monte carlo
+#' @concept standard model tools
 #'
 #' @return If return.all.sims == FALSE (default) a list with:
 #' \item{means}{The mean concentration for each model compartment as a function
@@ -157,7 +159,7 @@
 #'
 #' \donttest{
 #' NSAMP <- 50
-#' chemname="Abamectin"
+#' chemname="Bisphenol A"
 #' times<- c(0,0.25,0.5,0.75,1,1.5,2,2.5,3,4,5)
 #' age.ranges <- seq(6,80,by=10)
 #' forward <- NULL
@@ -182,34 +184,37 @@
 #' @importFrom purrr reduce
 #' @importFrom purrr compact
 #' @export calc_mc_tk
-calc_mc_tk<- function(chem.cas=NULL,
-                        chem.name=NULL,
-                        dtxsid = NULL,
-                        parameters=NULL,
-                        samples=1000,
-                        species="Human",
-                        suppress.messages=FALSE,
-                        model="pbtk",
-                        httkpop=TRUE,
-                        httkpop.dt=NULL,
-                        invitrouv=TRUE,
-                        calcrb2p=TRUE,
-                        censored.params=list(),
-                        vary.params=list(),
-                        return.samples=FALSE,
-                        tissue=NULL,
-                        output.units="mg/L",
-                        solvemodel.arg.list=list(
-                          times=c(0,0.25,0.5,0.75,1,1.5,2,2.5,3,4,5)),
-                        Caco2.options=list(),
-                        invitro.mc.arg.list=NULL,
-                        httkpop.generate.arg.list = list(
-                          method='direct resampling'),
-                        convert.httkpop.arg.list=NULL,
-                        parameterize.args.list =NULL,
-                      propagate.invitrouv.arg.list = NULL,
-                        return.all.sims=FALSE)
-{
+calc_mc_tk <- function(
+  chem.cas = NULL,
+  chem.name = NULL,
+  dtxsid = NULL,
+  parameters = NULL,
+  samples = 1000,
+  species = "Human",
+  suppress.messages = FALSE,
+  model = "pbtk",
+  httkpop = TRUE,
+  httkpop.dt = NULL,
+  invitrouv = TRUE,
+  calcrb2p = TRUE,
+  censored.params = list(),
+  vary.params = list(),
+  return.samples = FALSE,
+  tissue = NULL,
+  output.units = "mg/L",
+  solvemodel.arg.list = list(
+    times = c(0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 4, 5)
+  ),
+  Caco2.options = list(),
+  invitro.mc.arg.list = NULL,
+  httkpop.generate.arg.list = list(
+    method = 'direct resampling'
+  ),
+  convert.httkpop.arg.list = NULL,
+  parameterize.args.list = NULL,
+  propagate.invitrouv.arg.list = NULL,
+  return.all.sims = FALSE
+) {
   #R CMD CHECK throws notes about "no visible binding for global variable", for
   #each time a data.table column name is used without quotes. To appease R CMD
   #CHECK, a variable has to be created for each of these column names and set to
@@ -217,73 +222,92 @@ calc_mc_tk<- function(chem.cas=NULL,
   #this is pointless and annoying.
   ID <- NULL
   #End R CMD CHECK appeasement.
-  
-  # We need to describe the chemical to be simulated one way or another:
-  if (is.null(chem.cas) & 
-      is.null(chem.name) & 
-      is.null(dtxsid) &
-      is.null(parameters)) 
-    stop('Parameters, chem.name, chem.cas, or dtxsid must be specified.')
 
-# We need to know model-specific information (from modelinfo_[MODEL].R]) 
-# to set up the solver:
-  model <- tolower(model)
-  if (!(model %in% names(model.list)))            
-  {
-    stop(paste("Model",model,"not available. Please select from:",
-      paste(names(model.list),collapse=", ")))
+  # We need to describe the chemical to be simulated one way or another:
+  if (
+    is.null(chem.cas) &
+      is.null(chem.name) &
+      is.null(dtxsid) &
+      is.null(parameters)
+  ) {
+    stop('Parameters, chem.name, chem.cas, or dtxsid must be specified.')
   }
-  
-  if (is.null(model.list[[model]]$solve.func)) 
-    stop(paste("Kinetic model solver not available for model ",model,".",sep="")) 
+
+  # We need to know model-specific information (from modelinfo_[MODEL].R])
+  # to set up the solver:
+  model <- tolower(model)
+  if (!(model %in% names(model.list))) {
+    stop(paste(
+      "Model",
+      model,
+      "not available. Please select from:",
+      paste(names(model.list), collapse = ", ")
+    ))
+  }
+
+  if (is.null(model.list[[model]]$solve.func)) {
+    stop(paste(
+      "Kinetic model solver not available for model ",
+      model,
+      ".",
+      sep = ""
+    ))
+  }
 
   # If parameters are supplied, adjusted.Clint and adjusted.Funbound.plasma
   # must be set to FALSE or else they will be adjusted twice in create_mc_samples()
   if (!is.null(parameters)) {
     if (is.null(parameterize.args.list[['adjusted.Clint']])) {
       parameterize.args.list[['adjusted.Clint']] <- FALSE
-      warning("Because parameters were specified, adjusted.Clint was set to FALSE in parameterize.args.list")
+      warning(
+        "Because parameters were specified, adjusted.Clint was set to FALSE in parameterize.args.list"
+      )
     }
     if (is.null(parameterize.args.list[['adjusted.Funbound.plasma']])) {
       parameterize.args.list[['adjusted.Funbound.plasma']] <- FALSE
-      warning("Because parameters were specified, adjusted.Funbound.plasma was set to FALSE in parameterize.args.list")
+      warning(
+        "Because parameters were specified, adjusted.Funbound.plasma was set to FALSE in parameterize.args.list"
+      )
     }
   }
-  
+
   #
   #
-  # CREATE A TABLE OF PARAMETER VALUES WHERE EACH ROW IS A SEPARATE SET OF 
+  # CREATE A TABLE OF PARAMETER VALUES WHERE EACH ROW IS A SEPARATE SET OF
   # VALUES FOR WHICH Css SHOULD BE CALCULATED
   #
   #
-  parameter.dt <- do.call(create_mc_samples,
-                          # we use purrr::compact to drop NULL values from arguments list:
-                          args=purrr::compact(c(list(
-                            chem.cas=chem.cas,
-                            chem.name=chem.name,
-                            dtxsid = dtxsid,
-                            parameters=parameters,
-                            samples=samples,
-                            species=species,
-                            suppress.messages=suppress.messages,
-                            model=model,
-                            httkpop=httkpop,
-                            httkpop.dt=httkpop.dt,
-                            invitrouv=invitrouv,
-                            calcrb2p=calcrb2p,
-                            censored.params=censored.params,
-                            Caco2.options = Caco2.options,
-                            vary.params=vary.params,
-                            return.samples=FALSE,
-                            invitro.mc.arg.list=invitro.mc.arg.list,
-                            httkpop.generate.arg.list=httkpop.generate.arg.list,
-                            convert.httkpop.arg.list=convert.httkpop.arg.list,
-                            parameterize.args.list =parameterize.args.list,
-                            propagate.invitrouv.arg.list = propagate.invitrouv.arg.list))))
+  parameter.dt <- do.call(
+    create_mc_samples,
+    # we use purrr::compact to drop NULL values from arguments list:
+    args = purrr::compact(c(list(
+      chem.cas = chem.cas,
+      chem.name = chem.name,
+      dtxsid = dtxsid,
+      parameters = parameters,
+      samples = samples,
+      species = species,
+      suppress.messages = suppress.messages,
+      model = model,
+      httkpop = httkpop,
+      httkpop.dt = httkpop.dt,
+      invitrouv = invitrouv,
+      calcrb2p = calcrb2p,
+      censored.params = censored.params,
+      Caco2.options = Caco2.options,
+      vary.params = vary.params,
+      return.samples = FALSE,
+      invitro.mc.arg.list = invitro.mc.arg.list,
+      httkpop.generate.arg.list = httkpop.generate.arg.list,
+      convert.httkpop.arg.list = convert.httkpop.arg.list,
+      parameterize.args.list = parameterize.args.list,
+      propagate.invitrouv.arg.list = propagate.invitrouv.arg.list
+    )))
+  )
 
-#
-# HERE LIES THE ACTUAL MONTE CARLO STEP:
-#
+  #
+  # HERE LIES THE ACTUAL MONTE CARLO STEP:
+  #
 
   parameter.dt[, ID := 1:.N]
   this_solvefun <- model.list[[model]]$solve.func
@@ -291,31 +315,39 @@ calc_mc_tk<- function(chem.cas=NULL,
     c(
       list(
         species = species,
-        suppress.messages=TRUE),
+        suppress.messages = TRUE
+      ),
       solvemodel.arg.list
     )
   )
-  
+
   model.out <- parameter.dt[,
-                            as.data.table(
-                              do.call(this_solvefun,
-                                    args=c(list(
-                                      parameters=as.list(.SD)),
-                                      solve_args))
-                              ),
-                            by = ID
-                            ]
-  
-  means <- model.out[, lapply(.SD,
-                              function(x) set_httk_precision(mean(x))
-                              ),
-                              by = time]
-  sds <- model.out[, lapply(.SD,
-                            function(x) set_httk_precision(sd(x))
-                            ),
-                   by = time]
-  
-  out <- list(means=means,sds=sds)
-  if (return.all.sims) out <- list(stats=out,sims=model.out)
+    as.data.table(
+      do.call(
+        this_solvefun,
+        args = c(
+          list(
+            parameters = as.list(.SD)
+          ),
+          solve_args
+        )
+      )
+    ),
+    by = ID
+  ]
+
+  means <- model.out[,
+    lapply(.SD, function(x) set_httk_precision(mean(x))),
+    by = time
+  ]
+  sds <- model.out[,
+    lapply(.SD, function(x) set_httk_precision(sd(x))),
+    by = time
+  ]
+
+  out <- list(means = means, sds = sds)
+  if (return.all.sims) {
+    out <- list(stats = out, sims = model.out)
+  }
   return(out)
 }

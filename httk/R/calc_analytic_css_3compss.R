@@ -88,7 +88,8 @@
 #' @references 
 #' \insertAllCited{}
 #'
-#' @keywords 3compss steady-state
+#' @concept steady-state concentration
+#' @concept 3compartmentss model
 calc_analytic_css_3compss <- function(chem.name=NULL,
                                    chem.cas = NULL,
                                    dtxsid = NULL,

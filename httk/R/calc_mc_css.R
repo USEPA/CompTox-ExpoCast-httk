@@ -188,6 +188,7 @@
 #' argument "model". (Defaults to NULL.)  
 #'
 #' @param calc.analytic.css.arg.list Additional parameters passed to 
+#' \code{\link{calc_analytic_css}}.
 #'
 #' @param Caco2.options Arguments describing how to handle Caco2 absorption data
 #' that are passed to \code{\link{invitro_mc}} and the parameterize_[MODEL] 
@@ -209,8 +210,10 @@
 #'                                                       
 #' \insertRef{breen2022simulating}{httk}
 #'
-#' @keywords Monte-Carlo steady-state
-#'
+#' @concept steady-state concentration
+#' @concept monte carlo
+#' @concept standard model tools
+#' 
 #' @seealso \code{\link{calc_analytic_css}}
 #'
 #' @seealso \code{\link{create_mc_samples}}
@@ -572,7 +575,7 @@ calc_mc_css <- function(chem.cas = NULL,
                                 tissue=tissue,
                                 concentration=concentration,
                                 output.units=output.units,
-                                daily.dose=daily.dose,
+                                dose=daily.dose,
                                 clint.pvalue.threshold=
                                   parameterize.args.list$clint.pvalue.threshold),
                                 calc.analytic.css.arg.list)))]

@@ -62,5 +62,6 @@ function splits those quantiles into separate values.
 \author{
 John Wambaugh
 }
-\keyword{Parameter}
-\keyword{in-vitro}
+\concept{in vitro toxicokinetic properties}
+\concept{literature data retrieval}
+\concept{model parameterization}

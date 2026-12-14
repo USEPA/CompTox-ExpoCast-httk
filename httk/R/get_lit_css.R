@@ -31,7 +31,7 @@
 #' 
 #' \insertRef{wetmore2015incorporating}{httk}
 #'
-#' @keywords Literature Monte-Carlo
+#' @concept retrieval of literature HTTK predictions
 #'
 #' @examples
 #' get_lit_css(chem.cas="34256-82-1")
@@ -163,7 +163,7 @@ get_lit_css <- function(
 #' 
 #' \insertRef{wetmore2015incorporating}{httk}
 #'
-#' @keywords Literature Monte-Carlo
+#' @concept retrieval of literature HTTK predictions
 #'
 #' @examples
 #' get_lit_css(chem.cas="34256-82-1")

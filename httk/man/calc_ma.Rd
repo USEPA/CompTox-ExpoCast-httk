@@ -32,18 +32,20 @@ for the model indicated by argument model}
 \item{suppress.messages}{Whether or not the output message is suppressed.}
 
 \item{pfas.calibration}{Whether MA for chemicals in class PFAS should be
-increased using the regression to the Droge (2019) dataset.}
+increased using the regression to the 
+\insertCite{droge2019pfasmembraneaffinity;textual}{httk} dataset.}
 }
 \value{
 A membrane:unbound fraction in plasma partition coefficient
 }
 \description{
 Membrane affinity (MA) is the membrane:water partition coefficient. MA
-chacterizes chemical partitioning into membranes formed
+characterizes chemical partitioning into membranes formed
 from neutral phospholipids (\ifelse{html}{\out{K<sub>nPL</sub>}}{\eqn{K_{nPL}}}). 
-Pearce et al. (2017) compared five different methods for predicting 
+\insertCite{pearce2017evaluation;textual}{httk} 
+compared five different methods for predicting 
 membrane affinity using measured data for 59 compounds. The method of
-Yun and Edgington (2013) was identified as the best: 
+\insertCite{yun2013correlation;textual}{httk} was identified as the best: 
 \ifelse{html}{\out{MA = 10^(1.294 + 0.304 * log<sub>10</sub>(P<sub>ow</sub>)}}{\deqn{MA = 10^(1.294 + 0.304 * log_{10}(P_{ow}))}}
 }
 \references{
@@ -52,8 +54,12 @@ Yun and Edgington (2013) was identified as the best:
 \insertRef{yun2013correlation}{httk}
 
 \insertRef{droge2019pfasmembraneaffinity}{httk}
+
+\insertRef{wambaugh2026applying}{httk}
 }
 \author{
 John Wambaugh
 }
-\keyword{parameters}
+\concept{PFAS}
+\concept{model parameterization}
+\concept{physico-chemical properties}

@@ -181,5 +181,7 @@ out <- solve_3comp(parameters=parameters1, plots=TRUE)
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{3compartment}
-\keyword{Parameter}
+\concept{3compartment model}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}

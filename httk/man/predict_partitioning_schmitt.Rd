@@ -158,4 +158,5 @@ calc_vdist(parameters=c(p,PCs1))
 \author{
 Robert Pearce
 }
-\keyword{Parameter}
+\concept{Schmitt's method}
+\concept{partition coefficients}

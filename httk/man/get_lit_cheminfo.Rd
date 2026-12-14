@@ -4,7 +4,7 @@
 \alias{get_lit_cheminfo}
 \title{Get literature Chemical Information.}
 \usage{
-get_lit_cheminfo(info = "CAS", species = "Human")
+get_lit_cheminfo(info = "CAS", species = "Human", suppress.messages = FALSE)
 }
 \arguments{
 \item{info}{A single character vector (or collection of character vectors)
@@ -12,12 +12,16 @@ from
 "Compound", "CAS", "MW", "Raw.Experimental.Percentage.Unbound",
 "Entered.Experimental.Percentage.Unbound", "Fub", "source_PPB",
 "Renal_Clearance", "Met_Stab", "Met_Stab_entered",
-"r2", "p.val", "Concentration..uM.", "Css_lower_5th_perc.mg.L.", 
+"r2", "p.val", "Concentration..uM.", "Css_lower_5th_perc.mg.L.",
 "Css_median_perc.mg.L.", "Css_upper_95th_perc.mg.L.",
 "Css_lower_5th_perc.uM.","Css_median_perc.uM.","Css_upper_95th_perc.uM.",
 and "Species".}
 
 \item{species}{Species desired (either "Rat" or default "Human").}
+
+\item{suppress.messages}{Whether or not the output messages are suppressed
+(default FALSE). This function does not currently emit any messages, but
+the argument is accepted for consistency with other 'httk' functions.}
 }
 \value{
 \item{info}{Table/vector containing values specified in "info" for
@@ -44,5 +48,4 @@ get_lit_cheminfo(info=c('CAS','MW'))
 \author{
 John Wambaugh
 }
-\keyword{Literature}
-\keyword{Retrieval}
+\concept{retrieval of literature HTTK predictions}

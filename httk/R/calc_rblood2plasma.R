@@ -60,7 +60,9 @@
 #'
 #' \insertRef{ruark2014predicting}{httk}
 #'
-#' @keywords Parameter
+#' @concept model parameterization
+#' @concept in vitro toxicokinetics
+#' @concept physiological parameters
 #'
 #' @examples
 #' 

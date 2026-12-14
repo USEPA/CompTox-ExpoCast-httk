@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Miyuki Breen, Anna Kreutz, and John Wambaugh" />
+
+<meta name="date" content="2021-06-15" />
+
+<title>1) Introduction to HTTK</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">1) Introduction to HTTK</h1>
+<h4 class="author">Miyuki Breen, Anna Kreutz, and John Wambaugh</h4>
+<h4 class="date">June 15, 2021</h4>
+
+
+
+<p><em>Please send questions to <a href="mailto:wambaugh.research@gmail.com" class="email">wambaugh.research@gmail.com</a></em></p>
+<div id="set-vignette-options" class="section level3">
+<h3>Set vignette options</h3>
+<p>R package <strong>knitr</strong> generates html and PDF documents
+from this RMarkdown file, Each bit of code that follows is known as a
+“chunk”. We start by telling <strong>knitr</strong> how we want our
+chunks to look.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">echo =</span> <span class="cn">TRUE</span>, <span class="at">fig.width=</span><span class="dv">5</span>, <span class="at">fig.height=</span><span class="dv">4</span>)</span></code></pre></div>
+</div>
+<div id="description" class="section level2">
+<h2>Description</h2>
+<p>R package <strong>httk</strong> provides pre-made, chemical
+independent (“generic”) models and chemical-specific data for chemical
+toxicokinetics (“TK”) and <em>in vitro-in vivo</em> extrapolation
+(“IVIVE”) in bioinformatics, as described by <a href="https://doi.org/10.18637/jss.v079.i04">Pearce et al. (2017)</a>.
+Chemical-specific <em>in vitro</em> data have been obtained from
+relatively high-throughput experiments. Both physiologically-based
+(“PBTK”) and empirical (for example, one compartment) “TK” models can be
+parameterized with the data provided for thousands of chemicals,
+multiple exposure routes, and various species. The models consist of
+systems of ordinary differential equations which are solved using
+compiled (C-based) code for speed. A Monte Carlo sampler is included,
+which allows for simulating human biological variability (<a href="https://doi.org/10.1016/j.envint.2017.06.004">Ring et al.,
+2017</a>) and propagating parameter uncertainty (<a href="https://doi.org/10.1093/toxsci/kfz205">Wambaugh et al., 2019</a>).
+Calibrated methods are included for predicting tissue:plasma partition
+coefficients and volume of distribution (<a href="https://doi.org/10.1007/s10928-017-9548-7">Pearce et al.,
+2017</a>). These functions and data provide a set of tools for IVIVE of
+high-throughput screening data (for example, <a href="https://tox21.gov/">Tox21</a>, <a href="https://www.epa.gov/comptox-tools/exploring-toxcast-data">ToxCast</a>)
+to real-world exposures via reverse dosimetry (also known as “RTK”) (<a href="https://doi.org/10.1093/toxsci/kfv171">Wetmore et al.,
+2015</a>).</p>
+</div>
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>Chemicals can be identified using name, CAS, or DTXSID (that is, a
+substance identifier for the <a href="https://doi.org/10.1016/j.comtox.2019.100096">Distributed
+Structure- Searchable Toxicity (DSSTox) database</a>. Available
+chemical- specific information includes logP, MW, pKa, intrinsic
+clearance, partitioning. Calculations can be performed to derive
+chemical properties, TK parameters, or IVIVE values. Functions are also
+available to perform forward dosimetry using the various models. As
+functions are typed at the RStudio command line, available arguments are
+displayed, with additional help available through the “?” operator.
+Vignettes for the various available packages in httk are provided to
+give an overview of their respective capabilities. The aim of
+<strong>httk</strong> is to provide a readily accessible platform for
+working with HTTK models.</p>
+<p>This material is from <a href="https://doi.org/10.1080/17425255.2021.1935867">Breen et al. (2021)
+“High-throughput PBTK models for in vitro to in vivo
+extrapolation”</a></p>
+</div>
+<div id="getting-started" class="section level2">
+<h2>Getting Started</h2>
+<p>For an introduction to R, see Irizarry (2022) “Introduction to Data
+Science”: <a href="http://rafalab.dfci.harvard.edu/dsbook/getting-started.html" class="uri">http://rafalab.dfci.harvard.edu/dsbook/getting-started.html</a></p>
+<p>For an introduction to toxicokinetics, with examples in “httk”, see
+Ring (2021) in the “TAME Toolkit”: <a href="https://uncsrp.github.io/Data-Analysis-Training-Modules/toxicokinetic-modeling.html" class="uri">https://uncsrp.github.io/Data-Analysis-Training-Modules/toxicokinetic-modeling.html</a></p>
+<div id="dependencies" class="section level3">
+<h3>Dependencies</h3>
+<ul>
+<li>Users will need the freely available R statistical computing
+language: <a href="https://www.r-project.org/" class="uri">https://www.r-project.org/</a></li>
+<li>Users will likely want a development environment like RStudio: <a href="https://docs.posit.co/ide/user/download.html" class="uri">https://docs.posit.co/ide/user/download.html</a></li>
+<li>If you get the message “Error in library(X) : there is no package
+called ‘X’” then you will need to install that package: From the R
+command prompt: install.packages(“X”) Or, if using RStudio, look for
+‘Install Packages’ under the ‘Tools’ tab.</li>
+<li>Note that R does not recognize fancy versions of quotation marks
+that curve toward each other. If you are cutting and pasting from
+software like Word or Outlook you may need to replace the quotation
+marks that curve toward each other with ones typed by the keyboard.</li>
+</ul>
+</div>
+<div id="installing-r-package-httk" class="section level3">
+<h3>Installing R package “httk”</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;httk&quot;</span>)</span></code></pre></div>
+</div>
+<div id="write-privileges-on-your-personal-computer." class="section level3">
+<h3>“Write Privileges” On Your Personal Computer.</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a> Depending on the account you are using and where you want to install the package on that computer, you may need “permission” from your local file system to install the package. See this help here<span class="sc">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="er">&lt;</span>https<span class="sc">:</span><span class="er">//</span>stackoverflow.com<span class="sc">/</span>questions<span class="sc">/</span><span class="dv">42807247</span><span class="sc">/</span>installing<span class="sc">-</span>package<span class="sc">-</span>cannot<span class="sc">-</span>open<span class="sc">-</span>file<span class="sc">-</span>permission<span class="sc">-</span>denied<span class="sc">&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>and here<span class="sc">:</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="er">&lt;</span>https<span class="sc">:</span><span class="er">//</span>support.microsoft.com<span class="sc">/</span>en<span class="sc">-</span>us<span class="sc">/</span>topic<span class="sc">/</span>general<span class="sc">-</span>problem<span class="sc">-</span>installing<span class="sc">-</span>any<span class="sc">-</span>r<span class="sc">-</span>package<span class="dv">-0</span>bf1f9ba<span class="sc">-</span>ead2<span class="dv">-6335-46</span>ec<span class="dv">-190</span>f6af75e44<span class="sc">&gt;</span></span></code></pre></div>
+</div>
+<div id="delete-all-objects-from-memory" class="section level3">
+<h3>Delete all objects from memory:</h3>
+<p>It is a bad idea to let variables and other information from previous
+R sessions float around, so we first remove everything in the R
+memory.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list=</span><span class="fu">ls</span>())</span></code></pre></div>
+</div>
+<div id="load-the-httk-data-models-and-functions" class="section level3">
+<h3>Load the HTTK data, models, and functions</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">library</span>(httk)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co"># Check what version you are using </span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;httk&quot;</span>)</span></code></pre></div>
+<pre><code>## [1] &#39;3.0.0&#39;</code></pre>
+</div>
+<div id="control-run-speed" class="section level3">
+<h3>Control run speed</h3>
+<p>Portions of this vignette use Monte Carlo sampling to simulate
+variability and propagate uncertainty. The more samples that are used,
+the more stable the results are (that is, the less likely they are to
+change if a different random sequence is used). However, the more
+samples that are used, the longer it takes to run. So, to speed up how
+fast these examples run, we specify here that we only want to use 5
+samples, even though the actual <strong>httk</strong> default is 1000.
+Increase this number to get more stable (and accurate) results:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>NSAMP <span class="ot">&lt;-</span> <span class="dv">5</span></span></code></pre></div>
+</div>
+<div id="suppressing-messages" class="section level3">
+<h3>Suppressing Messages</h3>
+<p>Note that since <em>in vitro-in vivo</em> extrapolation (IVIVE) is
+built upon many, many assumptions, *httk** attempts to give many warning
+messages by default. These messages do not usually mean something is
+wrong, but are rather intended to make the user aware of the assumptions
+involved. However, they quickly grow annoying and can be turned off with
+the “suppress.messages=TRUE” argument. Proceed with caution…</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>css <span class="ot">&lt;-</span> <span class="fu">calc_analytic_css</span>(<span class="at">chem.name =</span> <span class="st">&quot;Bisphenol A&quot;</span>,</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>                  <span class="at">suppress.messages =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<pre><code>## Warning in get_clint(dtxsid = dtxsid, chem.name = chem.name, chem.cas =
+## chem.cas, : Clint is provided as a distribution.</code></pre>
+<pre><code>## Warning in apply_clint_adjustment(Clint.point, Fu_hep = Fu_hep,
+## suppress.messages = suppress.messages): Clint adjusted for in vitro
+## partitioning (Kilford, 2008), see calc_hep_fu.</code></pre>
+<pre><code>## Warning in get_fup(dtxsid = dtxsid, chem.name = chem.name, chem.cas = chem.cas,
+## : Fraction unbound is provided as a distribution.</code></pre>
+<pre><code>## Warning in apply_fup_adjustment(fup.point, fup.correction = fup.adjustment, :
+## Fup adjusted for in vivo lipid partitioning (Pearce, 2017), see
+## calc_fup_correction.</code></pre>
+<pre><code>## Warning in available_rblood2plasma(chem.cas = chem.cas, species = species, :
+## Human in vivo measured Rblood2plasma used.</code></pre>
+<pre><code>## Warning in get_caco2(chem.cas = chem.cas, chem.name = chem.name, dtxsid =
+## dtxsid, : Default value of 1.6 used for Caco2 permeability.</code></pre>
+<pre><code>## Plasma concentration returned in uM units.</code></pre>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>css <span class="ot">&lt;-</span> <span class="fu">calc_analytic_css</span>(<span class="at">chem.name =</span> <span class="st">&quot;Bisphenol A&quot;</span>,</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>                  <span class="at">suppress.messages =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</div>
+</div>
+<div id="examples" class="section level2">
+<h2>Examples</h2>
+<ul>
+<li>List all CAS numbers for all chemicals with sufficient data to run
+httk Note that we use the R built-in function head() to show only the
+first five rows</li>
+</ul>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">get_cheminfo</span>(<span class="at">suppress.messages =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
+<pre><code>##          CAS1          CAS2          CAS3          CAS4          CAS5 
+##   &quot;1007-28-9&quot; &quot;100784-20-1&quot;    &quot;101-05-3&quot;    &quot;101-10-0&quot;    &quot;101-21-3&quot; 
+##          CAS6 
+## &quot;103361-09-7&quot;</code></pre>
+<p>Remove the head() function to get the full table</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">get_cheminfo</span>(<span class="at">suppress.messages =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<ul>
+<li>List all information (If median.only=FALSE you will get medians,
+lower 95th, and upper 95th for Fup, plus p-value for Clint, separated by
+commans, when those statistics are available. Older data only have means
+for Clint and Fup.):</li>
+</ul>
+<p>Note that we use the R built-in function head() to show only the
+first five rows</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">get_cheminfo</span>(<span class="at">info =</span> <span class="st">&quot;all&quot;</span>, <span class="at">median.only=</span><span class="cn">TRUE</span>,<span class="at">suppress.messages =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
+<pre><code>##                 Compound         CAS cichem        DTXSID           Human.Clint
+## 1 6-Desisopropylatrazine   1007-28-9   &lt;NA&gt; DTXSID0037495                     0
+## 2    Halosulfuron-methyl 100784-20-1   &lt;NA&gt; DTXSID9034650                     0
+## 3              Anilazine    101-05-3   &lt;NA&gt; DTXSID9020089                  22.5
+## 4                Cloprop    101-10-0   &lt;NA&gt; DTXSID9034232                     0
+## 5           Chlorpropham    101-21-3   &lt;NA&gt; DTXSID7020764 78.1,7.7,1080,0.00396
+## 6            Flumioxazin 103361-09-7   &lt;NA&gt; DTXSID7032555                 8.336
+##    Human.Clint.pValue Human.Caco2.Pab Human.Funbound.plasma Human.Rblood2plasma
+## 1              0.5387  52.4,29.2,94.3                0.4588                &lt;NA&gt;
+## 2            0.004677            &lt;NA&gt;              0.009462                &lt;NA&gt;
+## 3            2.95e-07            &lt;NA&gt;                     0                &lt;NA&gt;
+## 4               0.544            &lt;NA&gt;               0.02239                &lt;NA&gt;
+## 5 0.00395999999999996            &lt;NA&gt;   0.0833,0.0514,0.313                &lt;NA&gt;
+## 6            3.49e-12            &lt;NA&gt;               0.02807                &lt;NA&gt;
+##      MW logMA logP pKa_Donor pKa_Accept logHenry Chemical.Class
+## 1 173.6    NA 1.15                 3.41   -8.003           &lt;NA&gt;
+## 2 434.8    NA 1.15      4.53              -10.27           &lt;NA&gt;
+## 3 275.5    NA 1.15      10.5               -6.41           &lt;NA&gt;
+## 4 200.6    NA 1.15      3.27              -8.147           &lt;NA&gt;
+## 5 213.7    NA 1.15      12.9              -8.357           &lt;NA&gt;
+## 6 354.3    NA 1.15                 1.03     -9.4           &lt;NA&gt;</code></pre>
+<ul>
+<li>Is a chemical with a specified CAS number available?</li>
+</ul>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="st">&quot;80-05-7&quot;</span> <span class="sc">%in%</span> <span class="fu">get_cheminfo</span>(<span class="at">suppress.messages =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## [1] TRUE</code></pre>
+<ul>
+<li>All data on chemicals A, B, C (You need to specify the names instead
+of “A”,“B”,“C”…)</li>
+</ul>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" tabindex="-1"></a><span class="fu">subset</span>(<span class="fu">get_cheminfo</span>(<span class="at">info =</span> <span class="st">&quot;all&quot;</span>,<span class="at">suppress.messages =</span> <span class="cn">TRUE</span>), </span>
+<span id="cb24-2"><a href="#cb24-2" tabindex="-1"></a>       Compound <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;A&quot;</span>,<span class="st">&quot;B&quot;</span>,<span class="st">&quot;C&quot;</span>))</span></code></pre></div>
+<pre><code>##  [1] Compound              CAS                   cichem               
+##  [4] DTXSID                Human.Clint           Human.Clint.pValue   
+##  [7] Human.Caco2.Pab       Human.Funbound.plasma Human.Rblood2plasma  
+## [10] MW                    logMA                 logP                 
+## [13] pKa_Donor             pKa_Accept            logHenry             
+## [16] Chemical.Class       
+## &lt;0 rows&gt; (or 0-length row.names)</code></pre>
+<ul>
+<li>Administrated equivalent dose (mg/kg BW/day) to produce 0.1 uM
+plasma concentration, 0.95 quantile, for a specified CAS number and
+species</li>
+</ul>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="fu">calc_mc_oral_equiv</span>(<span class="fl">0.1</span>,</span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a>                   <span class="at">chem.cas =</span> <span class="st">&quot;34256-82-1&quot;</span>,</span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a>                   <span class="at">species =</span> <span class="st">&quot;human&quot;</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a>                   <span class="at">samples =</span> NSAMP,</span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a>                   <span class="at">suppress.messages =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>##    95% 
+## 0.2846</code></pre>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a><span class="fu">calc_mc_oral_equiv</span>(<span class="fl">0.1</span>,</span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>                   <span class="at">chem.cas =</span> <span class="st">&quot;99-71-8&quot;</span>, </span>
+<span id="cb28-3"><a href="#cb28-3" tabindex="-1"></a>                   <span class="at">species =</span> <span class="st">&quot;human&quot;</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" tabindex="-1"></a>                   <span class="at">samples =</span> NSAMP,</span>
+<span id="cb28-5"><a href="#cb28-5" tabindex="-1"></a>                   <span class="at">suppress.messages =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>##     95% 
+## 0.01396</code></pre>
+<ul>
+<li>Calculate the mean, AUC, and peak concentrations for a simulated
+study (28-day daily dose, by default) for a specified CAS number and
+species</li>
+</ul>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a><span class="fu">calc_tkstats</span>(<span class="at">chem.cas =</span> <span class="st">&quot;34256-82-1&quot;</span>,</span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a>             <span class="at">species =</span> <span class="st">&quot;rat&quot;</span>,</span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a>             <span class="at">suppress.messages =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## $AUC
+## [1] 1.089
+## 
+## $peak
+## [1] 0.2789
+## 
+## $mean
+## [1] 0.03889</code></pre>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a><span class="fu">calc_tkstats</span>(<span class="at">chem.cas =</span> <span class="st">&quot;962-58-3&quot;</span>, </span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a>             <span class="at">species =</span> <span class="st">&quot;rat&quot;</span>,</span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a>             <span class="at">suppress.messages =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## $AUC
+## [1] 0.7694
+## 
+## $peak
+## [1] 0.1582
+## 
+## $mean
+## [1] 0.02748</code></pre>
+<ul>
+<li>Using the PBTK solver for a specified chem name Note that we use the
+R built-in function head() to show only the first five rows</li>
+</ul>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">solve_pbtk</span>(<span class="at">chem.name =</span> <span class="st">&quot;bisphenol a&quot;</span>, </span>
+<span id="cb34-2"><a href="#cb34-2" tabindex="-1"></a>                <span class="at">plots =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb34-3"><a href="#cb34-3" tabindex="-1"></a>                <span class="at">days =</span> <span class="dv">1</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" tabindex="-1"></a>                <span class="at">suppress.messages =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<pre><code>##        time Agutlumen   Cgut    Cliver     Cven    Clung    Cart   Crest
+## [1,] 0.0000     197.5 0.0000  0.000000 0.000000 0.000000 0.00000 0.00000
+## [2,] 0.0001     197.3 0.1574  0.000975 0.000002 0.000001 0.00000 0.00000
+## [3,] 0.0104     180.0 7.0530  4.157000 0.093430 0.305000 0.08667 0.02413
+## [4,] 0.0208     164.1 8.2100  7.885000 0.205400 0.683700 0.20060 0.12940
+## [5,] 0.0312     149.6 8.4120  9.690000 0.277600 0.928600 0.27460 0.28600
+## [6,] 0.0416     136.3 8.3150 10.400000 0.323400 1.084000 0.32150 0.46050
+##      Ckidney  Cplasma Atubules Ametabolized      AUC
+## [1,]  0.0000 0.000000 0.000000     0.000000 0.000000
+## [2,]  0.0000 0.000002 0.000000     0.000001 0.000000
+## [3,]  0.7893 0.121300 0.001858     0.364400 0.000487
+## [4,]  2.2840 0.266700 0.010530     1.656000 0.002551
+## [5,]  3.3190 0.360500 0.024730     3.509000 0.005850
+## [6,]  3.9710 0.419900 0.042420     5.611000 0.009931</code></pre>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAGACAMAAABC/kH9AAAArlBMVEUAAAAAADoAAGYAOjoAOmYAOpAAZmYAZpAAZrY6AAA6ADo6AGY6OgA6OmY6OpA6ZpA6ZrY6kLY6kNtmAABmADpmAGZmOgBmOpBmZjpmZrZmkLZmtrZmtttmtv+QOgCQOjqQOmaQZjqQZmaQ2/+2ZgC2Zjq2kGa22/+2/7a2///bkDrbkGbbtmbbtpDbtrbb25Db27bb/7bb/9vb////tmb/25D/27b//7b//9v////elAsMAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAKXUlEQVR4nO2dDXfayBlGZW/c2t3ESY3r3W7jpClkvaZps61FMP//j1WjDyAggYSEUK/vPTkORiA9nqsZvRokO1oImujUAeS4KBiOguEoGI6C4SgYjoLhKBiOguEoGI6C4SgYjoLhKBiOguEoGI6C4SgYjoLhKBiOguF0IPj5Q3Sz8dR8dPH0/UvOH9tv6PA8ZZRlrMjZZ/w8/Xx0WWz3y+soevNw6Po6EDy7itKm+tcvy6dOKrjIU8aejAMQnKdfCZ5G75MHZ+MD19eB4OnZz2Hzs6vL5VMnFZznKePAjH3Gz9MvBacPWtBe8POHi69XN2Foic5/SxotS/XqU3R2nzbismd8+xhFb58Wz5+i6F3rre7Nk8j8Y5Lhb3chR77tNOPj7C6KXo0XRcbFtyTQ9cOyByddKOG+iBu61Nu73gQX6ZeC4yRKG9oLTnpFkuop7R3zpeCz+zCsrAtOHj98S76fRvfTlqFr5jl/mF2dvZ/frbadZbx8CrlWGc8fvuUZ864aR6u3hJfGV70JLtIvBbdtq/aCQ4JJMqp8LzjJmOx764LjUDxMz8bT6If3VYfILijLU2w7G6L//Y/X0Spjuiz5shI8HyWrKN4S/u9xiC7SD0dw+sOHVigRfLMueBql3M+zEfJYlOYptp0+d3f2y++jVca0Bb8TPIkuQ0tnbwmL+xO8TD+cITo7ZEXF8LenB6f8/ilqVzg0zlNsOzwXWmyej72lPTgM0ItF8ZZ+e/AyfZpuEEXWNDREdiy7XGRFSkgVvV8VLatjcNqbwkhZ50S1ZZ6NHe6haK042bum0Srj5jE4HaDTIvuh2Fcz5X2wTJ8MI++zov/Ep0n5pkOwz9H5Q5yVnMsKNf8+q6LD2PyQVtFvj3YQXuVZF1xsO834OXn4KeyQ5VV0nPeh4i19VtFrrfmcxIzehXb6cnXiiQ4ZMgqGo2A4CoajYDgK7oT4Mj+7GhwK7oLnj+Pp5ez6mDOwh6LgLpj/5XFyk3w5dY4SFNwFz3//7XZsDwYTRxf/uT3eJygtUDAcBXfBfHS8T09aouBumEa1LuXsHwV3xjQa4pmwgrshDj14iCdKQfB8lF2e0uOlrY0Yer78GshhYg+GkwsOnWS4HWT4+aaDHWEywc8fwuU1lTd8nJyh55vfjif38SCH6UxwWh3ULhGi7tmzxf+DfNP6c9G95jukB3d23F6m27fG0+SL6uf7OI4vawiut7vUpk6+ZsfgjgJu7Xd719hjvrJ+sXeN8cV/6920Wmtte1fQIN8hGzs4YOWA0m0tf9DPtHO063hMaPn2Ru3XbGMHBtx7pDhZA9Y4iKUv27m06Xl6r+2XL5qUB8wuAt+8qr5xA+5/2b4XVOQ7cG2LGm3WbI2TUCNsV9Gb7XfgDtgm31oVvU1a2ywWm59kN2jAGq+ss8a6BWqNrTYzW7xpz/KKKn8I7Zcv+lz6YXUeeZW8zmYPGcX3vrw8X7O1tTgAHljlD6H98kXlMzHFHvjjY9l7Oom2N+CufBUJSoqQNqXNomaVv30WN4T22zlE53cz7j+GHB5tb8Cd+WrUCG3dbq+xAQNov51DdI3VtRj3KtZYSnm+rWPcRpou3NbJN//p18G2X96DR7uGwJJjSFGqdHR+s7cHl+erPsZ1GW5vviTdzjmOk7Zfu0mBzjjs56o6xvWdb/7XfzbqwX3mq9ODK99W+X2bb8uoyrd5jDtVvsb0l29tabw9zpQXMb0G3JmvkoEIHkD7rS2tfaLea8Bd+arpNV/4/WqlI8wQ2m9t6eahrKSIOUHAXfmq6Tdf1fWUQ2i/9WPw1hBYUcT0GnBXvmp63wEnZSXCENpv91KLmJJ1VREPsgg8Ruu+QMJheJiXjCm4A6ZlnXQgKLg9lVX0EFAwHAV3QeOZwP5QcGc0mWnrDwV3xhDvLVRwhzSZaesPBXdB45m2/mgqOC6mXePS+de1Z6elH05lS6fRsX7nu/k2aCh4fjvORqLlg/LFYZZuK+By6ez6KZ+m7RrzbdJQcFj1x/H6g/LFi+ePP28F3PPmLjDfJg0Fh6v3w1X8qwfli5MBZnuIWS2dXR1pbs98mxxJcLKP7QgYXxxrCDTfJkcaoqdlVeVq6U3pnTwdYL5NjlZklVSBy6XhJo/JUU4qzLfJQadJYc5mR5mfTelUlflh6eS4pyHmW+FEBxwFw1EwHAXDUTAcBcNRMBwFw1EwHAXDUTAcBcNRMBwFw1EwHAXDUTCc9oLnPz2V/uXc9IqE0mvDkne03mp9Xni+9oIr/i7y7F34Wn7xX6/34b3wfK0FP3+ILr5ef31zF/05/FmKuLhaKPz60Gn06u4+u89ikl4IGO6Fvwl/MLu/27Reer5OevDs+uufxrPk3/XXZHdML90Nl4bNfnycXd0ny5NvksfJ3hhfZleUTXv8M50vPF9XgsOX5N+X4nreMPCEo0iSdnYVnY2TdOEFV9n+WXLF4NF44fm6Fny5ejYPGJ8/zm/HyfiSpkoi3p+yAV9cvo4FJ0NNVhfkQ8x8FIaV+Gy8mN++eVxMw80XN2U3bRyPF56vg9OkUSgS8oBPG0XC2ev7+Sj6wyjsdeH5Sfr7wvosYl56vqNNdGRl/or1O3GG8OtKXkq+481kfX+ciNfuteh3IqGKF5LPqUo4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqGo2A4CoajYDgKhqNgOAqG8z/TYQmM9gUU/AAAAABJRU5ErkJggg==" /><!-- --></p>
+<ul>
+<li>Create data set, my_data, for all data on chemicals A, B, C, in
+R</li>
+</ul>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" tabindex="-1"></a>my_data <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">get_cheminfo</span>(<span class="at">info =</span> <span class="st">&quot;all&quot;</span>,<span class="at">suppress.messages =</span> <span class="cn">TRUE</span>), </span>
+<span id="cb36-2"><a href="#cb36-2" tabindex="-1"></a>                  Compound <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;A&quot;</span>,<span class="st">&quot;B&quot;</span>,<span class="st">&quot;C&quot;</span>))</span></code></pre></div>
+<ul>
+<li>Export data set, my_data, from R to csv file called my_data.csv in
+the current working directory</li>
+</ul>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a><span class="fu">write.csv</span>(my_data, <span class="at">file =</span> <span class="st">&quot;my_data.csv&quot;</span>)</span></code></pre></div>
+<div id="mean-and-median-fraction-unbound-in-plasma" class="section level4">
+<h4>Mean and Median Fraction Unbound in Plasma</h4>
+<p>Create a data.frame with all the Fup values, we ask for
+model=“schmitt” since that model only needs fup, we ask for
+“median.only” because we don’t care about uncertainty intervals
+here:</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" tabindex="-1"></a><span class="fu">library</span>(httk)</span>
+<span id="cb38-2"><a href="#cb38-2" tabindex="-1"></a>fup.tab <span class="ot">&lt;-</span> <span class="fu">get_cheminfo</span>(<span class="at">info=</span><span class="st">&quot;all&quot;</span>,</span>
+<span id="cb38-3"><a href="#cb38-3" tabindex="-1"></a>                        <span class="at">median.only=</span><span class="cn">TRUE</span>,</span>
+<span id="cb38-4"><a href="#cb38-4" tabindex="-1"></a>                        <span class="at">model=</span><span class="st">&quot;schmitt&quot;</span>,</span>
+<span id="cb38-5"><a href="#cb38-5" tabindex="-1"></a>                        <span class="at">suppress.messages =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p>Calculate the median, making sure to convert to numeric values:</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a><span class="fu">median</span>(<span class="fu">as.numeric</span>(fup.tab<span class="sc">$</span>Human.Funbound.plasma),<span class="at">na.rm=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## Warning in median(as.numeric(fup.tab$Human.Funbound.plasma), na.rm = TRUE): NAs
+## introduced by coercion</code></pre>
+<pre><code>## [1] 0.1773</code></pre>
+<p>Calculate the mean:</p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">as.numeric</span>(fup.tab<span class="sc">$</span>Human.Funbound.plasma),<span class="at">na.rm=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## Warning in mean(as.numeric(fup.tab$Human.Funbound.plasma), na.rm = TRUE): NAs
+## introduced by coercion</code></pre>
+<pre><code>## [1] 0.3368394</code></pre>
+<p>Count how many non-NA values we have (should be the same as the
+number of rows in the table but just in case we ask for non NA
+values:</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a><span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(fup.tab<span class="sc">$</span>Human.Funbound.plasma))</span></code></pre></div>
+<pre><code>## [1] 1739</code></pre>
+</div>
+<div id="user-notes" class="section level4">
+<h4>User Notes</h4>
+<ul>
+<li>When using the CAS number as a unique chemical identifier with
+‘httk’ functions it is best to type these numbers directly (i.e. by
+hand) into the console, script, Rmarkdown, etc. to avoid unnecessary
+error messages. Webpages, word documents, and other sources of these CAS
+numbers may use a different character encoding that does not match those
+used in the ‘httk’ data sources.</li>
+</ul>
+</div>
+</div>
+<div id="help" class="section level2">
+<h2>Help</h2>
+<ul>
+<li>Getting help with R Package httk</li>
+</ul>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a><span class="fu">help</span>(httk)</span></code></pre></div>
+<ul>
+<li>You can go straight to the index:</li>
+</ul>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" tabindex="-1"></a><span class="fu">help</span>(<span class="at">package =</span> httk)</span></code></pre></div>
+<ul>
+<li>List all vignettes for httk</li>
+</ul>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a><span class="fu">vignette</span>(<span class="at">package =</span> <span class="st">&quot;httk&quot;</span>)</span></code></pre></div>
+<ul>
+<li>Displays the vignette for a specified vignette</li>
+</ul>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" tabindex="-1"></a><span class="fu">vignette</span>(<span class="st">&quot;1_IntroToHTTK&quot;</span>)</span></code></pre></div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

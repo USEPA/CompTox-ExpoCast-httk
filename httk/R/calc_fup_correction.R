@@ -88,7 +88,7 @@
 #' 
 #' \insertRef{waters2008validation}{httk}
 #'
-#' @keywords in-vitro
+#' @concept in vitro toxicokinetics
 #'
 #' @seealso \code{\link{apply_fup_adjustment}}
 #'

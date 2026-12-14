@@ -40,7 +40,9 @@
 #'
 #' @author John Wambaugh
 #'
-#' @keywords Parameter in-vitro
+#' @concept model parameterization
+#' @concept literature data retrieval
+#' @concept in vitro toxicokinetic properties
 #'
 #' @seealso \code{\link{chem.physical_and_invitro.data}}
 get_fup <- function(chem.cas=NULL,

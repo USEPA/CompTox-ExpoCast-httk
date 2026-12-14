@@ -26,4 +26,5 @@ Unfortunately for this vignette there are too many ToxCast data to fit into a
 only those data. In addition, out of 78 columns in the data, we will keep only 
 eight.
 }
-\keyword{data}
+\concept{data}
+\keyword{datasets}

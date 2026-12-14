@@ -17,7 +17,8 @@
 #' @return Vector of hematocrit percentages corresponding to the input vector
 #'   of ages.
 #'
-#'@keywords httk-pop
+#'@concept httk-pop
+#'@concept physiological parameters
 #'
 #'@author Caroline Ring
 #'

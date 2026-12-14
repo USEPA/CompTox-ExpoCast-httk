@@ -82,7 +82,7 @@
 #' @references
 #' \insertRef{pearce2017evaluation}{httk}
 #'
-#' @keywords Parameter pbtk
+#' @concept partition coefficients
 #' 
 #' @examples
 #' 

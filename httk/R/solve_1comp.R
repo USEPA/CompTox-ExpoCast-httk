@@ -141,7 +141,10 @@
 #' @references 
 #' \insertRef{pearce2017httk}{httk} 
 #'
-#' @keywords Solve 1compartment
+#' @concept model solvers
+#' @concept 1compartment model
+#' @concept oral route
+#' @concept intravenous route
 #'
 #' @examples
 #' 

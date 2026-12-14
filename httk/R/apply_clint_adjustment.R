@@ -36,7 +36,7 @@
 #' \insertRef{kilford2008hepatocellular}{httk} 
 #' \insertRef{wetmore2015incorporating}{httk}
 #'
-#' @keywords in-vitro
+#' @concept in vitro toxicokinetics 
 #'
 #' @seealso \code{\link{calc_hep_fu}}
 #'

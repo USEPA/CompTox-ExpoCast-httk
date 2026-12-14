@@ -242,9 +242,11 @@ eta_free \tab Effective availability ratio \tab fraction \cr
 }
 }
 \description{
-Evaluate the Armitage model for chemical distributon \emph{in vitro}. Takes input
-as data table or vectors of values. Outputs a data table. Updates over
-the model published in Armitage et al. (2014) include binding to plastic walls
+Evaluate the \insertCite{armitage2014application}{httk} model for 
+chemical distributon \emph{in vitro}. Takes input
+as data table or vectors of values. Outputs a data table. Updates to the original
+the model, made to be somewhat consistent with \insertCite{armitage2021update}{httk}, 
+include binding to plastic walls
 and lipid and protein compartments in cells.
 }
 \examples{
@@ -289,7 +291,8 @@ chem.physical_and_invitro.data <- add_chemtable(
   logWSol="logWSol",
   MP="MP"),
   species="Human",
-  reference="CompTox Dashboard 31921")
+  reference="CompTox Dashboard 31921",
+overwrite=TRUE)
 
 # Run the Armitage et al. (2014) model:
 out <- armitage_eval(
@@ -303,10 +306,14 @@ print(out)
 }
 }
 \references{
-\insertRef{armitage2014application}{httk}
+\insertAllCited{}
 
-\insertRef{honda2019using}{httk}
+\insertRef{honda2019using}{httk} 
+
+\insertRef{scherer2026characterizing}{httk}
 }
 \author{
 Greg Honda, Meredith Scherer adapted from code by James Armitage, Jon Arnot
 }
+\concept{armitage model}
+\concept{in vitro distribution}

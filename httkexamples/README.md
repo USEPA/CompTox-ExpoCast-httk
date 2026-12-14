@@ -28,18 +28,32 @@ httk.vignettes()
 vignette("IntroToHTTK")
 ```
 
+## UL Research Institutes - Chemical Insights
+
+[UL Research Institutes](https://ul.org/) is a nonprofit safety-science organization whose legacy traces back to the historic Underwriters Laboratories, founded in 1894. For more than 130 years, the UL enterprise has been working toward the mission of a safer world. [Chemical Insights](https://ul.org/institutes-offices/chemical-insights/), one of six research institutes within ULRI, advances scientific understanding of how chemical exposures impact human health.
+
+We are committed to producing peer-reviewed, open-access research that serves as a trusted resource for the public and scientific community.
+
+We emphasize rigorous scientific peer review:
+
+1.	Wherever possible, we integrate existing, peer-reviewed data and tools.
+2.	When creating new data or methods, we submit them to external peer review to ensure quality and credibility.
+
+Our goal is to inform standards and support evidence-based decision-making to protect public health. We are passionate about advancing scientific discovery and applying it to real-world health challenges.
+
 ## Authors
 
 ### Principal Investigator 
-John Wambaugh [John.Wambaugh@UL.org]
+[John Wambaugh](John.Wambaugh@UL.org)
 
 ### Vignette Authors
-Robert Pearce,
-Caroline Ring [Ring.Caroline@epa.gov],
-Greg Honda [honda.gregory@epa.gov], 
-Matt Linakis [MLINAKIS@ramboll.com],
-Dustin Kapraun [kapraun.dustin@epa.gov],
-Kimberly Truong [truong.kimberly@epa.gov],
-Annabel Meade [aemeade7@gmail.com], 
-Celia Schacht [Schacht.Celia@epa.gov], and
-Elaina Kenyon
+[Robert Pearce](robertgraftonpearce@gmail.com),
+[Caroline Ring](Ring.Caroline@epa.gov),
+[Greg Honda](honda.gregory@epa.gov), 
+[Matt Linakis](MLINAKIS@ramboll.com),
+[Dustin Kapraun](kapraun.dustin@epa.gov),
+[Kimberly Truong](kttruong258@gmail.com),
+[Annabel Meade](ameade@ara.com), 
+[Celia Schacht](Schacht.Celia@epa.gov), and
+Elaina Kenyon (EPA, retired)
+

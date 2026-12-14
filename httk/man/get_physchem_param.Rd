@@ -4,7 +4,13 @@
 \alias{get_physchem_param}
 \title{Get physico-chemical parameters from chem.physical_and_invitro.data table}
 \usage{
-get_physchem_param(param, chem.name = NULL, chem.cas = NULL, dtxsid = NULL)
+get_physchem_param(
+  param,
+  chem.name = NULL,
+  chem.cas = NULL,
+  dtxsid = NULL,
+  cichem = NULL
+)
 }
 \arguments{
 \item{param}{The desired parameters, a vector or single value.}
@@ -15,26 +21,29 @@ get_physchem_param(param, chem.name = NULL, chem.cas = NULL, dtxsid = NULL)
 
 \item{dtxsid}{EPA's 'DSSTox Structure ID (https://comptox.epa.gov/dashboard)
 the chemical must be identified by either CAS, name, or DTXSIDs}
+
+\item{cichem}{Internal chemical identifier code
+the chemical must be identified by either CAS, name, DTXSIDs, or cichem}
 }
 \value{
 The parameters, either a single value, a named list for a single chemical, or a list of lists
 }
 \description{
-This function retrieves physico-chemical properties ("param") for the 
+This function retrieves physico-chemical properties ("param") for the
 chemical specified by chem.name or chem.cas from the table
-\code{\link{chem.physical_and_invitro.data}}. This 
+\code{\link{chem.physical_and_invitro.data}}. This
 function is distinguished from \code{\link{get_invitroPK_param}} in that
-there are no species-specific values. Physically meaningful values for 
-ionization equilibria are NA/none (that is, no ionization), a single value, 
-or a series of values separated by commas. If logMA (log10 membrane affinity) 
-is NA, we use calc_ma() to predict it later on in the model parameterization 
+there are no species-specific values. Physically meaningful values for
+ionization equilibria are NA/none (that is, no ionization), a single value,
+or a series of values separated by commas. If logMA (log10 membrane affinity)
+is NA, we use calc_ma() to predict it later on in the model parameterization
 functions.
 }
 \details{
-Note that this function works with a local version of the 
-\code{\link{chem.physical_and_invitro.data}} table to allow users to 
+Note that this function works with a local version of the
+\code{\link{chem.physical_and_invitro.data}} table to allow users to
 add/modify chemical
-data (for example, adding new data via \code{\link{add_chemtable}} or 
+data (for example, adding new data via \code{\link{add_chemtable}} or
 loading in silico predictions distributed with httk via
 \code{\link{load_sipes2017}}, \code{\link{load_pradeep2020}},
 \code{\link{load_dawson2021}}, or \code{\link{load_honda2023}}).
@@ -42,9 +51,9 @@ loading in silico predictions distributed with httk via
 User can request the following via argument param (case-insensitive):
 \tabular{lll}{
 \strong{Parameter} \tab \strong{Description} \tab \strong{Units} \cr
-MW  \tab Molecular weight \tab g/mole \cr 
+MW  \tab Molecular weight \tab g/mole \cr
 pKa_Donor \tab Hydrogen donor ionization equilibria (acidic pKa) \tab pH \cr
-pKa_Accept \tab Hyrdogen acceptor ionization equilibria (basic pKa \tab pH \cr 
+pKa_Accept \tab Hyrdogen acceptor ionization equilibria (basic pKa \tab pH \cr
 logMA \tab log10 Membrane Affinity \tab unitless \cr
 logP \tab log10 Octanol:Water Partition Coefficient (hydrophobicity) \tab unitless \cr
 logPwa \tab log10 Water:Air Partition Coefficient \tab unitless \cr
@@ -71,7 +80,9 @@ get_physchem_param(chem.cas="71751-41-2","pKa_Accept")
 # If logMA (log10 membrane affinity) is NA, we use calc_ma() to predict it
 # in the parameterization functions:
 get_physchem_param(chem.cas="71751-41-2","logMA")
-parameterize_steadystate(chem.cas="71751-41-2")
+# 6-Desisopropylatrazine also has logMA==NA and has sufficient data for
+# the 3compartmentss model, unlike Abamectin (71751-41-2) above:
+parameterize_steadystate(chem.cas="1007-28-9")
 
 }
 \seealso{
@@ -84,3 +95,6 @@ parameterize_steadystate(chem.cas="71751-41-2")
 \author{
 John Wambaugh and Robert Pearce
 }
+\concept{literature data retrieval}
+\concept{model parameterization}
+\concept{physico-chemical properties}

@@ -34,10 +34,10 @@ overrides chem.name and chem.cas.}
 
 \item{pH}{pH where ionization is evaluated.}
 
-\item{pKa_Donor}{Compound H dissociation equilibirum constant(s).
+\item{pKa_Donor}{Compound H dissociation equilibrium constant(s).
 Overwrites chem.name and chem.cas.}
 
-\item{pKa_Accept}{Compound H association equilibirum constant(s).
+\item{pKa_Accept}{Compound H association equilibrium constant(s).
 Overwrites chem.name and chem.cas.}
 
 \item{fraction_charged}{Fraction of chemical charged at the given pH}
@@ -73,4 +73,6 @@ according to hydrogen ionization equilibria (pKa_Donor, pKa_Accept) using
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{Parameter}
+\concept{chemical ionization}
+\concept{model parameterization}
+\concept{physico-chemical properties}

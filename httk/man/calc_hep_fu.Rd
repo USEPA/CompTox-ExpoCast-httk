@@ -69,4 +69,4 @@ likely take longer than hepatocyte assay itself.
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{in-vitro}
+\concept{in vitro toxicokinetics}

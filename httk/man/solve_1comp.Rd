@@ -222,5 +222,7 @@ head(solve_1comp(chem.cas = "6385-62-2", physchem.exclude = FALSE))
 \author{
 Robert Pearce
 }
-\keyword{1compartment}
-\keyword{Solve}
+\concept{1compartment model}
+\concept{intravenous route}
+\concept{model solvers}
+\concept{oral route}

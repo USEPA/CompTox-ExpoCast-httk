@@ -7,16 +7,22 @@ THIS.MODEL <- "pfas1compartment"
 model.list[[THIS.MODEL]]$Description <- "One compartment model with PFAS resorption"
 
 # Reference
-model.list[[THIS.MODEL]]$Reference <- "Wambaugh et al. (submitted)"
+model.list[[THIS.MODEL]]$Reference <- "Wambaugh et al. (2026)"
 
 # DOI
-model.list[[THIS.MODEL]]$DOI <- NULL
+model.list[[THIS.MODEL]]$DOI <- "https://doi.org/10.1016/j.comtox.2026.100408"
 
 # Dose this model work with Monte Carlo parameter sampling?
-model.list[[THIS.MODEL]]$monte.carlo <- TRUE
+model.list[[THIS.MODEL]]$monte.carlo <- FALSE
 
 # Analytic expression for steady-state plasma concentration.
 model.list[[THIS.MODEL]]$analytic.css.func <- "calc_analytic_css_1comp"
+
+# This is an empirical (not physiologically-based) model whose analytic Css
+# calculation genuinely requires Vdist (unlike PBTK-style models, where
+# Vdist is only included for calculating elimination rate/half-life
+# elsewhere and is not needed for the Css calculation itself):
+model.list[[THIS.MODEL]]$empirical <- TRUE
 
 # When calculating steady-state, which compartment do we test? 
 # ("C" is preprended):

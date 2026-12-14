@@ -31,6 +31,7 @@ overrides chem.name and chem.cas.}
 
 \item{input.units}{Units of the dose values being scaled. (Default is NULL.) 
 Currently supported units "mg/L", "ug/L","ug/mL", "uM", "umol/L", "ug/dL",
+
 "ug/g", "nmol/L", "nM", and "ppmw" (supported input.units subject to change).}
 
 \item{output.units}{Desired units (either "mg/L", "mg", "umol", or default
@@ -59,4 +60,5 @@ scale factor of 1
 \author{
 John Wambaugh and Sarah E. Davidson
 }
-\keyword{Dynamic}
+\concept{dosing}
+\keyword{internal}

@@ -1,3 +1,45 @@
+# httk 3.0.0 (2026-11-18)
+This version accompanies the newly submitted manuscript: "The Toxicokinetic Data Landscape for a Global Chemical Collection"
+
+## New Features
+* Re-factored underlying data structures to make code faster through better alignment with [tidyverse](https://tidyverse.org/) principles for data manipulation and analysis. While some httk developers (including Caroline Ring and Greg Honda) have been using elements of tidy within httk for some time, the core data table (chem.physical_and_invitro.data) was slow, giant, and old fashioned. As we push upward in the number of chemicals it was becoming unsustainable. With the help of Claude Sonnet 5 we have refactored chem.physical_and_invtro.data as a list with five tibbles: chemicals, chemprop, invitrotk, synonyms, and refs. The goal was to be fully backward compatible without changing how functions operated externally. Updated functions are: `add_chemtable`, `get_chem_id`, `get_cheminfo`, `get_physchem_param`, `get_invitroPK_param`. These functions are how you are supposed to interact with chem.physical_and_invitro_data but if you find yourself breaking this rule, you will need to specify the sub-table and use the dplyr tools rather than the data.frame methods. For example chem.physical_and_invitro.data$invitrotk %>% dplyr::left_join(chem.physical_and_invitro.data$chemicals, by=c("chem_id_fk"="chem_id")) gives you all the invitro data with CAS and DTXSID. That is, some objects that used to be data.frames are now turned into tibbles, which throw more error messages. 
+* Converted unit testing in /tests folder and examples to [testthat](https://cran.r-project.org/package=testthat) functions, developers can now more easily check code changes with devtools::test()
+* `check_model` and `get_cheminfo` has been sped up by caching previous calls. Cache is reset whenever `add_chemtable` or `reset_httk` is called.
+* New wrapper function `parameterize_model` allows for consistent workflow where user can set a variable for the model being used such as MODEL <- "pbtk", then call wrapper function, p <- parameterize_model(chem.name=MY.CHEM, model=MODEL), and then solve for other properties such as Cvt <- solve_model(parameters=p, model=MODEL).
+* New function `get_modelinfo` has been added to retrieve model information from modelinfo files (see `list_models`)
+* Caco-2 membrane permeability data now accessible with `get_cheminfo`
+* Added new in vitro data (Clint) from [Ellison et al. (2026)](https://doi.org/10.1093/toxsci/kfag086) in rabbit, mouse, and mostly rat
+* Added new pharmaceutical in vitro data (Clint and Fup) from [Tess et al. (2023)](https://doi.org/10.1208/s12248-023-00800-x) and [Jones et al. (2022)](https://doi.org/10.1124/dmd.121.000784) have been added to `chem.physical_and_invitro.data`, there are now 1220 chemicals with base HTTK data
+* Added new pharmaceutical in vivo data (Rblood2plasma) from from [Mamada et al. (2021)](https://doi.org/10.1007/s11030-021-10186-7)
+* Added new pharmaceutical in vitro (Fup) and in vivo (Foral) data from [Cai et al. (2026)](https://doi.org/10.1016/j.dmd.2026.100341)
+* Added new pharmaceutical in vitro (Fup) data for highly bound drugs from [Gogola et al. (2025)](https://doi.org/10.1016/j.jpba.2025.116665) and [Kazmi et al. 2026](https://doi.org/10.1016/j.dmd.2026.100358) -- for Kazmi cross-lab trial data we use the means across all reported measurements (thank you Hilary Davis!)
+* Added new pharmaceutical in vivo (Foral) data from [Huth et al. (2026)](https://doi.org/10.1016/j.xphs.2026.104485)
+* Added new data object chem.physical_and_invitro.data$refs consisting of a tibble listing DOI and PMID for all data cited in chem.physical_and_invitro.data
+
+## Bug fixes
+* Made family of functions `calc_total_clearance`, `calc_half_life`, `calc_elimination_rate` work with 1 compartment and pfas models.
+* Same family of functions (plus `calc_vdist`) now only display a message describing units of the primary function call.
+* `get_cheminfo` no longer ignores argument median.only for membrane permeability (Papp)
+* `get_cheminfo` now displays appropriate list of chemicals for model "pfas1compartment"
+* Changed C code for several PBTK models to permit "negative concentrations" so that the ODE solvers had an easier time. Actual concentrations at all observed times still follow mass balance. (Thanks Dustin Kapraun!!)
+* Resorption factor was not being applied to PFAS chemicals in httk-pop Monte Carlo sampling for model "sumclearancesplus"
+* [Endo et al. (2011)](https://doi.org/10.1021/es200855w) reports membrane affinities from multiple studies for some chemicals. We now take the mean across studies rather than the first value (Thanks Caroline Ring).
+* Added "Chemical.Class" parameter to model "sumclearancesplus" so that `calc_ma` can apply PFAS-specific membrane affinity adjustement (due to [Droge (2019)](https://doi.org/10.1021/acs.est.8b05052)) when doing Monte Carlo -- previously the non-PFAS membrane affinity was being used in Monte Carlo with these models
+* Corrected error in how days to steady-state was calculated for chemicals that take a long time in `calc_css`.
+* suppress.messages argument more thoroughly propogated throughout functions
+
+## Enhancements
+* Model "sumclearancespfas" was renamed "sumclearancesplus" to emphasize that it works for both PFAS and non-PFAS chemcials as long as Clint and fup are available.
+* Added parameter Vdist (volume of distribution) to models "sumclearances", "sumclearancesplus", "pbtk", "gas_pbtk" to make explicit how half-lives and elimination rates are calculated from total clearance (`calc_total_clearance`). Volume of distribution is calculated using partition coefficients from `predict_partitioning_schmitt` as in [Pearce et al. (2017)](https://doi.org/10.1007/s10928-017-9548-7) Equation 14. Calculation will fail (NA) if fup is unavailable.
+* Updated chemical list memberships
+* `calc_vdist` has been rewritten to be more model agnostic -- if you feed it pairs of partition coefficients ("K[TISSUE]2pu") and volumes ("V[TISSUE]c") it will roll them all up into a volume of distribution.
+* Switched from usage of keywords to concepts in Roxygen documentation -- user documentation should be easier to read.
+* `calc_fbio.oral` and `get_fbio` modified to be more efficient (avoiding recursive calls to `calc_fbio_oral` from within `parameterize_steadystate`)
+* Additional QSPR predictions have been made with the [Dawson et al. (2021)](https://doi.org/10.1021/acs.est.0c06117) QSPR model  model for several thousand chemicals -- accessible from `load_dawson2021` 
+* Argument default.to.human added to `parameterize_pfas1comp` to allow consistency with other parameterization functions, but the argument is ignored.
+* Argument suppress.messages added to `load_sipes2017`, `load_pradeep2020`, `load_dawson2021`, and `load_honda2025`
+* Painfully updated chemical identities in chem.physical_and_invitro.data to reflect information obtained from cheminformatic API's
+
 # httk 2.7.4 (2025-12-08)
 
 New version released to address CRAN requirements with respect to figure widths in documentation.
@@ -14,7 +56,7 @@ John Wambaugh has departed EPA but intends to remain a key developer of this pac
 * New function `httk_vignettes` lists all locally available vignettes. If [httkexamples](https://CRAN.R-project.org/package=httkexamples) is installed, the additional vignettes are listed.
 * Giving argument period=0 to `solve_gas_pbtk` now simulates a single (non-repeating) dose
 * Figure widths in documentation changed to pixels rather than inches for CRAN compliance
-* Chemical lists for function `in.list` updated and DTXSID's added. New list "PFAS" added. List "ExpoCast" renamed to "SEEM" for "systematic empirical evaluation of models". Lists contain subsets of chemical within table chem.phys_and_invitro.data only -- they are not necessarily comprehensive.
+* Chemical lists for function `in.list` updated and DTXSID's added. New list "PFAS" added. List "ExpoCast" renamed to "SEEM" for "systematic empirical evaluation of models". Lists contain subsets of chemical within table chem.physical_and_invitro.data only -- they are not necessarily comprehensive.
 
 ## Bug fixes
 * Corrected issue in `invitro_mc` where simulating population variability for Clint = 0.0 led to NA values.
@@ -44,7 +86,7 @@ This version addresses CRAN errors by making changes to the tests for the dermal
 * Added additional supplementary tables from Scherer et al. (submitted)
 * Expanded `list_models` to provide description, reference, and DOI for models -- modelinfo files now can contain this information
 * Updated in vivo PK data fits from [CvTdb](https://github.com/USEPA/CompTox-PK-CvTdb). Tables `chem.invivo.PK.summary.data` and `chem.invivo.PK.aggregate.data` have more empirical parameters by dose-species-chemical and species-chemical, respectively. Fits made using [invivoPKfit](https://CRAN.R-project.org/package=invivoPKfit). Unfortunately table `chem.invivo.PK.data` has been removed because the CvT data are now too large for distribution through CRAN but are still available from [GitHub](https://github.com/USEPA/CompTox-PK-CvTdb).
-* Warning message added to `add_chemtable` to indiate when pre-existing data in `chem.phys_and_invitro.data` prevented new data from being added. Set overwrite=TRUE to overwrite pre-existing data. (thank you jessica-ewald)
+* Warning message added to `add_chemtable` to indiate when pre-existing data in `chem.physical_and_invitro.data` prevented new data from being added. Set overwrite=TRUE to overwrite pre-existing data. (thank you jessica-ewald)
 
 ## Bug fixes
 * ODE solver and precision for dermal model tests changed to improve stability across platforms
@@ -496,7 +538,7 @@ tissues needed for a model from `modelinfo_X.R` variable ***alltissues***
 [Armitage et al. (2014)](<https://doi.org/10.1021/es501955g>) functions 
 (thank you Madison Feshuk)
 * Expanded documentation for function `get_cheminfo` and table 
-***chem.phys_and_invitro.data*** (thank you Lynne Haber and Mark Bradley)  
+***chem.physical_and_invitro.data*** (thank you Lynne Haber and Mark Bradley)  
 * Expanded example for `add_chemtable` to address ionization (thank you Johann Fribl)
 * Added ***Clint*** data from Dawson (2021) training set (CHEMBL)
 * Revised `get_cheminfo` to incorporate a chemical class filter to remove 

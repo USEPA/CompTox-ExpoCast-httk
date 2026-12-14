@@ -122,6 +122,8 @@
 #' 
 #' @author John Wambaugh
 #'
+#' @concept model evaluation 
+#'
 #' @references 
 #' \insertRef{davidson2025enabling}{httk}
 #'
@@ -147,7 +149,9 @@ benchmark_httk <- function(
   Compound <- Source <- Reference <- fu <- Exp_PC <- Tissue <- Species <- 
     CAS <- logMA <- Benchmark <- Version <- Value <- NULL
   SLE.AUC <- SLE.Cmax <- SLE.nomc <- SLE.wetmore <- NULL
+  propert <- NULL
   Media <- NULL
+  property <- NULL
   ## Call a copy of the data.tables from httk - local copy from the package 
   chem.ivv.PK.agg <- data.table::copy(httk::chem.invivo.PK.aggregate.data)
   # Use only the plasma data for individual dose treatments:
@@ -160,7 +164,7 @@ benchmark_httk <- function(
   if (basic.check)
   {
     cat("Running Basic check...\n")
-    MW.BPA <- httk::chem.physical_and_invitro.data[chem.physical_and_invitro.data$CAS=="80-05-7","MW"] 
+    MW.BPA <- httk::get_physchem_param(param="MW", chem.cas="80-05-7")
     set.seed(1234)
     if (!("method" %in% formalArgs(calc_mc_css)) |
         !is.null(formals(calc_mc_css)[["method"]]))
@@ -488,6 +492,7 @@ benchmark_httk <- function(
   {
     cat("Running Tissue Partition Coefficients check...\n")
     pc.table <- NULL
+    pc.data <- httk::pearce2017data
     # Subset 'pc.data' - exclude chemicals for <justification for exclusion>
     pc.data <- subset(pc.data,fu != 0 & Exp_PC != 0 & Tissue %in% c("Adipose","Bone","Brain","Gut",
         "Heart","Kidney","Liver","Lung","Muscle","Skin","Spleen","Blood Cells") & 
@@ -505,7 +510,10 @@ benchmark_httk <- function(
                     species='rat')
     }
     cas.list <-  cas.list[cas.list %in% pc.data[,'CAS']]
-    ma.data.list <- subset(chem.physical_and_invitro.data,!is.na(logMA))[,'CAS']
+    ma.data.list <- chem.physical_and_invitro.data$chemprop %>%
+      filter(property=='logMA') %>%
+      dplyr::left_join(chem.physical_and_invitro.data$chemicals, by=c("chem_id_fk"="chem_id"))
+    ma.data.list <- ma.data.list[,'CASRN']
     for(this.cas in cas.list)
     {
       if ("suppress.messages" %in% formalArgs(parameterize_schmitt))

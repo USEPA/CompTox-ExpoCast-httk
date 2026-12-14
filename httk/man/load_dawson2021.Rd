@@ -8,13 +8,14 @@ load_dawson2021(
   overwrite = FALSE,
   exclude_oad = TRUE,
   chem_include = NULL,
-  target.env = .GlobalEnv
+  target.env = .GlobalEnv,
+  suppress.messages = FALSE
 )
 }
 \arguments{
 \item{overwrite}{Only matters if load.image=FALSE. If overwrite=TRUE then
 existing data in chem.physical_and_invitro.data will be replaced by any
-predictions in Dawson et al. (2021) that is for the same chemical and
+predictions in \insertCite{dawson2021qsar}{httk}, that is for the same chemical and
 property. If overwrite=FALSE (DEFAULT) then new data for the same chemical
 and property are ignored.  Funbound.plasma values of 0 (below limit of
 detection) are overwritten either way.}
@@ -29,6 +30,8 @@ loaded. (Default is `NULL`.)}
 
 \item{target.env}{The environment where the new
 \code{\link{chem.physical_and_invitro.data}} is loaded. Defaults to global environment.}
+
+\item{suppress.messages}{Logical. If TRUE, messages about the loading process are not printed to the console. Default is FALSE.}
 }
 \value{
 \item{data.frame}{An updated version of
@@ -39,7 +42,7 @@ This function returns an updated version of
 \code{\link{chem.physical_and_invitro.data}}
 that includes Clint and Fup predictions from the Random Forest quantitative 
 structure-property relationship (QSPR) models developed and
-presented in Dawson et al. 2021, included in table \code{\link{dawson2021}}.
+presented in \insertCite{dawson2021qsar}{httk}, included in table \code{\link{dawson2021}}.
 }
 \details{
 Because Clint and Fup are the only measurements required for many HTTK models,
@@ -77,7 +80,19 @@ num.chems == length(get_cheminfo())
 # Demonstrate loading data for specific chemicals:
 #
 # Find chemicals with a clint and no fup:
-subset(chem.physical_and_invitro.data,!is.na(Human.Clint) & Human.Funbound.plasma==0)$CAS
+library(dplyr)
+library(magrittr)
+chem.physical_and_invitro.data$invitrotk \%>\%
+  # Organize by chemical:
+  dplyr::group_by(chem_id_fk) \%>\%
+  # Focus on human data:
+  dplyr::filter(species == "Human") \%>\%
+  # Check for chemicals with a Clint but no Funbound.plasma:
+  dplyr::filter(any(parameter == "Clint") & !any(parameter == "Funbound.plasma")) \%>\%
+  # Get the chemical CASRN:
+  dplyr::left_join(chem.physical_and_invitro.data$chemicals, 
+    by=c("chem_id_fk"="chem_id")) \%>\%
+  dplyr::pull(CASRN)
 chem1 <- "32598-13-3"
 chem2 <- "2971-36-0"
 # Take a look at what parameterize_steadystate gives (working from a default fup of 0.005):
@@ -130,7 +145,7 @@ a2[["Funbound.plasma"]] != a10[["Funbound.plasma"]]
 
 }
 \references{
-\insertRef{dawson2021qsar}{httk}
+\insertAllCited{}
 }
 \seealso{
 \code{\link{reset_httk}}

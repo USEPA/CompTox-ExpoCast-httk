@@ -13,11 +13,11 @@ httk_vignettes(vignette = NULL, ...)
 }
 \description{
 This function lists the available vignettes, including those from the
-opetional httkexamples package.
+optional httkexamples package.
 }
 \examples{
 calc_analytic_css(chem.name='Bisphenol-A',output.units='mg/L',
-                 model='3compartment',concentration='blood')
+                  model='3compartment',concentration='blood')
 
 
 }
@@ -27,4 +27,4 @@ calc_analytic_css(chem.name='Bisphenol-A',output.units='mg/L',
 \author{
 John Wambaugh
 }
-\keyword{vignettes}
+\concept{vignettes}

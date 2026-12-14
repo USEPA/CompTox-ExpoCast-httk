@@ -43,4 +43,5 @@ proportions/distributions.
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

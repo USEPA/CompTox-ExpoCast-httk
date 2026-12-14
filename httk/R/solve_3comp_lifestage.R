@@ -133,7 +133,11 @@
 #'
 #' @author Colin Thomson
 #'
-#' @keywords Solve 3compartment lifestage
+#' @concept model solvers
+#' @concept 3compartment model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept lifestage
 #'
 #' @examples
 #'

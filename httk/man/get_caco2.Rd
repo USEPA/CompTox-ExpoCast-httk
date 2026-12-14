@@ -40,5 +40,7 @@ doing monte carlo work it makes sense to ignore the second and third values.
 \author{
 John Wambaugh
 }
-\keyword{Parameter}
-\keyword{oral_bioavailability}
+\concept{in vitro toxicokinetic properties}
+\concept{literature data retrieval}
+\concept{model parameterization}
+\concept{oral bioavailability}

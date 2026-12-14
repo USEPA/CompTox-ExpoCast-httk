@@ -239,5 +239,7 @@ group on reference man. Vol. 23. Pergamon, Oxford. 1975.
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{Parameter}
-\keyword{pbtk}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}
+\concept{pbtk model}

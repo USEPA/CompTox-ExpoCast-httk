@@ -28,6 +28,12 @@
 #' 
 #' @author Meredith Scherer
 #' 
+#' @concept model parameterization
+#' @concept in vitro disposition
+#' 
+#' @references
+#' \insertRef{scherer2026characterizing}{httk}
+#' 
 #' @examples
 #' 
 #' library(httk)
@@ -69,7 +75,7 @@ parameterize_IVD <- function(tcdata = NA, # optionally supply columns logHenry, 
   if(!all(c("logHenry","gswat","MP","MW") %in% names(tcdata))){ #if these columns are not all in tcdata
     # If not, pull them:
     tcdata[, c("logHenry","logWSol","MP","MW") := 
-             as.data.frame(get_physchem_param(param = c("logHenry","logWSol","MP","MW"), 
+             as.list(get_physchem_param(param = c("logHenry","logWSol","MP","MW"), 
                                               chem.cas = casrn))]
     
   }
@@ -130,7 +136,7 @@ parameterize_IVD <- function(tcdata = NA, # optionally supply columns logHenry, 
     .[, MP_C := MP] 
   
   # Delete unnecessary variables (because they were renamed)
-  tcdata[, -c(gkow, MP)]
+  tcdata[, c("gkow", "MP") := NULL]
   
   #### Return data table ####
   return(tcdata)

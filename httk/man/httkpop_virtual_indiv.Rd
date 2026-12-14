@@ -78,5 +78,5 @@ Generate a virtual population by the virtual individuals method.
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
-\keyword{monte-carlo}
+\concept{httk-pop}
+\concept{monte carlo}

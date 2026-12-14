@@ -50,7 +50,7 @@ normal distribution that is truncated at zero
 (using argument \code{cv.params}) or from a normal distribution that is 
 censored for values less than the limit of detection 
 (\code{censored.params}). Coefficient of variation (cv) and limit of
-of detectin can be specified separately for each parameter.
+of detection can be specified separately for each parameter.
 }
 \examples{
 
@@ -79,10 +79,9 @@ monte_carlo(
 
 }
 \references{
-Pearce, Robert G., et al. "Httk: R package for high-throughput 
-toxicokinetics." Journal of statistical software 79.4 (2017): 1.
+\insertRef{pearce2017httk}{httk}
 }
 \author{
 John Wambaugh
 }
-\keyword{Monte-Carlo}
+\concept{monte carlo}

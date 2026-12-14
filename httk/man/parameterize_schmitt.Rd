@@ -121,5 +121,6 @@ calc_vdist(parameters=c(p, PCs))
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{Parameter}
-\keyword{schmitt}
+\concept{Schmitt's method}
+\concept{model parameterization}
+\concept{partition coefficients}

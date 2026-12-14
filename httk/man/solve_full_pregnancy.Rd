@@ -15,7 +15,8 @@ solve_full_pregnancy(
   class.exclude = TRUE,
   physchem.exclude = TRUE,
   track.vars = NULL,
-  plt = FALSE
+  plt = FALSE,
+  suppress.messages = FALSE
 )
 }
 \arguments{
@@ -26,7 +27,7 @@ must be specified.}
 
 \item{dtxsid}{EPA's DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})}
 
-\item{time.course}{Time sequence in days. Default is from 0th week of pregnancy to 
+\item{time.course}{Time sequence in days. Default is from 0th week of pregnancy to
 40th, incremented by day.}
 
 \item{dose}{Amount of a single, initial dose (on day 0) in mg/kg BW.}
@@ -35,7 +36,7 @@ must be specified.}
 
 \item{doses.per.day}{Number of doses per day for 40 weeks.}
 
-\item{class.exclude}{Exclude chemical classes identified as outside of 
+\item{class.exclude}{Exclude chemical classes identified as outside of
 domain of applicability for fetal_pbtk and 1tri_pbtk models (i.e. PFAS chemicals).}
 
 \item{physchem.exclude}{Exclude chemicals on the basis of physico-chemical
@@ -45,21 +46,24 @@ files for fetal_pbtk and 1tri_pbtk.}
 \item{track.vars}{which variables to return in solution output dataframe}
 
 \item{plt}{plots all outputs, if TRUE}
+
+\item{suppress.messages}{Whether or not the output messages are suppressed
+(default FALSE).}
 }
 \value{
-A matrix with columns for time (in days), each compartment, the 
-area under the curve (for plasma vs time), and plasma, and a row for each time 
+A matrix with columns for time (in days), each compartment, the
+area under the curve (for plasma vs time), and plasma, and a row for each time
 point.
 }
 \description{
-This function solves for the amounts (in umol) or concentrations (in uM) of a 
-chemical in different tissues of a maternal-fetal system over the full course 
+This function solves for the amounts (in umol) or concentrations (in uM) of a
+chemical in different tissues of a maternal-fetal system over the full course
 of human pregnancy given a dose and dosing frequency.
 }
 \details{
-The simulation starts at the 0th week and ends at 40 weeks of pregnancy (term), 
-covering all trimesters of human pregnancy. This is accomplished by 
-stitching together the 1tri and fetal PBTK models with appropriate initial 
+The simulation starts at the 0th week and ends at 40 weeks of pregnancy (term),
+covering all trimesters of human pregnancy. This is accomplished by
+stitching together the 1tri and fetal PBTK models with appropriate initial
 conditions, as described in Truong et al. (TBD).
 }
 \examples{
@@ -69,30 +73,30 @@ library(httk)
 
 # dosing schedule of 1 mg/kg BW/day for 40 weeks
 # return solution by hour
-out <- solve_full_pregnancy(chem.name = "fipronil",  
-                           daily.dose = 1, 
+out <- solve_full_pregnancy(chem.name = "caffeine",
+                           daily.dose = 1,
                            doses.per.day = 1,
                            time.course = seq(0, 40*7, 1/24))
-                   
-                               
+
+
 # return solution in chemical amounts for fetal compartments + placenta
-maternal_compts <- c('gutlumen', 'gut', 'liver', 'kidney', 'lung', 'ven', 'art', 
+maternal_compts <- c('gutlumen', 'gut', 'liver', 'kidney', 'lung', 'ven', 'art',
 'adipose','thyroid', 'rest')
 
-fetal_compts <- c(maternal_compts[! maternal_compts \%in\% c('adipose', 'gutlumen') ], 
+fetal_compts <- c(maternal_compts[! maternal_compts \%in\% c('adipose', 'gutlumen') ],
 "brain")
 
-amt.out <- solve_full_pregnancy(chem.name = "fipronil",  
-                               daily.dose = 1, 
+amt.out <- solve_full_pregnancy(chem.name = "caffeine",
+                               daily.dose = 1,
                                doses.per.day = 1,
-                               time.course = seq(0, 40*7, 1), 
+                               time.course = seq(0, 40*7, 1),
                                track.vars = c(paste0("Af", fetal_compts), "Aplacenta"))
 
-# return solution in concentrations for fetal compartments + placenta 
-conc.out <- solve_full_pregnancy(chem.name = "fipronil", 
-                                daily.dose = 1, 
+# return solution in concentrations for fetal compartments + placenta
+conc.out <- solve_full_pregnancy(chem.name = "caffeine",
+                                daily.dose = 1,
                                 doses.per.day = 1,
-                                time.course = seq(0, 40*7, 1), 
+                                time.course = seq(0, 40*7, 1),
                                 track.vars = c(paste0("Cf", fetal_compts), "Cplacenta"))
 
 }
@@ -114,4 +118,9 @@ conc.out <- solve_full_pregnancy(chem.name = "fipronil",
 \author{
 Kimberly Truong
 }
-\keyword{Solve}
+\concept{1tri_pbtk model}
+\concept{fetal_pbtk model}
+\concept{gestational}
+\concept{intravenous route}
+\concept{model solvers}
+\concept{oral route}

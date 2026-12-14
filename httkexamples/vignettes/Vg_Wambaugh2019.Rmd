@@ -53,7 +53,8 @@ and exposures.
 
 ## HTTK Version
 
-This vignette was created with **httk** v1.10. Although we attempt to maintain 
+This vignette was created with **httk** v1.10 and has been updated to work
+with **httk** v3.0.1. Although we attempt to maintain 
 backward compatibility, if you encounter issues with the latest release of 
 **httk**
 and cannot easily address the changes, historical versions of httk are 
@@ -65,6 +66,7 @@ Each bit of code that follows is known as a "chunk". We start by telling
 **knitr** how we want our chunks to look.
 ```{r configure_knitr, eval = TRUE}
 knitr::opts_chunk$set(collapse = TRUE, comment = '#>', fig.width=5, fig.height=3)
+options(rmarkdown.html_vignette.check_title = FALSE)
 ```
 
 ### Clear the memory
@@ -103,6 +105,7 @@ Or, if using RStudio, look for 'Install Packages' under 'Tools'
 ```{r setup, eval = execute.vignette}
 library(data.table)
 library(httk)
+library(dplyr)
 library(httkexamples)
 library(ggplot2)
 library(stringr)
@@ -477,10 +480,11 @@ hlfun_u <- function(chemcas,
   pop_u_httk<-cbind(pop_u_httk,
                     as.data.table(predict_partitioning_schmitt(parameters=pop_u_httk,
                                         suppress.messages=TRUE)))
-  pop_u_httk[,hl:=calc_elimination_rate(parameters=pop_u_httk,
-                                        suppress.messages=TRUE)]
+  pop_u_httk[,hl:=suppressWarnings(calc_elimination_rate(parameters=pop_u_httk,
+                                        model="3compartmentss",
+                                        suppress.messages=TRUE))]
   
-  return(log(2)/quantile(unlist(pop_u_httk[,"hl",with=FALSE]),probs=probs))
+  return(log(2)/quantile(unlist(pop_u_httk[,"hl",with=FALSE]),probs=probs,na.rm=TRUE))
   }
   }
 }
@@ -715,7 +719,7 @@ print(paste(dim(Fupbasenot)[1],"uncertain estimates using original protocol."))
 print(paste(dim(Fupaffinitynot)[1],"uncertain estimates using protein titration."))
 print(paste(dim(Fupaffinityworked)[1]-dim(Fupbaseworked)[1],"chemicals that could not be measured at 100% plasma protein."))
 
-Wetmore.data <- httkexamples:::Wetmore.data
+Wetmore.data <- httk:::Wetmore.data
 W2015 <- subset(Wetmore.data,Reference=="Wetmore 2015")
 
 W2012 <- subset(Wetmore.data,Reference=="Wetmore 2012")
@@ -879,8 +883,11 @@ chem.physical_and_invitro.data <- add_chemtable(httkexamples::wambaugh2019.raw,
 schmitt_cas <- httk_cas[httk_cas %in% get_cheminfo(model="schmitt",
                                                    suppress.messages=TRUE)]       
 ceetox[CAS%in%schmitt_cas,
-       hlpoint:=log(2)/httk::calc_elimination_rate(chem.cas=CAS,
+       hlpoint:=tryCatch(
+         log(2)/httk::calc_elimination_rate(chem.cas=CAS,
+                                        model="3compartmentss",
                                         suppress.messages=TRUE),
+         error=function(e) NA_real_),
        by=.(CAS)]
        
 chem.physical_and_invitro.data <- HTTK.data
@@ -1274,7 +1281,23 @@ write.csv(subset(human.hits,Exposure.high>HTS.Q10.equivdose.uv)[,c("Compound","D
 
 # Final statistics:
 ```{R calc.stats,  eval = execute.vignette}
-Wetmore.chems <- subset(chem.physical_and_invitro.data,regexpr("Wetmore",Human.Clint.Reference)!=-1)[,c("Compound","CAS","DTXSID","Formula")]
+# Identify chemicals with a Human Clint value sourced from one of the Wetmore
+# et al. publications (replaces the old single-table
+# regexpr("Wetmore",Human.Clint.Reference) check):
+wetmore.refs <- chem.physical_and_invitro.data$refs %>%
+  dplyr::filter(grepl("Wetmore", .data$reference))
+wetmore.chem_ids <- chem.physical_and_invitro.data$invitrotk %>%
+  dplyr::filter(parameter == "Clint", species == "Human",
+                ref_id_fk %in% wetmore.refs$ref_id) %>%
+  dplyr::pull(chem_id_fk) %>%
+  unique()
+Wetmore.chems <- chem.physical_and_invitro.data$chemicals %>%
+  dplyr::filter(chem_id %in% wetmore.chem_ids) %>%
+  dplyr::select(CAS = CASRN, DTXSID, Formula) %>%
+  dplyr::left_join(get_cheminfo(info=c("CAS","Compound"),
+                                suppress.messages=TRUE),
+                    by="CAS") %>%
+  as.data.frame()
 Wetmore.chems <- subset(Wetmore.chems,CAS%in%get_cheminfo())
 
 for (this.cas in Wetmore.chems$CAS)

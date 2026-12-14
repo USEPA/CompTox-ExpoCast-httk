@@ -41,5 +41,6 @@ Used by HTTK-Pop only in "virtual individuals" mode (i.e.
 \author{
 Caroline Ring
 }
-\keyword{data}
-\keyword{httk-pop}
+\concept{data}
+\concept{httk-pop}
+\keyword{datasets}

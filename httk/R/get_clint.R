@@ -48,7 +48,9 @@
 #'
 #' @author John Wambaugh
 #'
-#' @keywords Parameter in-vitro
+#' @concept model parameterization
+#' @concept literature data retrieval
+#' @concept in vitro toxicokinetic properties
 #'
 #' @seealso \code{\link{chem.physical_and_invitro.data}}
 get_clint <- function(chem.cas=NULL,
@@ -83,13 +85,17 @@ get_clint <- function(chem.cas=NULL,
   Clint.db <- try(get_invitroPK_param(
                     "Clint",
                     species,
-                    chem.cas=chem.cas),
+                    chem.cas=chem.cas,
+            chem.name=chem.name,
+            dtxsid=dtxsid),
                 silent=TRUE)
   # Check that the trend in the CLint assay was significant:
   Clint.pValue <- try(get_invitroPK_param(
                         "Clint.pValue",
                         species,
-                        chem.cas=chem.cas),
+                        chem.cas=chem.cas,
+            chem.name=chem.name,
+            dtxsid=dtxsid),
                     silent=TRUE)
   if (is(Clint.pValue, "try-error")) Clint.pValue <- NA
   
@@ -106,12 +112,16 @@ get_clint <- function(chem.cas=NULL,
     Clint.db <- try(get_invitroPK_param(
                       "Clint",
                       "Human",
-                      chem.cas=chem.cas),
+                      chem.cas=chem.cas,
+            chem.name=chem.name,
+            dtxsid=dtxsid),
                   silent=TRUE)
     Clint.pValue <- try(get_invitroPK_param(
                           "Clint.pValue",
                           "Human",
-                          chem.cas=chem.cas),
+                          chem.cas=chem.cas,
+            chem.name=chem.name,
+            dtxsid=dtxsid),
                       silent=TRUE)
 
     if (!suppress.messages) warning(paste(species,"coerced to Human for metabolic clearance data."))

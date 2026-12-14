@@ -16,6 +16,7 @@ A vector of n samples from the KDE fhat
 }
 \description{
 Randomly draws from a one-dimensional KDE
+#'
 }
 \references{
 \insertRef{ring2017identifying}{httk}
@@ -23,4 +24,4 @@ Randomly draws from a one-dimensional KDE
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}

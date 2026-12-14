@@ -8,10 +8,13 @@ THIS.MODEL <- "dermal"
 model.list[[THIS.MODEL]]$Description <- "Generic PBTK with dermal absorption"
 
 # Reference
-model.list[[THIS.MODEL]]$Reference <- "Meade et al. (submitted)"
+model.list[[THIS.MODEL]]$Reference <- "Meade et al. (2026)"
 
 # DOI
-model.list[[THIS.MODEL]]$DOI <- NULL
+model.list[[THIS.MODEL]]$DOI <- "https://doi.org/10.1038/s41370-026-00881-8"
+
+# Dose this model work with Monte Carlo parameter sampling?
+model.list[[THIS.MODEL]]$monte.carlo <- TRUE
 
 #Analytic expression for steady-state plasma concentration.
 #model.list[[THIS.MODEL]]$analytic.css.func <- "calc_analytic_css_dermal" 

@@ -195,6 +195,8 @@ out <- solve_1comp_lifestage(chem.name = 'Bisphenol A',
 \author{
 Colin Thomson
 }
-\keyword{1compartment}
-\keyword{Solve}
-\keyword{lifestage}
+\concept{1compartment model}
+\concept{intravenous route}
+\concept{lifestage}
+\concept{model solvers}
+\concept{oral route}

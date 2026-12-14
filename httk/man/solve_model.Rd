@@ -138,6 +138,11 @@ compartment, the area under the curve, and plasma concentration and a row
 for each time point.
 }
 \description{
+This function provides a consistent approach to solving for concentration
+as a function of time for the various dynamic models in httk (see
+\code{\link{list_models}}).
+}
+\details{
 solve_model is designed to accept systematized metadata (provided by the
 model.list defined in the modelinfo files) for a given 
 toxicokinetic model, including names of variables, parameterization
@@ -145,8 +150,7 @@ functions, and key units, and use it along with chemical information
 to prepare an ode system for numerical solution over time of the amounts
 or concentrations of chemical in different bodily compartments of a given
 species (either "Rat", "Rabbit", "Dog", "Mouse", or default "Human").
-}
-\details{
+
 Dosing values with certain acceptable associated input.units (like mg/kg BW)
 are configured to undergo a unit conversion. All model simulations are 
 intended to run with units as specified by "compartment.units" in the 
@@ -239,8 +243,11 @@ solve_pbtk(chem.name="Besonprodil",
 \insertRef{pearce2017httk}{httk}
 \insertRef{davidson2025enabling}{httk}
 }
-\author{
-John Wambaugh, Robert Pearce, Miyuki Breen, Mark Sfeir, and
+\seealso{
+\code{\link{list_models}}
+
+#' @author John Wambaugh, Robert Pearce, Miyuki Breen, Mark Sfeir, and
 Sarah E. Davidson
 }
-\keyword{Solve}
+\concept{model solvers}
+\concept{standard model tools}

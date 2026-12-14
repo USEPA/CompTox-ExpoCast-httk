@@ -31,7 +31,7 @@
 #' @return
 #' Text describing the PBTK model in SBML. 
 #' 
-#' @keywords Export
+#' @concept model export
 #' 
 #' @examples
 #' 

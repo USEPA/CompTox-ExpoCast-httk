@@ -106,7 +106,11 @@
 #' 
 #' \insertRef{kapraun2022fetalmodel}{httk} 
 #'
-#' @keywords Parameter
+#' @concept model parameterization
+#' @concept fetal_pbtk model
+#' @concept oral route
+#' @concept intravenous route
+#' @concept gestational
 #'
 #' @seealso \code{\link{solve_fetal_pbtk}}
 #'

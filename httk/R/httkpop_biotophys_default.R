@@ -12,7 +12,8 @@
 #'@references 
 #'\insertRef{ring2017identifying}{httk} 
 #'
-#' @keywords httk-pop monte-carlo
+#' @concept httk-pop 
+#' @concept monte carlo
 #'
 #' @export httkpop_biotophys_default 
 

@@ -7,7 +7,6 @@
 get_2023pfasinfo(
   info = "CAS",
   species = "Human",
-  fup.lod.default = 0.005,
   model = "3compartmentss",
   default.to.human = FALSE,
   median.only = FALSE,
@@ -24,10 +23,6 @@ gives all information for the model and species.}
 
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
 default "Human").}
-
-\item{fup.lod.default}{Default value used for fraction of unbound plasma for
-chemicals where measured value was below the limit of detection. Default
-value is 0.0005.}
 
 \item{model}{Model used in calculation, 'pbtk' for the multiple compartment
 model, '1compartment' for the one compartment model, '3compartment' for
@@ -50,51 +45,54 @@ set to zero.}
 \item{suppress.messages}{Whether or not the output messages are suppressed.}
 }
 \value{
-\item{vector/data.table}{Table (if info has multiple entries) or 
-vector containing a column for each valid entry 
+\item{vector/data.table}{Table (if info has multiple entries) or
+vector containing a column for each valid entry
 specified in the argument "info" and a row for each chemical with sufficient
 data for the model specified by argument "model":
 \tabular{lll}{
 \strong{Column} \tab \strong{Description} \tab \strong{units} \cr
-Compound \tab The preferred name of the chemical compound \tab none \cr 
-CAS \tab The preferred Chemical Abstracts Service Registry Number \tab none \cr  
-DTXSID \tab DSSTox Structure ID 
-(\url{https://comptox.epa.gov/dashboard}) \tab none \cr 
-logP \tab The log10 octanol:water partition coefficient\tab log10 unitless ratio \cr 
-MW \tab The chemical compound molecular weight \tab g/mol \cr 
-pKa_Accept \tab The hydrogen acceptor equilibria concentrations 
-\tab logarithm \cr   
-pKa_Donor \tab The hydrogen donor equilibria concentrations 
- \tab logarithm \cr   
-[SPECIES].Clint \tab (Primary hepatocyte suspension) 
-intrinsic hepatic clearance \tab uL/min/10^6 hepatocytes \cr    
-[SPECIES].Clint.pValue \tab Probability that there is no clearance observed. \tab none \cr  
-[SPECIES].Funbound.plasma \tab Chemical fraction unbound in presence of 
-plasma proteins \tab unitless fraction \cr 
-[SPECIES].Rblood2plasma \tab Chemical concentration blood to plasma ratio \tab unitless ratio \cr  
+Compound \tab The preferred name of the chemical compound \tab none \cr
+CAS \tab The preferred Chemical Abstracts Service Registry Number \tab none \cr
+DTXSID \tab DSSTox Structure ID
+(\url{https://comptox.epa.gov/dashboard}) \tab none \cr
+logP \tab The log10 octanol:water partition coefficient\tab log10 unitless ratio \cr
+MW \tab The chemical compound molecular weight \tab g/mol \cr
+pKa_Accept \tab The hydrogen acceptor equilibria concentrations
+\tab logarithm \cr
+pKa_Donor \tab The hydrogen donor equilibria concentrations
+ \tab logarithm \cr
+[SPECIES].Clint \tab (Primary hepatocyte suspension)
+intrinsic hepatic clearance \tab uL/min/10^6 hepatocytes \cr
+[SPECIES].Clint.pValue \tab Probability that there is no clearance observed. \tab none \cr
+[SPECIES].Funbound.plasma \tab Chemical fraction unbound in presence of
+plasma proteins \tab unitless fraction \cr
+[SPECIES].Rblood2plasma \tab Chemical concentration blood to plasma ratio \tab unitless ratio \cr
 }
 }
 }
 \description{
 This function is a wrapper for \code{\link{get_cheminfo}} that only lists
-chemicals from the Smeltz, Kreutz, and Crizer data sets collected on PFAS
+chemicals from the
+\insertCite{smeltz2023plasma,kreutz2023category,crizer2024vitro}{httk}
+data sets collected on PFAS
 between 2019 and 2022. Plasma protein binding (fraction unbound) data were
 collected using ultracentrifugation (UC) instead of rapid equilibrium
 dialysis. Intrsinsic hepatic clearance (Clint) data were collected with
 substrate depletion (over time) assays.
 }
 \details{
-\strong{Note} that in some cases the \strong{Funbound.plasma} and the 
+\strong{Note} that in some cases the \strong{Funbound.plasma} and the
 \strong{intrinsic clearance} are
-\emph{provided as a series of numbers separated by commas}. These values are the 
+\emph{provided as a series of numbers separated by commas}. These values are the
 result of Bayesian analysis and characterize a distribution: the first value
-is the median of the distribution, while the second and third values are the 
-lower and upper 95th percentile (that is qunatile 2.5 and 97.5) respectively.
+is the median of the distribution, while the second and third values are the
+lower and upper 95th percentile (that is quantile 2.5 and 97.5) respectively.
 For intrinsic clearance a fourth value indicating a p-value for a decrease is
-provided. Typically 4000 samples were used for the Bayesian analusis, such
-that a p-value of "0" is equivale to "<0.00025". See Wambaugh et al. (2019)
-for more details. If argument meadian.only == TRUE then only the median is
-reported for parameters with Bayesian analysis distributions. If the 95% 
+provided. Typically 4000 samples were used for the Bayesian analysis, such
+that a p-value of "0" is equivalent to "<0.00025". See
+\insertCite{wambaugh2019assessing}{httk}
+for more details. If argument median.only == TRUE then only the median is
+reported for parameters with Bayesian analysis distributions. If the 95%
 credible interval is larger than fup.ci.cutoff (defaults
 to NULL) then the Fup is treated as too uncertain and the value NA is given.
 }
@@ -106,15 +104,19 @@ for (this.id in get_2023pfasinfo(info="dtxsid"))
 {
   PFASCssTable <- rbind(PFASCssTable, data.frame(
     DTXSID = this.id,
-    Css = try(calc_analytic_css(dtxsid=this.id, 
-                                  model="sumclearancespfas",
+    Css = try(calc_analytic_css(dtxsid=this.id,
+                                  model="sumclearancesplus",
                                   suppress.messages=TRUE
    ))))
 }
 }
 
 }
+\references{
+\insertAllCited{}
+}
 \author{
 John Wambaugh
 }
-\keyword{Retrieval}
+\concept{PFAS}
+\concept{cheminformatics}

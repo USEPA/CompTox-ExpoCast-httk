@@ -24,5 +24,6 @@ model parameters
 \author{
 John Wambaugh
 }
-\keyword{monte-carlo}
-\keyword{pbtk}
+\concept{monte carlo}
+\concept{pbtk model}
+\keyword{internal}
