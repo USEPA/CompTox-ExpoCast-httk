@@ -16,7 +16,8 @@ parameterize_pfas1comp(
   suppress.messages = FALSE,
   Caco2.options = list(),
   class.exclude = TRUE,
-  physchem.exclude = TRUE
+  physchem.exclude = TRUE,
+  default.to.human = NULL
 )
 }
 \arguments{
@@ -67,6 +68,10 @@ domain of applicability by relevant modelinfo_[MODEL] file (default TRUE).}
 \item{physchem.exclude}{Exclude chemicals on the basis of physico-chemical
 properties (currently only Henry's law constant) as specified by 
 the relevant modelinfo_[MODEL] file (default TRUE).}
+
+\item{default.to.human}{No in vitro TK parameters are used by this model
+so this argument is not used but retained for compatibility with other parameterization
+functions.}
 }
 \value{
 \item{Vdist}{Volume of distribution, units of L/kg BW.}
@@ -125,6 +130,8 @@ parameterize_pfas1comp(dtxsid="DTXSID8031865", species="rat", sex="male")$kelim
 
 }
 \references{
+\insertRef{wambaugh2026applying}{httk}
+
 \insertRef{dawson2023machine}{httk}
 
 \insertRef{pearce2017httk}{httk}
@@ -155,6 +162,9 @@ parameterize_pfas1comp(dtxsid="DTXSID8031865", species="rat", sex="male")$kelim
 \author{
 John Wambaugh
 }
-\keyword{1compartment}
-\keyword{PFAS}
-\keyword{Parameter}
+\concept{1compartment model}
+\concept{PFAS}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}
+\concept{pfas1compartment model}

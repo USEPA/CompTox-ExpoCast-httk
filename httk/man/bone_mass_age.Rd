@@ -22,24 +22,19 @@ Vector of bone masses.
 }
 \description{
 Predict bone mass from age_years, height, weight, gender, using logistic
-equations fit to data from Baxter-Jones et al. 2011, or for infants < 1
-year, using equation from Koo et al. 2000 (See Price et al. 2003)
+equations fit to data from 
+\insertCite{baxter2011bone;textual}{httk} (\doi{10.1002/jbmr.412}), 
+or for infants < 1 year, using equation from 
+\insertCite{koo2000physiologic;textual}{httk} (\doi{10.1203/00006450-200010000-00011}) 
+See also \insertCite{price2003modeling;textual}{httk} (\doi{10.1080/10408440390242324}).
 }
 \references{
-Baxter-Jones, Adam DG, et al. "Bone mineral accrual from 8 to 30 years of age: 
-an estimation of peak bone mass." Journal of Bone and Mineral Research 26.8 
-(2011): 1729-1739.
-
-Koo, Winston WK, and Elaine M. Hockman. "Physiologic predictors of lumbar 
-spine bone mass in neonates." Pediatric research 48.4 (2000): 485-489.
-
-Price, Paul S., et al. "Modeling interindividual variation in physiological 
-factors used in PBPK models of humans." Critical reviews in toxicology 33.5 
-(2003): 469-503.
+\insertAllCited{}
 
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

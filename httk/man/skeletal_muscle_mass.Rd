@@ -24,12 +24,11 @@ Predict skeletal muscle mass from age, height, and gender.
 \details{
 For individuals over age 18, use allometrically-scaled muscle mass with an
 age-based scaling factor, to account for loss of muscle mass with age
-(Janssen et al. 2000). For individuals under age 18, use
+\insertCite{janssen2000skeletal}{httk}. For individuals under age 18, use
 \code{\link{skeletal_muscle_mass_children}}.
 }
 \references{
-Janssen, Ian, et al. "Skeletal muscle mass and distribution in 468 men and
-women aged 18-88 yer." Journal of Applied Physiology 89.1 (2000): 81-88
+\insertAllCited{}
 
 \insertRef{ring2017identifying}{httk}
 }
@@ -39,4 +38,5 @@ women aged 18-88 yer." Journal of Applied Physiology 89.1 (2000): 81-88
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

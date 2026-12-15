@@ -1,6 +1,7 @@
 #' Evaluate the Kramer In Vitro Distribution model
 #' 
-#' Evaluate the Kramer model for chemical distribution \emph{in vitro}. Takes input
+#' Evaluate the \insertCite{kramer2010measuring}{httk} model for 
+#' chemical distribution \emph{in vitro}. Takes input
 #' as data table or vectors of values. Outputs a data table.
 #' 
 #' @param chem.name A single or vector of name(s)) of desired chemical(s).
@@ -93,7 +94,9 @@
 #' @author Meredith Scherer, adapted from code written by L.S Lautz for A. Punt, N. Kramer
 #'
 #' @references 
-#' \insertRef{kramer2010measuring}{httk}
+#' \insertAllCited{}
+#'
+#' \insertRef{scherer2026characterizing}{httk}
 #'
 #' @import magrittr
 #' 

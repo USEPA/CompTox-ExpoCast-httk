@@ -245,4 +245,8 @@ parameterize_gas_pbtk(chem.name="Bisphenol a",species="Rat",default.to.human=TRU
 \author{
 Matt Linakis, Robert Pearce, John Wambaugh
 }
-\keyword{Parameter}
+\concept{gas inhalation route}
+\concept{gas_pbtk model}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}

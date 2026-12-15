@@ -1,15 +1,26 @@
 #' Generate a virtual population for PBTK
 #'
-#' Generate a virtual population characterized by demographic, anthropometric, and physiological parameters relevant to PBTK.
+#' Generate a virtual population characterized by demographic, anthropometric, 
+#' and physiological parameters relevant to PBTK.
 #' 
-#' Demographic and anthropometric (body measures) variables, along with serum creatinine and hematocrit,
-#' are generated from survey data from the Centers for Disease Control's National Health and Nutrition Examination Survey (NHANES).
-#' Those data are stored in the object \code{nhanes_mec_svy} (a \code{survey.design} object, see package \code{survey}).
-#' With \code{method = "d"}, these variables will be sampled with replacement directly from NHANES data. Each NHANES respondent's likelihood of being sampled is given by their sample weight.
-#' With \code{method = "v"}, these variables will be sampled from distributions fitted to NHANES data.
-#' Tissue masses and flows are generated based on demographic, body measures, and serum creatinine values, using regression equations from the literature and/or allometric scaling based on height. 
-#' Extensive details about how each of these parameters are generated are available in the supplemental material of Ring et al. (2017) (see References for full citation).
-#' 
+#' Demographic and anthropometric (body measures) variables, along with serum 
+#' creatinine and hematocrit,
+#' are generated from survey data from the Centers for Disease Control's 
+#' National Health and Nutrition Examination Survey (NHANES).
+#' Those data are stored in the object \code{nhanes_mec_svy} (a 
+#' \code{survey.design} object, see package \code{survey}).
+#' With \code{method = "d"}, these variables will be sampled with replacement 
+#' directly from NHANES data. Each NHANES respondent's likelihood of being 
+#' sampled is given by their sample weight.
+#' With \code{method = "v"}, these variables will be sampled from distributions 
+#' fitted to NHANES data.
+#' Tissue masses and flows are generated based on demographic, body measures, 
+#' and serum creatinine values, using regression equations from the literature 
+#' and/or allometric scaling based on height. 
+#' Extensive details about how each of these parameters are generated are 
+#' available in the supplemental material of 
+#' \insertCite{ring2017identifying;textual}{httk} 
+#' (see References for full citation).
 #' 
 #' @section Demographic variables:
 #'   \tabular{rrr}{
@@ -88,14 +99,17 @@
 #' @param method The population-generation method to use. Either "virtual
 #'   individuals" or "direct resampling." Short names may be used: "d" or "dr"
 #'   for "direct resampling", and "v" or "vi" for "virtual individuals".
+#'   
 #' @param nsamp The desired number of individuals in the virtual population.
 #'   \code{nsamp} need not be provided if \code{gendernum} is provided.
+#'   
 #' @param gendernum Optional: A named list giving the numbers of male and female
 #'   individuals to include in the population, e.g. \code{list(Male=100,
 #'   Female=100)}. Default is NULL, meaning both males and females are included,
 #'   in their proportions in the NHANES data. If both \code{nsamp} and
 #'   \code{gendernum} are provided, they must agree (i.e., \code{nsamp} must be
 #'   the sum of \code{gendernum}).
+#'   
 #' @param agelim_years Optional: A two-element numeric vector giving the minimum
 #'   and maximum ages (in years) to include in the population. Default is
 #'   c(0,79). If only a single value is provided, both minimum and maximum ages
@@ -103,6 +117,7 @@
 #'   \code{agelim_years=c(3,3)}. If \code{agelim_years} is provided and
 #'   \code{agelim_months} is not, \code{agelim_years} will override the default
 #'   value of \code{agelim_months}.
+#'   
 #' @param agelim_months Optional: A two-element numeric vector giving the
 #'   minimum and maximum ages (in months) to include in the population. Default
 #'   is c(0, 959), equivalent to the default \code{agelim_years}. If only a
@@ -111,22 +126,28 @@
 #'   \code{agelim_months=c(36,36)}. If \code{agelim_months} is provided and
 #'   \code{agelim_years} is not, \code{agelim_months} will override the default
 #'   values of \code{agelim_years}.
+#'   
 #' @param weight_category Optional: The weight categories to include in the
 #'   population. Default is \code{c('Underweight', 'Normal', 'Overweight',
 #'   'Obese')}. User-supplied vector must contain one or more of these strings.
+#'   
 #' @param gfr_category The kidney function categories to include in the
 #'   population. Default is \code{c('Normal','Kidney Disease', 'Kidney
 #'   Failure')} to include all kidney function levels.
+#'   
 #' @param reths Optional: a character vector giving the races/ethnicities to
 #'   include in the population. Default is \code{c('Mexican American','Other
 #'   Hispanic','Non-Hispanic White','Non-Hispanic Black','Other')}, to include
 #'   all races and ethnicities in their proportions in the NHANES data.
 #'   User-supplied vector must contain one or more of these strings.
+#'   
 #' @param gfr_resid_var TRUE to add residual variability to GFR predicted from
 #'   serum creatinine; FALSE to not add residual variability
+#'   
 #' @param ckd_epi_race_coeff TRUE to use the CKD-EPI equation as originally
 #'   published (with a coefficient changing predicted GFR for individuals
 #'   identified as "Non-Hispanic Black"); FALSE to set this coefficient to 1.
+#'   
 #' @return A data.table where each row represents an individual, and each column
 #'   represents a demographic, anthropometric, or physiological parameter.
 #'   Details of the parameters returned and their units are in the following tables.
@@ -135,9 +156,10 @@
 #' @author Caroline Ring
 #'
 #' @references 
-#'\insertRef{ring2017identifying}{httk} 
+#' \insertRef{ring2017identifying}{httk} 
 #'
-#' @keywords httk-pop monte-carlo
+#' @concept httk-pop 
+#' @concept monte carlo
 #'
 #' @examples
 #'

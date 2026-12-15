@@ -64,17 +64,17 @@ samples from the simulation instead of the selected quantile.}
 1) in liver clearance if FALSE.}
 
 \item{bioactive.free.invivo}{If FALSE (default), then the total concentration is treated
-as bioactive in vivo. If TRUE, the the unbound (free) plasma concentration is treated as 
+as bioactive in vivo. If TRUE, the the unbound (free) plasma concentration is treated as
 bioactive in vivo. Only works with tissue = NULL in current implementation.}
 
 \item{tissue}{Desired steady state tissue concentration. Default is of NULL
 typically gives whole body plasma concentration.}
 
-\item{concentration}{Desired concentration type: 'blood','tissue', or default 
+\item{concentration}{Desired concentration type: 'blood','tissue', or default
 'plasma'. In the case that the concentration is for plasma, selecting "blood"
 will use the blood:plasma ratio to estimate blood concentration. In the case
-that the argument 'tissue' specifies a particular tissue of the body, 
-concentration defaults to 'tissue' -- that is, the concentration in the 
+that the argument 'tissue' specifies a particular tissue of the body,
+concentration defaults to 'tissue' -- that is, the concentration in the
 If cocentration is set to 'blood' or 'plasma' and 'tissue' specifies a
 specific tissue then the value returned is for the plasma or blood in that
 specific tissue.}
@@ -85,19 +85,19 @@ Argument may be set to "Honda1" through "Honda6". If used, this function
 overwrites the tissue, restrictive.clearance, and bioactive.free.invivo arguments.
 See Details below for more information.}
 
-\item{model}{Model used in calculation,'gas_pbtk' for the gas pbtk model, 
+\item{model}{Model used in calculation,'gas_pbtk' for the gas pbtk model,
 'pbtk' for the multiple compartment model,
-'3compartment' for the three compartment model, '3compartmentss' for 
-the three compartment steady state model, and '1compartment' for one 
+'3compartment' for the three compartment model, '3compartmentss' for
+the three compartment steady state model, and '1compartment' for one
 compartment model. This only applies when httkpop=TRUE and species="Human",
 otherwise '3compartmentss' is used.}
 
 \item{Caco2.options}{A list of options to use when working with Caco2 apical to
 basolateral data \code{Caco2.Pab}, default is Caco2.options = list(Caco2.Pab.default = 1.6,
-Caco2.Fabs = TRUE, Caco2.Fgut = TRUE, overwrite.invivo = FALSE, keepit100 = FALSE). Caco2.Pab.default sets the default value for 
+Caco2.Fabs = TRUE, Caco2.Fgut = TRUE, overwrite.invivo = FALSE, keepit100 = FALSE). Caco2.Pab.default sets the default value for
 Caco2.Pab if Caco2.Pab is unavailable. Caco2.Fabs = TRUE uses Caco2.Pab to calculate
-fabs.oral, otherwise fabs.oral = \code{Fabs}. Caco2.Fgut = TRUE uses Caco2.Pab to calculate 
-fgut.oral, otherwise fgut.oral = \code{Fgut}. overwrite.invivo = TRUE overwrites Fabs and Fgut in vivo values from literature with 
+fabs.oral, otherwise fabs.oral = \code{Fabs}. Caco2.Fgut = TRUE uses Caco2.Pab to calculate
+fgut.oral, otherwise fgut.oral = \code{Fgut}. overwrite.invivo = TRUE overwrites Fabs and Fgut in vivo values from literature with
 Caco2 derived values if available. keepit100 = TRUE overwrites Fabs and Fgut with 1 (i.e. 100 percent) regardless of other settings.
 See \code{\link{get_fbio}} for further details.}
 
@@ -114,9 +114,9 @@ Equivalent dose in specified units, default of mg/kg BW/day.
 \description{
 This function converts a chemical plasma concentration to an oral administered
 equivalent
-dose (AED) using a concentration obtained from \code{\link{calc_mc_css}}.  
-This function uses reverse dosimetry-based 
-'\emph{in vitro-in vivo} extrapolation (IVIVE) 
+dose (AED) using a concentration obtained from \code{\link{calc_mc_css}}.
+This function uses reverse dosimetry-based
+'\emph{in vitro-in vivo} extrapolation (IVIVE)
 for high throughput risk screening.  The user can input the
 chemical and \emph{in vitro} bioactive concentration, select the TK
 model, and then automatically predict the \emph{in vivo} AED
@@ -129,13 +129,13 @@ equivalent doses, from which we provide specific quantiles
 be obtained by setting \code{return.samples} to \code{TRUE}.
 }
 \details{
-The chemical-specific steady-state concentration for a dose rate of 
+The chemical-specific steady-state concentration for a dose rate of
 1 mg/kg body weight/day can be used for in IVIVE of
 a bioactive \emph{in vitro} concentration by dividing the \emph{in vitro}
 concentration
 by the steady-state concentration to predict a dose rate (mg/kg/day) that
-would produce that concentration in plasma. Using quantiles of the 
-distribution (such as the upper 95th percentile) allow incorporation of 
+would produce that concentration in plasma. Using quantiles of the
+distribution (such as the upper 95th percentile) allow incorporation of
 uncertainty and variability into IVIVE.
 
 This approach relies on the linearity
@@ -146,25 +146,25 @@ for a 1 mg/kg/day exposure dose rate
 where \emph{in vitro} concentration [X] and Css must be in the same
 units. Note that it is typical for \emph{in vitro} concentrations to be
 reported in units of uM and Css in units of mg/L, in which case
-one must be converted to the other. 
+one must be converted to the other.
 
 Reverse Dosimetry Toxicodynamic IVIVE
 
 \if{html}{\figure{ivive.png}{options: width=600 alt="Reverse Dosimetry Toxicodynamic IVIVE"}}
 \if{latex}{\figure{ivive.pdf}{options: width=12cm alt="Reverse Dosimetry Toxicodynamic IVIVE"}}
 
-Figure from Breen et al. (2021) (\doi{10.1080/17425255.2021.1935867}) shows 
+Figure from Breen et al. (2021) (\doi{10.1080/17425255.2021.1935867}) shows
 reverse dosimetry toxicodynamic IVIVE. Equivalent external dose is
 determined by solving the TK model in reverse by deriving the external dose
-(that is, TK model input) that produces a specified internal concentration 
-(that is, TK model output). Reverse dosimetry and IVIVE using HTTK relies on 
-the linearity of the models. We calculate a scaling factor to relate 
-\emph{in vitro} 
-concentrations (uM) to AEDs. The scaling 
-factor is the inverse of the Css 
-predicted for a 1 mg/kg/day exposure dose rate. We use Monte Carlo to 
-simulate variability and propagate uncertainty; for example, to calculate an 
-upper 95th percentile Css,95 for individuals who get higher plasma 
+(that is, TK model input) that produces a specified internal concentration
+(that is, TK model output). Reverse dosimetry and IVIVE using HTTK relies on
+the linearity of the models. We calculate a scaling factor to relate
+\emph{in vitro}
+concentrations (uM) to AEDs. The scaling
+factor is the inverse of the Css
+predicted for a 1 mg/kg/day exposure dose rate. We use Monte Carlo to
+simulate variability and propagate uncertainty; for example, to calculate an
+upper 95th percentile Css,95 for individuals who get higher plasma
 concentrations from the same exposure.
 
 The Monte Carlo methods used here were recently updated and described by
@@ -183,8 +183,8 @@ steady state plasma concentration and the tissue to plasma partition
 coefficient.
 
 The six sets of plausible IVIVE
-assumptions identified by Honda et al. (2019) 
-(\doi{10.1371/journal.pone.0217564}) 
+assumptions identified by Honda et al. (2019)
+(\doi{10.1371/journal.pone.0217564})
 are: \tabular{lrrrr}{
 \tab \emph{in vivo} Conc. \tab Metabolic Clearance \tab Bioactive Chemical
 Conc. \tab TK Statistic Used* \cr Honda1 \tab Veinous (Plasma) \tab
@@ -199,7 +199,7 @@ used by this function.
 }
 \examples{
 \donttest{
-# Set the number of samples (NSAMP) low for rapid testing, increase NSAMP 
+# Set the number of samples (NSAMP) low for rapid testing, increase NSAMP
 # for more stable results. Default value is 1000:
 NSAMP = 10
 
@@ -210,32 +210,32 @@ set.seed(1234)
 
 # The significant digits should give the same answer as:
 set.seed(1234)
-calc_mc_oral_equiv(chem.name="Surinabant",conc=0.5,samples=NSAMP)  
+calc_mc_oral_equiv(chem.name="Surinabant",conc=0.5,samples=NSAMP)
 
 # Note that we use set.seed to get the same sequence of random numbers for
 # the two different function calls (calc_mc_css and calc_mc_oral_equiv)
 
-# The following example should result in an error since we do not 
-# estimate tissue partitioning with '3compartmentss'. 
-set.seed(1234)                        
+# The following example should result in an error since we do not
+# estimate tissue partitioning with '3compartmentss'.
+set.seed(1234)
 try(calc_mc_oral_equiv(0.1, chem.cas="34256-82-1",
                        which.quantile=c(0.05,0.5,0.95),
                        samples=NSAMP,
                        tissue='brain'))
-       
+
 set.seed(1234)
 calc_mc_oral_equiv(0.1,chem.cas="34256-82-1", model='pbtk',
                    samples=NSAMP,
                    which.quantile=c(0.05,0.5,0.95), tissue='brain')
- 
-# The following will not work because Diquat dibromide monohydrate's 
+
+# The following will not work because Diquat dibromide monohydrate's
 # Henry's Law Constant (-3.912) is higher than that of Acetone (~-4.5):
 try(calc_mc_oral_equiv(3, chem.cas="6385-62-2"))
 
 # However, we can turn off checking for phys-chem properties, since we know
 # that  Diquat dibromide monohydrate is not too volatile:
 calc_mc_oral_equiv(3, chem.cas="6385-62-2", parameterize.args.list =list(physchem.exclude=FALSE))
- 
+
 # We can also use the Monte Carlo functions by passing a table
 # where each row represents a different Monte Carlo draw of parameters:
 p <- create_mc_samples(chem.cas="80-05-7")
@@ -243,7 +243,7 @@ p <- create_mc_samples(chem.cas="80-05-7")
 calc_mc_css(parameters=p)
 # Using the same table gives the same answer:
 calc_mc_css(parameters=p)
-# Use Css for 1 mg/kg/day for simple reverse toxicokinetics 
+# Use Css for 1 mg/kg/day for simple reverse toxicokinetics
 # in Vitro-In Vivo Extrapolation to convert 15 uM to mg/kg/day:
 15/calc_mc_css(parameters=p, output.units="uM")
 # Can do the same with calc_mc_oral_equiv:
@@ -252,7 +252,7 @@ calc_mc_oral_equiv(15, parameters=p)
 
 }
 \references{
-\insertRef{ring2017identifying}{httk} 
+\insertRef{ring2017identifying}{httk}
 
 \insertRef{wetmore2015incorporating}{httk}
 
@@ -268,5 +268,5 @@ calc_mc_oral_equiv(15, parameters=p)
 \author{
 John Wambaugh
 }
-\keyword{Monte-Carlo}
-\keyword{Steady-State}
+\concept{IVIVE}
+\concept{monte carlo}

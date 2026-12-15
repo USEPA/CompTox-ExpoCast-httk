@@ -102,11 +102,14 @@ concentration_air \tab Concentration in headspace \tab uM \cr
 }
 }
 \description{
-Evaluate the Kramer model for chemical distribution \emph{in vitro}. Takes input
+Evaluate the \insertCite{kramer2010measuring}{httk} model for 
+chemical distribution \emph{in vitro}. Takes input
 as data table or vectors of values. Outputs a data table.
 }
 \references{
-\insertRef{kramer2010measuring}{httk}
+\insertAllCited{}
+
+\insertRef{scherer2026characterizing}{httk}
 }
 \author{
 Meredith Scherer, adapted from code written by L.S Lautz for A. Punt, N. Kramer

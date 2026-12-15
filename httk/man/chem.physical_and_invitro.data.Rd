@@ -5,7 +5,15 @@
 \alias{chem.physical_and_invitro.data}
 \title{Physico-chemical properties and in vitro measurements for toxicokinetics}
 \format{
-A data.frame containing 9411 rows and 54 columns.
+A list containing five tibbles: 
+\tabular{lll}{\strong{Tibble Name} \tab \strong{Description} \tab \strong{Units} \cr
+chemicals \tab Chemical information \tab none \cr
+chemprop \tab Chemical properties \tab none \cr
+invitrotk \tab In vitro toxicokinetics \tab none \cr
+synonyms \tab Chemical synonyms \tab none \cr
+refs \tab References \tab none \cr}
+
+Formerly, a data.frame containing 9411 rows and 54 columns.
 \tabular{lll}{
 \strong{Column Name} \tab \strong{Description} \tab \strong{Units} \cr
  Compound \tab The preferred name of the chemical compound \tab none \cr                      
@@ -87,11 +95,23 @@ compiled from multiple sources, and can be used to parameterize a variety of
 toxicokinetic models. See variable EPA.ref for information on the reference EPA.
 }
 \details{
+As of httk v3.0.0, we have refactored chem.physical_and_invtro.data as a list 
+with five tibbles: chemicals, chemprop, invitrotk, synonyms, and refs. The 
+goal was to be fully backward compatible without changing how functions 
+operated externally. Updated functions are: 
+\code{\link{add_chemtable}}, \code{\link{get_chem_id}}, \code{\link{get_cheminfo}}, 
+\code{\link{get_physchem_param}}, \code{\link{get_invitroPK_param}}. 
+These functions are how you are supposed to interact with 
+chem.physical_and_invitro_data but if you find yourself breaking this rule, 
+you will need to specify the subtable and use the dplyr tools rather than the 
+\code{\link{data.frame}} methods.
+
 In some cases the rapid equilbrium dailysis method (Waters et al., 2008)
 fails to yield detectable concentrations for the free fraction of chemical. 
 In those cases we assume the compound is highly bound (that is, Fup approaches
 zero). For some calculations (for example, steady-state plasma concentration)
-there is precendent (Rotroff et al., 2010) for using half the average limit 
+there is precendent \insertCite{rotroff2010incorporating}{httk} 
+for using half the average limit 
 of detection, that is 0.005. We do not recomend using other models where 
 quantities like partition coefficients must be predicted using Fup. We also
 do not recomend including the value 0.005 in training sets for Fup predictive
@@ -105,11 +125,12 @@ is the median of the distribution, while the second and third values are the
 lower and upper 95th percentile (that is qunatile 2.5 and 97.5) respectively.
 For intrinsic clearance a fourth value indicating a p-value for a decrease is
 provided. Typically 4000 samples were used for the Bayesian analusis, such
-that a p-value of "0" is equivale to "<0.00025". See Wambaugh et al. (2019)
+that a p-value of "0" is equivale to "<0.00025". See 
+\insertCite{wambaugh2019assessing}{httk}
 for more details.
 
 Any one chemical compound \emph{may have multiple ionization equilibria} 
-(see Strope et al., 2018) may both for donating or accepting a proton (and
+(see \insertCite{strope2018high}{httk}) may both for donating or accepting a proton (and
 therefore changing charge state). If there are multiple equlibria of the same
 type (donor/accept])the are concatonated by commas.
 
@@ -118,7 +139,31 @@ The functions \code{\link{load_sipes2017}}, \code{\link{load_pradeep2020}},
 and \code{\link{load_dawson2021}} may be used to add in silico, structure-based
 predictions for many thousands of additional compounds to this table.
 }
+\examples{
+library(dplyr)
+library(magrittr)
+
+# Get all the invitro data with CAS and DTXSID:
+chem.physical_and_invitro.data$invitrotk \%>\% 
+  dplyr::left_join(chem.physical_and_invitro.data$chemicals, by=c("chem_id_fk"="chem_id")) 
+
+# Find chemicals with a clint and no fup:
+chem.physical_and_invitro.data$invitrotk \%>\%
+  # Organize by chemical:
+  dplyr::group_by(chem_id_fk) \%>\%
+  # Focus on human data:
+  dplyr::filter(species == "Human") \%>\%
+  # Check for chemicals with a Clint but no Funbound.plasma:
+  dplyr::filter(any(parameter == "Clint") & !any(parameter == "Funbound.plasma")) \%>\%
+  # Get the chemical CASRN:
+  dplyr::left_join(chem.physical_and_invitro.data$chemicals, 
+    by=c("chem_id_fk"="chem_id")) \%>\%
+  dplyr::pull(CASRN)
+
+}
 \references{
+\insertAllCited{}
+
 CompTox Chemicals Dashboard (\url{https://comptox.epa.gov/dashboard})
 
 EPI Suite, https://www.epa.gov/opptintr/exposure/pubs/episuite.htm
@@ -214,8 +259,6 @@ Uchimura, Takahide, et al. "Prediction of human blood-to-plasma drug
 concentration ratio." Biopharmaceutics & drug disposition 31.5-6 (2010):
 286-297.
 
-\insertRef{wambaugh2019assessing}{httk}
-
 \insertRef{wetmore2012integration}{httk}
 
 \insertRef{wetmore2013relative}{httk}
@@ -232,8 +275,15 @@ DOI: https://doi.org/10.1124/dmd.117.077040
 \code{\link{get_invitroPK_param}}
 
 \code{\link{add_chemtable}}
+
+\code{\link{load_sipes2017}}
+
+\code{\link{load_pradeep2020}}
+
+\code{\link{load_dawson2021}}
 }
 \author{
 John Wambaugh
 }
-\keyword{data}
+\concept{data}
+\keyword{datasets}

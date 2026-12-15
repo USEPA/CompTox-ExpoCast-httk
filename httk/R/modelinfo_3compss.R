@@ -31,7 +31,8 @@ model.list[[THIS.MODEL]]$parameterize.func <- "parameterize_steadystate"
 # These are all the parameters returned by the R model parameterization function.
 # Some of these parameters are not directly used to solve the model, but describe
 # how other parameters were calculated:
-model.list[[THIS.MODEL]]$param.names <- c("BW",
+model.list[[THIS.MODEL]]$param.names <- c(
+  "BW",
   "Caco2.Pab",
   "Caco2.Pab.dist",
   "Clint",

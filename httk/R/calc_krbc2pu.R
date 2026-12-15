@@ -27,7 +27,9 @@
 #'
 #' \insertRef{ruark2014predicting}{httk}
 #'
-#' @keywords Parameter
+#' @concept model parameterization
+#' @concept tissue partition coefficients
+
 #'
 #' @export calc_krbc2pu
 calc_krbc2pu <- function(Rb2p,

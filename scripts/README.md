@@ -32,16 +32,16 @@ to generate predictions that are made available on the CCD.
 
 This script generates the file [Dashboard-HTTK-CssunitsmgpL.txt](https://github.com/USEPA/CompTox-ExpoCast-httk/blob/main/scripts/Dashboard-HTTK-CssunitsmgpL.txt)
 which provides the steady-state plasma concentration (C<sub>ss</sub>) in units of
-mg/L. Volvumes of distribtion (V<sub>d</sub>) in L/kg body weight and half-life 
+mg/L. Volumes of distribution (V<sub>d</sub>) in L/kg body weight and half-life 
 in hours are also available. Multiple species (human and rat) and toxicokinetic models are used.
 "httk" uses the Monte Carlo method to simulation population variability and 
-propagate measurment uncertainty -- this means that both median and more sensitive 
+propagate measurement uncertainty -- this means that both median and more sensitive 
 (95<sup>th</sup> percentile) values are calculated.
 
 The file [Dashboard-HTTK-CssunitsmgpL-previous.txt](https://github.com/USEPA/CompTox-ExpoCast-httk/blob/main/scripts/Dashboard-HTTK-CssunitsmgpL-previous.txt) provides the predictions
 made with the immediately preceding version while the file 
 [Dashboard-HTTK-CssunitsmgpL-change.txt](https://github.com/USEPA/CompTox-ExpoCast-httk/blob/main/scripts/Dashboard-HTTK-CssunitsmgpL-change.txt) r
-eports the change in C<sub>ss</sub> on a per
+reports the change in C<sub>ss</sub> on a per
 chemical basis. These changes are graphed in
 [calc-mc-css-fold-change.png](https://github.com/USEPA/CompTox-ExpoCast-httk/blob/main/scripts/calc-mc-css-fold-change.png):
 <img src="calc-mc-css-fold-change.png" align="right" width="50%"/>
@@ -55,4 +55,4 @@ calculates how many chemicals have measured chemical-specific HTTK data for vari
 If you have questions, comments, or concerns please contact:
 
 ### Principal Investigator 
-John Wambaugh [wambaugh.research@gmail.com]
+[John Wambaugh](John.Wambaugh@UL.org)

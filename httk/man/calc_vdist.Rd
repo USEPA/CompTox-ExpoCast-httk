@@ -2,7 +2,7 @@
 % Please edit documentation in R/calc_volume_of_distribution.R
 \name{calc_vdist}
 \alias{calc_vdist}
-\title{Calculate the volume of distribution for a one compartment model.}
+\title{Calculate the plasma volume of distribution}
 \usage{
 calc_vdist(
   chem.cas = NULL,
@@ -17,22 +17,26 @@ calc_vdist(
 )
 }
 \arguments{
-\item{chem.cas}{Either the CAS number or the chemical name must be specified
-when Funbound.plasma is not given in parameter list.}
+\item{chem.cas}{Either the DTXSID, CAS number, or the chemical name must be
+specified.}
 
-\item{chem.name}{Either the chemical name or the CAS number must be
-specified when Funbound.plasma is not given in parameter list.}
+\item{chem.name}{Either the DTXSID, CAS number, or the chemical name must be
+specified.}
 
-\item{dtxsid}{EPA's DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
+\item{dtxsid}{EPA's 'DSSTox Structure ID
+(\url{https://comptox.epa.gov/dashboard})
 the chemical must be identified by either CAS, name, or DTXSIDs}
 
-\item{parameters}{Parameters from parameterize_3comp, parameterize_pbtk or
-predict_partitioning_schmitt.}
+\item{parameters}{List of HTTK toxicokinetic model parameters, overrides
+dtxsid, chem.name, and chem.cas.}
 
 \item{suppress.messages}{Whether or not the output message is suppressed.}
 
-\item{adjusted.Funbound.plasma}{Uses Pearce et al. (2017) lipid binding adjustment
-for Funbound.plasma (which impacts partition coefficients) when set to TRUE (Default).}
+\item{adjusted.Funbound.plasma}{Uses the
+\insertCite{pearce2017evaluation;textual}{httk}
+lipid binding adjustment
+for Funbound.plasma (which impacts partition coefficients) when set to
+TRUE (Default).}
 
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
 default "Human").}
@@ -40,59 +44,81 @@ default "Human").}
 \item{default.to.human}{Substitutes missing animal values with human values
 if true.}
 
-\item{...}{Additional parameters passed to parameterize function if 
-parameters is NULL.}
+\item{...}{Additional parameters passed to \code{\link{parameterize_schmitt}}
+and \code{\link{predict_partitioning_schmitt}}.}
 }
 \value{
 \item{Volume of distribution}{Units of L/ kg BW.}
 }
 \description{
-This function predicts partition coefficients for all tissues using
-\code{\link{predict_partitioning_schmitt}}, then lumps them
-into a single compartment.
+The effective volume of distribution is calculated by summing each tissue's
+volume times its partition coefficient relative to plasma. Plasma, and the
+partitioning into red blood cells (RBCs) are also added to get the
+total volume of distribution in L/KG BW:
+\ifelse{html}{\out{V<sub>dist</sub> = V<sub>plasma</sub> + K<sub>RBC2pu</sub>*f<sub>up</sub>*V<sub>RBC</sub> + &Sigma;<sub>tissue</sub>*K<sub>tissue2pu</sub>*f<sub>up</sub>*V<sub>tissue</sub>}}{\deqn{V_{dist} = V_{plasma} + K_{RBC2pu}*f_{up}*V_{RBC} + \sum_{tissue} K_{tissue}*f_{up}*V_{tissue}}}
 }
 \details{
-The effective volume of distribution is calculated by summing each tissues
-volume times it's partition coefficient relative to plasma. Plasma, and the
-paritioning into RBCs are also added to get the total volume of distribution
-in L/KG BW. Partition coefficients are calculated using Schmitt's (2008)
+Plasma volume is taken from \code{\link{physiology.data}}. RBC volume is
+calculated from the hematocrit and plasma volume as:
+\ifelse{html}{\out{V<sub>RBC</sub> = V<sub>plasma</sub>*hematocrit/(1 - hematocrit)}}{\deqn{V_{RBC} = V_{plasma}*(hematocrit/(1-hematocrit))}}
+
+If the argument "parameters" is used, partition coefficients (parameters
+starting in "K" and ending in "2pu" are match to volumes and summed.
+When parameters are not given, partition coefficients are calculated using
+\insertCite{schmitt2008general;textual}{httk}
 method.  When species is specified as rabbit, dog, or mouse, the function
-uses the appropriate physiological data(volumes and flows) but substitues
+uses the appropriate physiological data(volumes and flows) but substitutes
 human fraction unbound, partition coefficients, and intrinsic hepatic
-clearance.
+clearance (if default.to.human=TRUE).
 }
 \examples{
 
 calc_vdist(chem.cas="80-05-7")
+
+calc_vdist(chem.name="Ibuprofen")
+
+calc_vdist(chem.name="bisphenola")
+
+calc_vdist(chem.name="bisphenola",species="monkey", default.to.human=TRUE)
 \donttest{
-calc_vdist(chem.name="Bisphenol A")
 calc_vdist(chem.name="Bisphenol A",species="Rat")
 
 # Create a list of parameters (that you can potentially change):
 p <- parameterize_schmitt(chem.name="propranolol")
 # Need to use those parameters to predict partition coefficients:
 PCs <- predict_partitioning_schmitt(parameters = p)
-
+# Need the tissue volumes from tissue.data:
+vols <- list()
+for (this.tissue in gsub("2pu","",gsub("K","",names(PCs))))
+  if (this.tissue != "rbc")
+  {
+    vols[[paste0("V", this.tissue, "c")]] <-
+      subset(tissue.data,
+             Tissue == this.tissue &
+             tolower(Species) == "human" &
+             variable=="Vol (L/kg)")$value
+  }
 # Lump the tissues into a single volume of distribution
-calc_vdist(parameters=c(p,PCs))
+calc_vdist(parameters=c(p,PCs,vols))
 # Should be the same as chemical by name:
 calc_vdist(chem.name="propranolol")
 
-
 # Different ways to give the arguments:
 calc_vdist(chem.cas="80-05-7")
-params <- parameterize_schmitt(chem.name="triclosan")
-params <- c(params, predict_partitioning_schmitt(parameters = params))
-calc_vdist(parameters=params)
+
 params <- parameterize_3comp(chem.name="triclosan")
 calc_vdist(parameters=params)
+
 params <- parameterize_pbtk(chem.name="triclosan")
+calc_vdist(parameters=params)
+
+params <- parameterize_gas_pbtk(chem.name="triclosan")
 calc_vdist(parameters=params)
 }
 
 }
 \references{
-\insertRef{schmitt2008general}{httk}
+\insertAllCited{}
 
 \insertRef{peyret2010unified}{httk}
 }
@@ -106,5 +132,7 @@ calc_vdist(parameters=params)
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{1compartment}
-\keyword{Parameter}
+\concept{1compartment}
+\concept{basic toxicokinetic parameters}
+\concept{standard model tools}
+\concept{tissue partition coefficients}

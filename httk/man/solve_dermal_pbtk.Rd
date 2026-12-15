@@ -69,12 +69,12 @@ media) carrying the chemical to water. Default is "water", which assumes the veh
 Other optional inputs are "octanol" and "olive oil".}
 
 \item{times}{Optional time sequence for specified number of days.  Dosing
-sequence begins at the beginning of times.}
+sequence begins at the beginning of times. Units of days.}
 
 \item{parameters}{Chemical parameters from parameterize_dermal_pbtk function,
 overrides chem.name and chem.cas.}
 
-\item{days}{Length of the simulation.If "times" input is used, this is ignored.}
+\item{days}{Length of the simulation. If "times" input is used, this is ignored.}
 
 \item{tsteps}{The number time steps per hour.}
 
@@ -265,7 +265,22 @@ head(solve_dermal_pbtk(chem.name="bisphenola", route="oral"))
 }
 
 }
+\references{
+\insertRef{meade2026incorporating}{httk}
+
+\insertRef{chen2015silico}{httk}
+
+\insertRef{potts1992predicting}{httk}
+
+\insertRef{sawyer2016development}{httk}
+
+\insertRef{kilford2008hepatocellular}{httk}
+}
 \author{
 Annabel Meade, John Wambaugh, Celia Schacht, and Robert Pearce
 }
-\keyword{Solve}
+\concept{dermal route}
+\concept{dermal_pbtk}
+\concept{intravenous route}
+\concept{model solvers}
+\concept{oral route}

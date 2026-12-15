@@ -16,16 +16,16 @@ Vector of skeletal muscle masses in kg.
 }
 \description{
 For individuals under age 18, predict skeletal muscle mass from gender and
-age, using a nonlinear equation from Webber and Barr (2012)
+age, using a nonlinear equation from 
+\insertCite{webber2012age;textual}{httk} (\doi{10.1007/s13539-011-0042-6}).
 }
 \references{
-Webber, Colin E., and Ronald D. Barr. "Age-and gender-dependent values of 
-skeletal muscle mass in healthy children and adolescents." Journal of 
-cachexia, sarcopenia and muscle 3.1 (2012): 25-29.
+\insertAllCited{}
 
 \insertRef{ring2017identifying}{httk}
 }
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
+\concept{httk-pop}
+\concept{physiological parameters}

@@ -46,102 +46,101 @@
 #' 
 #' @param dtxsid EPA's 'DSSTox Structure ID (https://comptox.epa.gov/dashboard)  
 #' 
+#' @param cichem Internal chemical identifier code
+#' 
 #' @param species Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
 #' default "Human"). 
 #' 
 #' @seealso \code{\link{chem.physical_and_invitro.data}} 
-#' @seealso \code{\link{get_invitroPK_param}} 
+#' 
+#' @seealso \code{\link{get_physchem_param}} 
+#' 
 #' @seealso \code{\link{add_chemtable}} 
 #'
 #' @return The parameters, either a single value, a named list for a single chemical, or a list of lists
 #' 
 #' @author John Wambaugh and Robert Pearce
 #'
+#' @concept model parameterization
+#' @concept literature data retrieval
+#' @concept in vitro toxicokinetic properties
+#' 
 #' @import utils
+#' 
 #' @export get_invitroPK_param 
 get_invitroPK_param <- function(
                     param,
                     species,
                     chem.name=NULL,
                     chem.cas=NULL,
-                    dtxsid=NULL)
+                    dtxsid=NULL,
+                    cichem=NULL)
 {
+  ## R CMD check errors ##
+  chem_id_fk <- NULL
+  parameter <- NULL
+  value <- NULL
+  synonym_formal <- NULL
+  ## End R CMD check errors ##
 
-  chem.physical_and_invitro.data <- chem.physical_and_invitro.data
+  # Use get_chem_id for vectorized lookup
+  chem_lookup <- get_chem_id(
+    chem.cas = chem.cas,
+    chem.name = chem.name,
+    dtxsid = dtxsid,
+    cichem = cichem,
+    internal.chem.id = TRUE
+  )
 
-# We need to describe the chemical to be simulated one way or another:
-  if (is.null(chem.cas) & 
-      is.null(chem.name) & 
-      is.null(dtxsid) ) 
-    stop('Chem.name, chem.cas, or dtxsid must be specified.')
+  chem_id <- chem_lookup$chem_id 
+  
+  # Format species:
+  species <- trimws(tolower(species))
+  species <- sub("(^.)", "\\U\\1", species, perl = TRUE)
 
-# Look up the chemical name/CAS, depending on what was provide:
-  if (any(is.null(chem.cas),is.null(chem.name),is.null(dtxsid)))
-  {
-    out <- get_chem_id(
-            chem.cas=chem.cas,
-            chem.name=chem.name,
-            dtxsid=dtxsid)
-    chem.cas <- out$chem.cas
-    chem.name <- out$chem.name                                
-    dtxsid <- out$dtxsid
+  # Format param:
+  PREFERRED_CAPITALIZATIION <- c("Clint", "Clint.pValue", "Caco2.Pab", "Fabs", "Fgut", "Foral", "Funbound.plasma", "Rblood2plasma")
+  if (tolower(param) %in% tolower(PREFERRED_CAPITALIZATIION)) {
+    param <- PREFERRED_CAPITALIZATIION[which(tolower(PREFERRED_CAPITALIZATIION) == tolower(param))]
+  } else {
+    stop(paste("Parameter", param, "not recognized. Please use one of the following: ", paste(PREFERRED_CAPITALIZATIION, collapse = ", "), "."))
   }
 
-  if (length(dtxsid)!=0) chem.physical_and_invitro.data.index <- 
-    which(chem.physical_and_invitro.data$DTXSID == dtxsid)
-  else if (length(chem.cas)!=0) chem.physical_and_invitro.data.index <- 
-    which(chem.physical_and_invitro.data$CAS == chem.cas)
-  else chem.physical_and_invitro.data.index <- 
-    which(chem.physical_and_invitro.data$Compound == chem.name)
-
-  this.col.name <- tolower(paste(species,param,sep="."))
-#  if (!(this.col.name %in% tolower(colnames(chem.physical_and_invitro.data))))
-#  {
-#    warning(paste("No in vitro ",param," data for ",chem.name," in ",species,".",sep=""))
-#    for (alternate.species in c("Human","Rat","Mouse","Dog","Monkey","Rabbit"))
-#    {
-#      this.col.name <- tolower(paste(alternate.species,param,sep="."))
-#      if (this.col.name %in% tolower(colnames(chem.physical_and_invitro.data)))
-#      {
-#        warning(paste("Substituting ",alternate.species," in vitro ",
-#          param," data for ",chem.name," ",species,".",sep=""))
-#        break()
-#      }
-#    }
- # }
-  if (this.col.name %in% tolower(colnames(chem.physical_and_invitro.data)))
-  {
-    this.col.index <- which(tolower(colnames(chem.physical_and_invitro.data))==this.col.name)
-    param.val <- chem.physical_and_invitro.data[chem.physical_and_invitro.data.index,this.col.index]
-
-    if (is.na(param.val))
-    {
-# We allow NA's for certain parameters
-      NA.invitro.params <- "Clint.pValue"
-      if (param %in% NA.invitro.params)
-      {
-        return(param.val)
-      } else stop(param,
-                  " does not currently exist for ",
-                  species,
-                  " in the `chem.physical_and_invitro.data`.")
-# Check to see if the parameter is a Clint value with four values separated by
-# commas (median, l95, u95, pvalue):
-    } else if(param=="Clint" & 
-              (nchar(param.val) - nchar(gsub(",","",param.val)))==3) {
-      return(param.val)
-# Check to see if the parameter is a Caco2.Pab or Funbound.plasma with three
-# values separated by commas (median, l95, u95):
-    } else if (param %in% c("Caco2.Pab","Funbound.plasma") & 
-               (nchar(param.val) - nchar(gsub(",","",param.val)))==2) {
-      return(param.val)
-# Otherwise attempt to coerce the value to a numeric:
-    } else if (!is.na(as.numeric(param.val))){
-      return(as.numeric(param.val))
-    }
+  # Attempt to get the parameter value
+  param_value <-   chem.physical_and_invitro.data$invitrotk %>%
+    dplyr::filter(chem_id_fk == chem_id,
+      parameter == !!param,
+      species == !!species) %>%
+      dplyr::pull(value)
+  
+  if (length(param_value) == 0) {
+    stop(paste("Parameter", param, "not found for chemical",
+    chem.physical_and_invitro.data$synonyms %>%
+      dplyr::filter(chem_id_fk == chem_id) %>%
+      dplyr::first() %>%
+      dplyr::pull(synonym_formal),
+      "and species", species, "."))
   }
   
-  stop(paste("Incomplete in vitro PK data for ",chem.name,
-    " in ",species," -- missing ",param,".",sep=""))
+  # Handle multi-value parameters and convert to appropriate type
+  # Check to see if the parameter is a Clint value with four values separated by
+  # commas (median, l95, u95, pvalue):
+  if (param == "Clint" & 
+      (nchar(param_value) - nchar(gsub(",", "", param_value))) == 3) {
+    return(param_value)
+  } 
+  # Check to see if the parameter is a Caco2.Pab or Funbound.plasma with three
+  # values separated by commas (median, l95, u95):
+  else if (param %in% c("Caco2.Pab", "Funbound.plasma") & 
+           (nchar(param_value) - nchar(gsub(",", "", param_value))) == 2) {
+    return(param_value)
+  } 
+  # Otherwise attempt to coerce the value to a numeric:
+  else if (!is.na(as.numeric(param_value))) {
+    return(as.numeric(param_value))
+  } else {
+    # Return as-is if not numeric
+    return(param_value)
+  }
 }
 

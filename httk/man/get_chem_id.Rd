@@ -4,28 +4,78 @@
 \alias{get_chem_id}
 \title{Retrieve chemical identity from HTTK package}
 \usage{
-get_chem_id(chem.cas = NULL, chem.name = NULL, dtxsid = NULL)
+get_chem_id(
+  chem.cas = NULL,
+  chem.name = NULL,
+  dtxsid = NULL,
+  cichem = NULL,
+  chem_id = NULL,
+  internal.chem.id = FALSE
+)
 }
 \arguments{
-\item{chem.cas}{CAS regstry number}
+\item{chem.cas}{CAS registry number (character, single value)}
 
-\item{chem.name}{Chemical name}
+\item{chem.name}{Chemical name or synonym (character, single value)}
 
-\item{dtxsid}{DSSTox Substance identifier}
+\item{dtxsid}{DSSTox Substance identifier (character, single value)}
+
+\item{cichem}{Internal chemical ID code (character, single value)}
+
+\item{chem_id}{Internal chemical database ID(s) (integer or numeric, single
+value or vector), as found in the \code{chem_id} column of
+\code{chem.physical_and_invitro.data$chemicals}. If \code{chem_id} is
+supplied, it takes precedence and is used for lookup instead of
+chem.cas, chem.name, dtxsid, or cichem (which are ignored). Unlike the
+other identifiers, \code{chem_id} is vectorized while preserving
+duplicates and input order (e.g. \code{chem_id = c(5, 3, 1)} or
+\code{chem_id = c(5, 5, 1)} both return one row per input element, in
+the order supplied).}
+
+\item{internal.chem.id}{If TRUE, returns the internal chemical ID (chem_id) instead of other identifiers}
 }
 \value{
-A list containing the following chemical identifiers:
+A tibble with a single row containing:
+\item{chem_id}{Internal chemical database ID}
 \item{chem.cas}{CAS registry number}
-\item{chem.name}{Name}
-\item{dtxsid}{DTXSID}
+\item{chem.name}{Primary compound name (from synonyms table)}
+\item{dtxsid}{DTXSID identifier}
+\item{cichem}{Internal chemical code}
+\item{match_type}{Which identifier was used for lookup (cas, dtxsid, cichem, or name)}
 }
 \description{
 Given one of chem.name, chem.cas (Chemical Abstract Service Registry Number),
-or DTXSID (DSStox Substance Identifier \url{https://comptox.epa.gov/dashboard}) this
-function checks if the chemical is available and, if so, returns all three
-pieces of information.
+dtxsid (DSStox Substance Identifier), or cichem, this function checks if the
+chemical is available in the chem.physical_and_invitro.data normalized
+structure and returns matching chemical identifiers.
+}
+\details{
+The function accepts one chemical identifier.
+
+Priority order for matching:
+1. If chem_id provided: matched directly against chem_id in chemicals table
+   (chem.cas, chem.name, dtxsid, and cichem are ignored in this case)
+2. If chem.cas provided: matched against CASRN in chemicals table
+3. If dtxsid provided: matched against DTXSID in chemicals table
+4. If cichem provided: matched against cichem in chemicals table
+5. If chem.name provided: matched via normalized synonyms table
+
+When looking up by chem.name, the function searches the synonyms table in
+normalized form (lowercase, no spaces/hyphens), allowing flexible matching
+of different name formats for the same chemical.
+
+An error is raised if:
+- Multiple chemicals match the provided identifier
+- No chemicals match any provided identifier
+}
+\examples{
+get_chem_id(chem_id = 1, internal.chem.id = TRUE)
+get_chem_id(chem_id = c(5, 3, 1), internal.chem.id = TRUE)
+# Duplicates in chem_id are each resolved independently, preserving order:
+get_chem_id(chem_id = c(5, 5, 1))
+
 }
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{cheminformatics}
+\concept{cheminformatics}

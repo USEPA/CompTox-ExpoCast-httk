@@ -236,6 +236,8 @@ out <- solve_pbtk_lifestage(chem.name = 'Bisphenol A',
 \author{
 Colin Thomson
 }
-\keyword{Solve}
-\keyword{lifestage}
-\keyword{pbtk}
+\concept{intravenous route}
+\concept{lifestage}
+\concept{model solvers}
+\concept{oral route}
+\concept{pbtk model}

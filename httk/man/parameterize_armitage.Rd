@@ -36,7 +36,12 @@ Parameterize Armitage In Vitro Distribution Model
 }
 \references{
 \insertRef{armitage2014application}{httk}
+
+\insertRef{scherer2026characterizing}{httk}
 }
 \author{
 Meredith Scherer
 }
+\concept{armitage model}
+\concept{in vitro disposition}
+\concept{model parameterization}

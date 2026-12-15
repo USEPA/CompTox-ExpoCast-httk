@@ -30,7 +30,7 @@ default "Human").}
 \item{adjusted.Funbound.plasma}{Whether or not to use Funbound.plasma
 adjustment if calculating Rblood2plasma.}
 
-\item{class.exclude}{Exclude chemical classes identified as outside of 
+\item{class.exclude}{Exclude chemical classes identified as outside of
 domain of applicability by relevant modelinfo_[MODEL] file (default TRUE).}
 
 \item{suppress.messages}{Whether or not to display relevant warning messages
@@ -42,7 +42,7 @@ calculated if not.
 }
 \description{
 This function finds the best available constant ratio of the blood
-concentration to the plasma concentration, using 
+concentration to the plasma concentration, using
 \code{\link{get_rblood2plasma}} and \code{\link{calc_rblood2plasma}}.
 }
 \details{
@@ -50,7 +50,7 @@ Either retrieves a measured blood:plasma concentration ratio from the
 \code{\link{chem.physical_and_invitro.data}} table or calculates it using the red blood cell
 partition coefficient predicted with Schmitt's method
 
-If available, in vivo data (from \code{\link{chem.physical_and_invitro.data}}) 
+If available, in vivo data (from \code{\link{chem.physical_and_invitro.data}})
 for the
 given species is returned, substituting the human in vivo value when missing
 for other species.  In the absence of in vivo data, the value is calculated
@@ -74,4 +74,4 @@ available_rblood2plasma(chem.name="Bisphenol A",species="Rat")
 \author{
 Robert Pearce
 }
-\keyword{Parameter}
+\concept{model parameterization}

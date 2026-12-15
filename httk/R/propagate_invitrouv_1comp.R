@@ -3,14 +3,16 @@
 #'
 #' @param parameters.dt The data table of parameters being used by the Monte
 #' Carlo sampler
+#' 
 #' @param ... Additional arguments passed to \code{\link{calc_elimination_rate}}
 #'
-#'@return A data.table whose columns are the parameters of the HTTK model
+#' @return A data.table whose columns are the parameters of the HTTK model
 #'  specified in \code{model}.
 #'
 #' @author John Wambaugh
 #'
-#' @keywords monte-carlo 1compartment
+#' @concept monte carlo 
+#' @concept 1compartment model
 propagate_invitrouv_1comp <- function(
                              parameters.dt,
                              ...)
@@ -58,6 +60,7 @@ propagate_invitrouv_1comp <- function(
       #Call HTTK function to calculate total elimination rate. This one is OK
       #because it uses the vector of Funbound.plasma that we give it.
       ke <- httk::calc_elimination_rate(parameters=parameters.dt,
+                                        model="1compartment",
                                         suppress.messages=TRUE,
                                         ...)
 

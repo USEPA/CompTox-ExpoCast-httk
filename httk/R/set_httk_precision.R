@@ -2,8 +2,8 @@
 #' 
 #' Although the ODE solver and other functions return very precise numbers,
 #' we cannot (or at least do not spend enough computing time to) be sure of the 
-#' precioion to an arbitrary level. This function both limits the number of
-#' signficant figures reported and truncates the numerical precision. 
+#' precision to an arbitrary level. This function both limits the number of
+#' significant figures reported and truncates the numerical precision. 
 #' 
 #' @param in.num The numeric variable (or assembly of numerics) to be
 #' processed.
@@ -12,6 +12,8 @@
 #' dropped. Defaults to 9.
 #' 
 #' @return numeric values
+#' 
+#' @keywords internal
 #' 
 #' @author John Wambaugh 
 set_httk_precision <- function(in.num, sig.fig = 4, num.prec = 9)

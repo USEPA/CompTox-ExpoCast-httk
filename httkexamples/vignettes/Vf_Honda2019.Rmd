@@ -53,7 +53,8 @@ for predicting in vivo toxicity in humans.
 
 ## HTTK Version
 
-This vignette was created with **httk** v1.9. Although we attempt to maintain 
+This vignette was created with **httk** v1.9 and has been updated to work
+with **httk** v3.0.1. Although we attempt to maintain 
 backward compatibility, if you encounter issues with the latest release of 
 **httk**
 and cannot easily address the changes, historical versions of httk are 
@@ -65,6 +66,7 @@ Each bit of code that follows is known as a "chunk". We start by telling
 **knitr** how we want our chunks to look.
 ```{r setup, include=FALSE, eval = TRUE}
 knitr::opts_chunk$set(echo = TRUE, fig.width=6, fig.height=5)
+options(rmarkdown.html_vignette.check_title = FALSE)
 ```
 
 ### Clear the memory
@@ -144,7 +146,9 @@ armitage_output <- rbind(armitage_output1[,xfill:="50 \U00B5M"],
 armitage_output[,xfill:=factor(xfill,levels=c("50 \U00B5M","1 \U00B5M","1 nM"))]
 
 ggplot(armitage_output) +
-  geom_point(aes(x=gkow,y=log10(ccells/MW*1e9),color=xfill),shape=1) +
+  # Note: armitage_eval()'s output column for log P is "gkow_n" (not "gkow",
+  # the name of the input column before model parameterization):
+  geom_point(aes(x=gkow_n,y=log10(ccells/MW*1e9),color=xfill),shape=1) +
   labs(color=expression("AC"["50"]),x="log P", y = "log(ng chemical/g cells)") +
   theme_bw()
 ```

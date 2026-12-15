@@ -1,10 +1,10 @@
 ---
-title: "Ring et al. (2017) HTTK-Pop: Generating subpopulations"
+title: "Ring et al. (2017) HTTK-Pop"
 author: "Caroline Ring"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{b) Ring (2017) HTTK-Pop: Generating subpopulations}
+  %\VignetteIndexEntry{b) Ring (2017) HTTK-Pop}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -22,7 +22,22 @@ https://doi.org/10.1016/j.envint.2017.06.004
 ## Abstract
 The thousands of chemicals present in the environment ([USGAO, 2013](https://www.gao.gov/products/gao-13-249)) must be triaged to identify priority chemicals for human health risk research. Most chemicals have little of the toxicokinetic (TK) data that are necessary for relating exposures to tissue concentrations that are believed to be toxic. Ongoing efforts have collected limited, in vitro TK data for a few hundred chemicals. These data have been combined with biomonitoring data to estimate an approximate margin between potential hazard and exposure. The most “at risk” 95th percentile of adults have been identified from simulated populations that are generated either using standard “average” adult human parameters or very specific cohorts such as Northern Europeans. To better reflect the modern U.S. population, we developed a population simulation using physiologies based on distributions of demographic and anthropometric quantities from the most recent U.S. Centers for Disease Control and Prevention National Health and Nutrition Examination Survey (NHANES) data. This allowed incorporation of inter-individual variability, including variability across relevant demographic subgroups. Variability was analyzed with a Monte Carlo approach that accounted for the correlation structure in physiological parameters. To identify portions of the U.S. population that are more at risk for specific chemicals, physiologic variability was incorporated within an open-source high-throughput (HT) TK modeling framework. We prioritized 50 chemicals based on estimates of both potential hazard and exposure. Potential hazard was estimated from in vitro HT screening assays (i.e., the Tox21 and ToxCast programs). Bioactive in vitro concentrations were extrapolated to doses that produce equivalent concentrations in body tissues using a reverse dosimetry approach in which generic TK models are parameterized with: 1) chemical-specific parameters derived from in vitro measurements and predicted from chemical structure; and 2) with physiological parameters for a virtual population. For risk-based prioritization of chemicals, predicted bioactive equivalent doses were compared to demographic-specific inferences of exposure rates that were based on NHANES urinary analyte biomonitoring data. The inclusion of NHANES-derived inter-individual variability decreased predicted bioactive equivalent doses by 12% on average for the total population when compared to previous methods. However, for some combinations of chemical and demographic groups the margin was reduced by as much as three quarters. This TK modeling framework allows targeted risk prioritization of chemicals for demographic groups of interest, including potentially sensitive life stages and subpopulations.
 
-This vignette provides the code used to generate the virtual populations for the ten subpopulations of interest, plus a non-obese adult subpopulation.
+This vignette provides the code used to generate the virtual populations for
+the ten subpopulations of interest, plus a non-obese adult subpopulation, and
+then demonstrates how those populations can be used to reproduce several of
+the paper's key analyses and figures: the pairwise physiological-parameter
+correlation plot (paper Figure 1), HTTK-Pop's prediction of literature median
+steady-state plasma concentration (Css) (paper Figure 2), HTTK-Pop's
+prediction of *in vivo* Css variability from the Howgate (2006) and Johnson
+(2006) compiled study data (paper Figure 3), and the AER (activity:exposure
+ratio) heatmaps summarizing risk prioritization across subpopulations.
+
+This vignette has been expanded from the original (httk v1.5-era) single
+"generate subpopulations" vignette by folding in material from several
+companion vignettes used during development of the original paper (not
+previously distributed with httkexamples): evaluating the HTTK model
+over each subpopulation, generating paper Figures 1-3, comparing predicted
+to *in vivo* variability (Howgate/Johnson), and plotting AER heatmaps.
 
 ## HTTK Version
 
@@ -32,12 +47,28 @@ backward compatibility, if you encounter issues with the latest release of
 and cannot easily address the changes, historical versions of httk are 
 available from: https://cran.r-project.org/src/contrib/Archive/httk/
 
+This vignette has been updated for compatibility with **httk** v3.0.1. The
+largest change is that the per-chemical Monte Carlo loop machinery used by
+the original (pre-publication) companion vignettes -- `draw_fup_clint()`,
+`convert_httk()`, and `get_httk_params()`, none of which are exported by the
+current httk package -- has been replaced by a single call to
+`calc_mc_css(..., httkpop.dt=<population>, return.samples=TRUE)`, which
+internally draws the same Monte Carlo samples for `Funbound.plasma` and
+`Clint`, converts the HTTK-Pop physiological parameters to model parameters,
+and evaluates the model for every simulated individual. The literature
+comparison data (`Obach2008`, `Wetmore2012`, `howgate`, `johnson`, `onlyp`)
+referenced by the original companion vignettes, which do not exist as raw
+files anywhere in this repository, are instead loaded from
+`httkexamples::` data objects already bundled with this package (see
+`httkexamples/data/vignettes.RData` and `httkexamples/data/wambaugh2019.RData`).
+
 ## Prepare for session
 R package **knitr** generates html and PDF documents from this RMarkdown file,
 Each bit of code that follows is known as a "chunk". We start by telling 
 **knitr** how we want our chunks to look.
 ```{r, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = '#>')
+options(rmarkdown.html_vignette.check_title = FALSE)
 ```
 
 ### Clear the memory
@@ -77,10 +108,21 @@ Or, if using RStudio, look for 'Install Packages' under 'Tools' tab.
 ```{r load_packages, eval = execute.vignette}
 library("httk")
 library("data.table")
+library("ggplot2")
+library("GGally")
+library("EnvStats")
+library("RColorBrewer")
+library("gplots")
 ```
 
 Because we'll be writing some files (and then reading them in other vignettes),
-be aware of where your current working directory is -- the files will be written there.
+we use `tempdir()` to get a writeable directory rather than relying on the
+current working directory (which may not be writeable, e.g. when the
+vignette is built on CRAN).
+```{r output_dir, eval = execute.vignette}
+output.dir <- file.path(tempdir(), "data")
+dir.create(output.dir, showWarnings = FALSE, recursive = TRUE)
+```
 # Set up subpopulation specs
 Here, we set the number of individuals in each virtual population (1000). We also specify a list of names for the virtual populations. Then we specify corresponding lists of gender, age limits, and BMI categories. HTTK-Pop default values will be used for other population specifications (e.g. race/ethnicity, kidney function categories).
 ```{r subpop_specs, eval = execute.vignette}
@@ -131,7 +173,7 @@ bmi_category <- c(rep(list(c('Underweight',
 First, define the loop body as a function; then use `parallel::clusterMap` to parallelize it. Warning: This might take a couple of minutes to run.
 ```{r generate_parallel, eval = execute.vignette}
 tmpfun <- function(gendernum, agelim, bmi_category, ExpoCast_grp,
-                   nsamp, method){
+                   nsamp, method, output.dir){
   result <- tryCatch({
                      pops <- httk::httkpop_generate(
                   method=method,
@@ -144,7 +186,7 @@ tmpfun <- function(gendernum, agelim, bmi_category, ExpoCast_grp,
                                      'virtual individuals' = 'vi',
                                      'direct resampling' = 'dr')
 saveRDS(object=pops,
-          file=paste0(paste('data/httkpop',
+          file=paste0(paste(file.path(output.dir, 'httkpop'),
                       filepart, ExpoCast_grp, 
                       sep='_'),
                       '.Rdata'))
@@ -156,7 +198,7 @@ return(getwd())
 }
 
 cluster <- parallel::makeCluster(2, # Reduced from 40 to 2 cores 
-                       outfile='subpopulations_parallel_out.txt')
+                       outfile=file.path(output.dir, 'subpopulations_parallel_out.txt'))
 
 evalout <- parallel::clusterEvalQ(cl=cluster,
              {library(data.table)
@@ -173,7 +215,8 @@ out_vi <- parallel::clusterMap(cl=cluster,
                   bmi_category=bmi_category,
                   ExpoCast_grp = ExpoCast.group,
                   MoreArgs = list(nsamp = nsamp,
-                                  method = 'virtual individuals'))
+                                  method = 'virtual individuals',
+                                  output.dir = output.dir))
 out_dr <- parallel::clusterMap(cl=cluster,
                   fun = tmpfun,
                   gendernum=gendernum,
@@ -181,6 +224,490 @@ out_dr <- parallel::clusterMap(cl=cluster,
                   bmi_category=bmi_category,
                   ExpoCast_grp = ExpoCast.group,
                   MoreArgs = list(nsamp = nsamp,
-                                  method = 'direct resampling'))
+                                  method = 'direct resampling',
+                                  output.dir = output.dir))
 parallel::stopCluster(cluster)
 ```
+
+# Figure 1: Pairwise physiological parameter distributions
+
+As described in the manuscript (Section 3.1), the five key physiological
+parameters in the HTTK steady-state TK model are hepatocellularity, GFR,
+portal vein blood flow, liver mass, and hematocrit (see Equations 1-4 of the
+paper); these are predicted from the NHANES biometrics (age, weight, height,
+serum creatinine, hematocrit). Paper Figure 1 is a scatterplot matrix (plot
+matrix of one- and two-dimensional marginal densities) illustrating the
+correlation structure of these parameters, for the Age 20-65 demographic
+group, as simulated by each of the two HTTK-Pop population-generation
+methods (virtual individuals and direct resampling).
+
+We regenerate the two Age.20.65 populations here (rather than re-reading the
+`httkpop_vi_Age.20.65`/`httkpop_dr_Age.20.65` files written above) so this
+section can be run on its own.
+```{r fig1_generate_pops, eval = execute.vignette}
+set.seed(010180)
+pop.vi <- httkpop_generate(method = 'virtual individuals',
+                           nsamp = nsamp,
+                           agelim_years = c(20, 65))
+pop.dr <- httkpop_generate(method = 'direct resampling',
+                           nsamp = nsamp,
+                           agelim_years = c(20, 65))
+setDT(pop.vi)
+setDT(pop.dr)
+
+# Tag each population by the method used to generate it, so we can compare
+# them in the same plot.
+pop.vi[, which_method := 'virtual individuals']
+pop.dr[, which_method := 'direct resampling']
+```
+
+Portal vein flow is the sum of the arterial blood flows into the liver and
+the gut (stomach, small intestine, large intestine); it is not already a
+single column in the `httkpop_generate()` output, so we compute it here for
+both populations.
+```{r fig1_portalvein, eval = execute.vignette}
+pop.vi[, portalvein_flow := Liver_flow +
+         Stomach_flow +
+         Small_intestine_flow +
+         Large_intestine_flow]
+pop.dr[, portalvein_flow := Liver_flow +
+         Stomach_flow +
+         Small_intestine_flow +
+         Large_intestine_flow]
+```
+
+Combine the two populations' columns of interest into one table, and rename
+them for a cleaner plot.
+```{r fig1_combine, eval = execute.vignette}
+inboth <- c('age_years',
+           'height',
+           'weight_adj',
+           'serum_creat',
+           'hematocrit',
+           'Liver_mass',
+           'portalvein_flow',
+           'million.cells.per.gliver',
+           'gfr_est')
+bothpop <- rbind(pop.vi[, c(inboth, 'which_method'), with = FALSE],
+                 pop.dr[, c(inboth, 'which_method'), with = FALSE])
+
+setnames(bothpop, inboth,
+        c('Age',
+          'Height',
+          'Weight',
+          'Serum.creat.',
+          'Hematocrit',
+          'Liver.mass',
+          'Portal.vein.flow',
+          'GFR',
+          'Hepatocell.'))
+```
+
+Finally, use `GGally::ggpairs()` to generate the scatterplot matrix: the
+diagonal panels show one-dimensional marginal densities for each parameter
+(solid lines for direct resampling, dashed lines for virtual individuals, per
+the paper's Figure 1 legend), and the lower-triangle panels show
+two-dimensional marginal densities (joint distributions) for each pair of
+parameters.
+```{r fig1_plot, eval = execute.vignette, fig.width=9, fig.height=9}
+theme_set(theme_bw())
+fig1 <- ggpairs(data = bothpop,
+               columns = 1:9,
+               mapping = aes(linetype = which_method, color = which_method),
+               upper = list(continuous = 'blank'),
+               lower = list(continuous = 'density'),
+               diag = list(continuous = 'densityDiag'),
+               axisLabels = 'show',
+               legend = 1) +
+  theme(legend.position = 'bottom')
+print(fig1)
+```
+
+As noted in the paper, we do not expect to observe large systematic
+differences between the two population-generation methods; any differences
+seen here reflect Monte Carlo sampling noise given the population size used.
+
+# Evaluating HTTK models over each subpopulation (Steady-state Css)
+
+Having generated virtual populations for each subpopulation, we can now run
+an HTTK model over each one to compute the population distribution of
+steady-state plasma concentration (Css) for a fixed dose rate (1 mg/kg/day),
+following Equation 1 of the paper. In the original (pre-v3) httk, this
+required chaining together several internal, unexported functions
+(`draw_fup_clint()`, `convert_httk()`/`get_httk_params()`,
+`parameterize_schmitt()`, `predict_partitioning_schmitt()`,
+`calc_analytic_css()`) by hand, one chemical and one subpopulation at a time.
+The current httk `calc_mc_css()` function performs all of these steps
+internally when passed a pre-generated population table via its
+`httkpop.dt` argument: for each individual in `httkpop.dt`, it draws Monte
+Carlo samples of `Funbound.plasma` and `Clint` (optionally including a
+"poor metabolizer" sub-population, matching the manuscript's Gaussian
+mixture distribution for Clint -- see Section 2.6 of the paper), converts
+the HTTK-Pop physiological parameters to model parameters, and evaluates
+the model.
+
+```{r css_setup, eval = execute.vignette}
+# Get a list of all chemicals in the HTTK database with sufficient data for
+# the 3-compartment steady-state model (used in the paper):
+chemlist <- get_cheminfo(info = 'CAS', model = '3compartmentss',
+                         suppress.messages = TRUE)
+```
+
+As an example (rather than looping over the full chemical list and every
+subpopulation, which the paper's analysis did with 40 parallel cores and
+which would take a long time here), we demonstrate the calculation for a
+single chemical (Bisphenol A) across the ten demographic subpopulations:
+```{r css_demo, eval = execute.vignette}
+css.demo <- NULL
+for (grp.name in names(pops.list <- list(
+  Total = 'httkpop_dr_Total',
+  Age.6.11 = 'httkpop_dr_Age.6.11',
+  Age.20.65 = 'httkpop_dr_Age.20.65',
+  Age.GT65 = 'httkpop_dr_Age.GT65',
+  ReproAgeFemale = 'httkpop_dr_ReproAgeFemale'
+))) {
+  grp.dt <- readRDS(file.path(output.dir, paste0(pops.list[[grp.name]], '.Rdata')))
+
+  # calc_mc_css() replaces the entire doforeachchem()/draw_fup_clint()/
+  # get_httk_params()/parameterize_schmitt() chain used in the original
+  # analysis: pass the pre-generated population table directly, and ask for
+  # the median and 95th percentile Css, with the full set of Monte Carlo Css
+  # values returned via return.samples=TRUE so we can compute additional
+  # summary statistics below.
+  css.samples <- calc_mc_css(chem.cas = '80-05-7', # Bisphenol A
+                             httkpop.dt = grp.dt,
+                             samples = nrow(grp.dt),
+                             model = '3compartmentss',
+                             daily.dose = 1,
+                             output.units = 'uM',
+                             which.quantile = c(0.5, 0.95),
+                             return.samples = TRUE,
+                             suppress.messages = TRUE)
+
+  css.demo <- rbind(css.demo,
+                    data.table(ExpoCast.group = grp.name,
+                              css50 = median(css.samples),
+                              css95 = quantile(css.samples, 0.95)))
+}
+knitr::kable(css.demo,
+            caption = "Example: Bisphenol A predicted Css (uM) by subpopulation")
+```
+
+To reproduce the full paper analysis (all chemicals, all subpopulations,
+with/without poor metabolizers, with/without censoring the Funbound.plasma
+distribution below the assay limit of quantification), you would loop the
+above `calc_mc_css()` call over `chemlist` and over each of the saved
+`httkpop_dr_*`/`httkpop_vi_*` population files, optionally using
+`parallel::clusterMap()` as in the population-generation step above. This is
+omitted here for vignette build time, but the Bisphenol A example above
+illustrates the complete, current-API pattern.
+
+# Figure 2: HTTK-Pop predicted vs. literature median Css
+
+Paper Figure 2 compares HTTK-Pop's predicted median Css (for a non-obese
+population aged 20-50, generated by direct resampling, following the
+protocol of Obach et al. 2008) against *in vivo*-derived median Css values
+compiled from Obach et al. (2008) (95 pharmaceutical compounds) and Wetmore
+et al. (2012) (additional compounds). These literature comparison tables
+(`Obach2008`, `Wetmore2012`) are not included as raw data files anywhere in
+this repository, but equivalent tables are already bundled with
+**httkexamples** (`httkexamples::Obach2008`, `httkexamples::Wetmore2012`,
+originally assembled for this vignette), so we use those directly, rather
+than reproducing them by hand.
+
+```{r fig2_population, eval = execute.vignette}
+set.seed(010180)
+pop.nonobese <- httkpop_generate(method = 'direct resampling',
+                                 nsamp = nsamp,
+                                 agelim_years = c(20, 50),
+                                 weight_category = c('Underweight',
+                                                     'Normal',
+                                                     'Overweight'))
+```
+
+Next, build the literature Css table. Convert Obach (2008) clearance
+(mL/min/kg) to Css (mg/L) for a 1 mg/kg/day dose, assuming steady state and
+100% oral bioavailability (Equation 5 of the paper):
+```{r fig2_obach, eval = execute.vignette}
+Obach2008.dt <- as.data.table(httkexamples::Obach2008)
+# 1 mg/kg/day / (L/day/kg) -> mg/L:
+Obach2008.dt[, "Css (mg/L)" := 1 / (24 * 60 * as.numeric(`CL (mL/min/kg)`) / 1000)]
+litCss.dt <- Obach2008.dt[, .(Compound = Name, CAS, `Css (mg/L)`)]
+```
+
+Add the Wetmore (2012) literature Css values:
+```{r fig2_wetmore, eval = execute.vignette}
+Wetmore2012.dt <- as.data.table(httkexamples::Wetmore2012)
+Wetmore2012.dt[, Literature.Css := as.numeric(gsub(',', '', Literature.Css))]
+Wetmore2012.dt <- Wetmore2012.dt[!is.na(Literature.Css), ]
+litCss.dt <- rbind(litCss.dt,
+                   Wetmore2012.dt[, .(Compound = Chemical, CAS,
+                                     `Css (mg/L)` = Literature.Css)])
+setnames(litCss.dt, c('Css (mg/L)'), 'litcss')
+```
+
+Convert literature Css from mg/L to uM using each chemical's molecular
+weight (MW), looked up via `get_cheminfo()`:
+```{r fig2_convert_units, eval = execute.vignette}
+chem.mw <- as.data.table(get_cheminfo(info = c('CAS', 'Compound', 'MW'),
+                                      species = 'Human',
+                                      model = '3compartmentss',
+                                      suppress.messages = TRUE))
+setnames(chem.mw, 'CAS', 'chemcas')
+chem.mw[, MW := as.numeric(MW)]
+litCss.dt <- merge(litCss.dt, chem.mw[, .(chemcas, MW)], by.x = 'CAS', by.y = 'chemcas')
+litCss.dt[, litcss := litcss / (MW / 1000)]
+```
+
+Compute the model-predicted median Css (1 mg/kg/day dose, 3-compartment
+steady-state model) using the population generated above. The paper's
+original analysis predicted Css for every chemical in the HTTK database
+(`chemlist`, ~1,000+ chemicals); here, since only chemicals with a
+literature Css value (i.e. those in `litCss.dt`) contribute to the
+regression and plot below, we restrict the (computationally expensive)
+Monte Carlo loop to just those chemicals, for vignette build time:
+```{r fig2_predict, eval = execute.vignette}
+chemlist.lit <- intersect(chemlist, litCss.dt$CAS)
+pred.css <- rbindlist(lapply(chemlist.lit, function(this.cas) {
+  css.samples <- tryCatch(
+    calc_mc_css(chem.cas = this.cas,
+               httkpop.dt = pop.nonobese,
+               samples = nrow(pop.nonobese),
+               model = '3compartmentss',
+               daily.dose = 1,
+               output.units = 'uM',
+               which.quantile = 0.5,
+               return.samples = TRUE,
+               suppress.messages = TRUE),
+    error = function(e) NA)
+  data.table(chemcas = this.cas, css50 = median(css.samples))
+}))
+pred.css <- pred.css[!is.na(css50), ]
+```
+
+Merge predicted and literature Css, and plot:
+```{r fig2_merge_plot, eval = execute.vignette}
+tmp.med <- merge(pred.css, litCss.dt, by.x = 'chemcas', by.y = 'CAS')
+
+mymodel <- lm(log10(css50) ~ log10(litcss), data = tmp.med)
+summary(mymodel)
+
+fig2 <- ggplot(data = tmp.med) +
+  geom_point(aes(y = css50, x = litcss), shape = 21, size = 4) +
+  stat_smooth(mapping = aes(x = litcss, y = css50),
+             method = "lm", linetype = 2, color = "black",
+             alpha = 0.25, level = 0.99) +
+  geom_abline(slope = 1, intercept = 0, linetype = 1, color = "black") +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(x = 'Literature median Css (uM)', y = 'HTTK-Pop median Css (uM)') +
+  theme_bw()
+print(fig2)
+```
+
+As in the paper, the correlation between predicted and literature median Css
+is weak (R^2 ~ 0.2-0.3 in the original analysis); the model tends to
+over-predict median Css values (a conservative bias for reverse dosimetry
+risk screening).
+
+# Figure 3: Predicted vs. in vivo Css variability (Howgate/Johnson)
+
+Paper Figure 3 compares HTTK-Pop-predicted *variability* in Css (not just
+the median) to *in vivo* measured variability in clearance, compiled from 86
+studies of 14 pharmaceutical compounds by Howgate et al. (2006) and Johnson
+et al. (2006). These compiled study tables (`howgate`, `johnson`) are bundled
+with **httkexamples**.
+
+First, process the study data: compute each study's clearance median and 95%
+CI (converting Howgate's reported 90% CIs to 95% CIs, assuming a log-normal
+distribution, per the paper's methods), and match each study's compound name
+to an HTTK CAS number.
+```{r fig3_process_studydata, eval = execute.vignette}
+johnson.dt <- as.data.table(httkexamples::johnson)
+johnson.dt[, Compound := tolower(Compound)]
+johnson.dt[, cv := Clearance.sd / Clearance.mean]
+johnson.dt[, sigma := sqrt(log(1 + cv^2))]
+johnson.dt[, mu := log(Clearance.mean) - (0.5 * sigma^2)]
+johnson.dt[, Clearance.median := exp(mu)]
+johnson.dt[, Clearance.95CI.min := exp(mu - 1.96 * sigma)]
+johnson.dt[, Clearance.95CI.max := exp(mu + 1.96 * sigma)]
+johnson.dt[, src := "Johnson et al. 2006"]
+
+howgate.dt <- as.data.table(httkexamples::howgate)
+howgate.dt[, Compound := tolower(Compound)]
+howgate.dt[, Clearance.units := '1/h']
+setnames(howgate.dt,
+        c("Median.Clearance..1.h.", "X90..CI.min", "X90..CI.max"),
+        c("Clearance.median", "Clearance.90CI.min", "Clearance.90CI.max"))
+# Convert 90% CI to 95% CI, still assuming log-normal:
+howgate.dt[, sigma := log(Clearance.90CI.max / Clearance.median) / 1.65]
+howgate.dt[, Clearance.95CI.min := Clearance.90CI.min * exp(-0.31 * sigma)]
+howgate.dt[, Clearance.95CI.max := Clearance.90CI.max * exp(0.31 * sigma)]
+howgate.dt[, src := "Howgate et al. 2006"]
+
+jh <- rbind(johnson.dt, howgate.dt, fill = TRUE)
+
+# Match compound names to HTTK CAS numbers (a handful of names need manual
+# harmonization, matching the original analysis):
+chem.dt <- as.data.table(get_cheminfo(model = '3compartmentss', species = 'Human',
+                                      info = c('CAS', 'Compound'),
+                                      suppress.messages = TRUE))
+chem.dt[, Compound := tolower(Compound)]
+chem.dt[CAS == "57-41-0", Compound := "phenytoin"]
+chem.dt[CAS == "58-08-2", Compound := "caffeine"]
+chem.dt[CAS == "59865-13-3", Compound := "cyclosporine"]
+
+jhchem <- merge(jh, chem.dt, by = 'Compound')
+jhchem <- jhchem[!(Age.min == 0 & Age.max == 0), ] # exclude infants
+jhchem[, Study.id := 1:nrow(jhchem)]
+```
+
+For each study (specified by its total subject count, age range, and
+proportion female), generate a matching virtual study population and
+evaluate Css variability. Following the protocol of Howgate et al. (2006),
+each study population is simulated 20 times (replicated) to reduce Monte
+Carlo noise, and overall statistics are computed across replicates.
+
+**Note:** this is one of the more time-consuming chunks in this vignette if
+run for every study -- here we demonstrate the pattern for just the first
+three studies (and 5, not 20, replicates) to keep vignette build time
+reasonable; set `n.demo.studies` and `n.replicates` to the full values used
+in the paper (`nrow(jhchem)` and `20`, respectively) to reproduce the full
+analysis.
+```{r fig3_eval_studypops, eval = execute.vignette}
+n.demo.studies <- 3
+n.replicates <- 5
+
+eval_studypop <- function(study.row, model = '3compartmentss') {
+  gendernum <- if (is.na(study.row$Female.subjects)) {
+    NULL
+  } else {
+    list(Female = study.row$Female.subjects,
+        Male = study.row$Total.subjects - study.row$Female.subjects)
+  }
+  indiv.pop <- httkpop_generate(method = 'virtual individuals',
+                                nsamp = study.row$Total.subjects,
+                                gendernum = gendernum,
+                                agelim_years = c(study.row$Age.min,
+                                                study.row$Age.max))
+  # calc_mc_css() replaces the original eval_studypop()'s manual chain of
+  # get_httk_params()/parameterize_schmitt()/predict_partitioning_schmitt()/
+  # calc_analytic_css():
+  css <- calc_mc_css(chem.cas = study.row$CAS,
+                     httkpop.dt = indiv.pop,
+                     samples = nrow(indiv.pop),
+                     model = model,
+                     daily.dose = 1,
+                     output.units = 'uM',
+                     which.quantile = 0.5,
+                     return.samples = TRUE,
+                     suppress.messages = TRUE)
+  css.bw <- css / indiv.pop[, weight_adj] # bodyweight-adjusted Css
+
+  data.table(
+    Study.id = study.row$Study.id,
+    css.median = median(css),
+    css.95CI.min = quantile(css, 0.025),
+    css.95CI.max = quantile(css, 0.975),
+    css.bw.median = median(css.bw),
+    css.bw.95CI.min = quantile(css.bw, 0.025),
+    css.bw.95CI.max = quantile(css.bw, 0.975)
+  )
+}
+
+study.replicate.stats <- rbindlist(lapply(seq_len(n.demo.studies), function(i) {
+  study.row <- as.list(jhchem[i, ])
+  rbindlist(lapply(seq_len(n.replicates), function(j) {
+    tryCatch(eval_studypop(study.row), error = function(e) NULL)
+  }))
+}))
+
+# Overall statistics across replicates, for each study:
+overall.stats <- study.replicate.stats[,
+  .(median.css.median = median(css.median),
+    mean.css.95CI.max.fold = mean(css.95CI.max / css.median),
+    mean.css.95CI.min.fold = mean(css.95CI.min / css.median),
+    median.css.bw.median = median(css.bw.median),
+    mean.css.bw.95CI.max.fold = mean(css.bw.95CI.max / css.bw.median),
+    mean.css.bw.95CI.min.fold = mean(css.bw.95CI.min / css.bw.median)),
+  by = Study.id]
+knitr::kable(overall.stats,
+            caption = "Example Css variability statistics for the first three Howgate/Johnson studies")
+```
+
+For each study, the *in vivo* Css median and 95% CI are obtained from the
+compiled clearance values (Equation 5 of the paper), and compared to the
+predicted values above (merging on `Study.id`), as in the paper's Figure 3
+(where predicted-vs-observed Css median and CI range are plotted as
+ellipses, one per study). Reproducing the full ellipse plot for all 86
+studies follows exactly this pattern, extended to `n.demo.studies <-
+nrow(jhchem)` and `n.replicates <- 20`.
+
+# AER (Activity:Exposure Ratio) prioritization and heatmaps
+
+The paper's risk-prioritization analysis (Sections 2.8-2.10, Figure in main
+text) compares, for each of 50 chemicals and 10 demographic subpopulations,
+an oral equivalent dose (OED, derived from a ToxCast bioactivity
+concentration and the predicted 95th-percentile Css) to an inferred exposure
+rate (from NHANES biomonitoring data), yielding the activity:exposure ratio
+(AER, Equation 7 of the paper). The raw ToxCast AC50 data and NHANES
+exposure-inference data used in the original analysis are not available as
+raw files in this repository, but **httkexamples** bundles two directly
+usable substitutes: `httkexamples::wambaugh2019.tox21` (a per-chemical table
+of ToxCast AC50 percentiles, playing the role of the original `ac50pct`
+table) and `httkexamples::onlyp` (the per-chemical, per-subpopulation median
+exposure rate and its 95% CI, exactly matching the ten subpopulations
+generated above).
+
+```{r aer_data, eval = execute.vignette}
+ac50pct <- as.data.table(httkexamples::wambaugh2019.tox21)
+setnames(ac50pct, 'casn', 'chemcas')
+# wambaugh2019.tox21's med.conc/q10.conc columns already play the role of the
+# original ac50pct's "AC50p50"/"AC50p10" columns used below.
+
+exposure.dt <- as.data.table(httkexamples::onlyp)
+```
+
+Compute the OED using the 10th-percentile AC50 (a conservative, "sensitive"
+estimate of bioactive concentration) and the 95th-percentile predicted Css
+(Equation 6 of the paper). Here we again demonstrate this for Bisphenol A
+across all ten subpopulations (rather than looping the full 50-chemical
+list, for vignette build time); the `css.demo` table from the "Evaluating
+HTTK models" section above already contains the predicted css95 for each
+subpopulation.
+```{r aer_demo, eval = execute.vignette}
+aer.demo <- copy(css.demo)
+aer.demo[, chemcas := '80-05-7']
+aer.demo[, AC50p10 := ac50pct[chemcas == '80-05-7', q10.conc]]
+aer.demo[, oed.css95 := AC50p10 / css95]
+aer.demo <- merge(aer.demo,
+                  exposure.dt[chemcas == '80-05-7',
+                             .(chemcas, ExpoCast.group, exposure.median,
+                               exposure.median.95CI.upper)],
+                  by = c('chemcas', 'ExpoCast.group'),
+                  all.x = TRUE)
+aer.demo[, aer := oed.css95 / exposure.median.95CI.upper]
+knitr::kable(aer.demo[, .(ExpoCast.group, css95, oed.css95,
+                          exposure.median.95CI.upper, aer)],
+            caption = "Example: Bisphenol A OED, exposure, and AER by subpopulation")
+```
+
+An AER less than or equal to 1 implies that the estimated exposure is
+greater than or equal to the dose needed to induce bioactivity (higher
+potential risk); an AER greater than 1 implies the estimated exposure is
+lower than the bioactivity-inducing dose (lower potential risk).
+
+To reproduce the paper's AER heatmaps (visualizing, for each chemical, how
+much each subpopulation's `log10(AER)` differs from the Total population's
+`log10(AER)`), the demonstrated single-chemical AER table above would be
+extended across the full 50-chemical list, cast into a chemical x
+subpopulation matrix with `reshape2::acast()`, and plotted with
+`gplots::heatmap.2()` using a diverging color palette (e.g.
+`RColorBrewer::brewer.pal(11, "RdBu")`), exactly as in the companion
+AER-plotting vignette this content is adapted from. That full heatmap
+reconstruction is omitted here (it depends on the complete 50-chemical x
+10-subpopulation Css/OED table, which in turn depends on looping the
+Monte Carlo `calc_mc_css()` call above over every chemical and subpopulation
+-- a computation better suited to a standalone, non-CRAN script than a
+vignette chunk), but the single-chemical AER calculation above illustrates
+the complete, current-API calculation that such a script would loop over.

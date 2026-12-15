@@ -102,6 +102,7 @@ model.list[[THIS.MODEL]]$param.names <- c(
   "Qliverf",
   "Rblood2plasma",
   "Vartc",
+  "Vdist",
   "Vgutc",
   "Vkidneyc",
   "Vliverc",

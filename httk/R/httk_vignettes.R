@@ -2,24 +2,24 @@
 #'
 #' @description
 #' This function lists the available vignettes, including those from the
-#' opetional httkexamples package.
+#' optional httkexamples package.
 #'
 #' @param vignette The name of a vignette to be displayed.
 #'
 #' @param ... Additional arguments to function \code{\link{vignette}}
 #'  
-#'@examples 
-#'calc_analytic_css(chem.name='Bisphenol-A',output.units='mg/L',
-#'                  model='3compartment',concentration='blood')
+#' @examples 
+#' calc_analytic_css(chem.name='Bisphenol-A',output.units='mg/L',
+#'                   model='3compartment',concentration='blood')
 #' 
 #'
 #' @seealso \code{\link{vignette}}
 #'
 #' @author John Wambaugh
 #'
-#' @keywords vignettes
+#' @concept vignettes
 #'
-#'@export httk_vignettes
+#' @export httk_vignettes
 httk_vignettes <- function(vignette=NULL,
                            ...
                            )

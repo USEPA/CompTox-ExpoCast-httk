@@ -173,7 +173,10 @@
 #' International Commission on Radiological Protection. Report of the task 
 #' group on reference man. Vol. 23. Pergamon, Oxford. 1975.
 #'
-#' @keywords Parameter pbtk
+#' @concept model parameterization
+#' @concept pbtk model
+#' @concept oral route
+#' @concept intravenous route
 #'
 #' @seealso \code{\link{solve_pbtk}}
 #'
@@ -453,6 +456,23 @@ parameterize_pbtk <- function(
 
   # If provided by argument:
   if (!is.na(kgutabs)) outlist[["kgutabs"]] <- kgutabs
+
+  # Add volume of distribution for calculating elimination rate and half-life, 
+  # even though this model does not explicitly use Vd in the model solution.
+  outlist[["Vdist"]] <- try(do.call(calc_vdist, 
+                               args=c(list(
+                                 parameters=outlist,
+                                 chem.cas=chem.cas, 
+                                 chem.name=chem.name, 
+                                 dtxsid=dtxsid,
+                                 species=species,
+                                 suppress.messages=TRUE,
+                                 default.to.human=default.to.human
+                                          )
+                                     )
+                                  )
+                          ) # L/kgBW
+  if (inherits(outlist[["Vdist"]], "try-error")) outlist[["Vdist"]] <- NA
 
   # Only include parameters specified in modelinfo:
   outlist <- outlist[model.list[["pbtk"]]$param.names]

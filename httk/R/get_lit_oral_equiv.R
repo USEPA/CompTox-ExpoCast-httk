@@ -1,40 +1,53 @@
 #' Get Literature Oral Equivalent Dose
 #' 
-#' This function converts a chemical plasma concetration to an oral equivalent
+#' This function converts a chemical plasma concentration to an oral equivalent
 #' dose using the values from the Wetmore et al. (2012) and (2013) publications
 #' and other literature. 
-#'
-#' 
 #' 
 #' @param conc Bioactive in vitro concentration in units of specified
 #' input.units, default of uM. 
+#' 
 #' @param chem.name Either the chemical name or the CAS number must be
 #' specified. 
+#' 
 #' @param chem.cas Either the CAS number or the chemical name must be
 #' specified. 
+#' 
 #' @param dtxsid EPA's 'DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})   
 #' the chemical must be identified by either CAS, name, or DTXSIDs
+#' 
 #' @param input.units Units of given concentration, default of uM but can also
 #' be mg/L.
+#' 
 #' @param output.units Units of dose, default of 'mg' for mg/kg BW/ day or
 #' 'mol' for mol/ kg BW/ day.
+#' 
 #' @param suppress.messages Suppress output messages. 
+#' 
 #' @param which.quantile Which quantile from the SimCYP Monte Carlo simulation
 #' is requested. Can be a vector.  Papers include 0.05, 0.5, and 0.95 for
 #' humans and 0.5 for rats. 
+#' 
 #' @param species Species desired (either "Rat" or default "Human"). 
+#' 
 #' @param clearance.assay.conc Concentration of chemical used in measureing
 #' intrinsic clearance data, 1 or 10 uM.
+#' 
 #' @param ... Additional parameters passed to get_lit_css.
+#' 
 #' @return Equivalent dose in specified units, default of mg/kg BW/day.
+#' 
 #' @author John Wambaugh
+#' 
 #' @references
 #' \insertRef{wetmore2012integration}{httk}
 #' 
 #' \insertRef{wetmore2013relative}{httk}
 #' 
 #' \insertRef{wetmore2015incorporating}{httk}
-#' @keywords Literature Monte-Carlo
+#' 
+#' @concept retrieval of literature HTTK predictions
+#' 
 #' @examples
 #' 
 #' table <- NULL
@@ -189,7 +202,7 @@ get_lit_oral_equiv <- function(
 #' \insertRef{wetmore2013relative}{httk}
 #' 
 #' \insertRef{wetmore2015incorporating}{httk}
-#' @keywords Literature Monte-Carlo
+#' @concept retrieval of literature HTTK predictions
 #' @examples
 #' 
 #' table <- NULL

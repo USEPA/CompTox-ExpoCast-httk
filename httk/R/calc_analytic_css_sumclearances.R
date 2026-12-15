@@ -70,7 +70,8 @@
 #'
 #' @author John Wambaugh
 #'
-#' @keywords sumclearances steady-state
+#' @concept steady-state concentration
+#' @concept sumclearances model
 #'
 #' @export calc_analytic_css_sumclearances
 calc_analytic_css_sumclearances <- function(chem.name=NULL,

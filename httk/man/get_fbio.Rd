@@ -70,5 +70,6 @@ in vitro Caco-2 membrane permeability to predict the fractions according to
 \author{
 Greg Honda and John Wambaugh
 }
-\keyword{Parameter}
-\keyword{oral_bioavailability}
+\concept{literature data retrieval}
+\concept{model parameterization}
+\concept{oral bioavailability}

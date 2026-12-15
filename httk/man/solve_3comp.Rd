@@ -258,5 +258,7 @@ head(solve_3comp(parameters=parameterize_3comp(chem.cas="80-05-7"),days=1))
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{3compartment}
-\keyword{Solve}
+\concept{3compartment model}
+\concept{intravenous route}
+\concept{model solvers}
+\concept{oral route}

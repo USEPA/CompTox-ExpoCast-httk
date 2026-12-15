@@ -65,5 +65,4 @@ get_lit_css(chem.cas="80-05-7", daily.dose = 1,which.quantile = 0.5, output.unit
 \author{
 John Wambaugh
 }
-\keyword{Literature}
-\keyword{Monte-Carlo}
+\concept{retrieval of literature HTTK predictions}

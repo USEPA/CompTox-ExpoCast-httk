@@ -18,3 +18,4 @@ provided match the anticipated format for a DTXSID chemical identifier.
 This function checks whether the DTXSID chemical identifier follows the anticipated
 format of "DTXSID<uniqueID>".
 }
+\concept{cheminformatics}

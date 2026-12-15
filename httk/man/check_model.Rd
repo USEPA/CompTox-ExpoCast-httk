@@ -12,7 +12,8 @@ check_model(
   species = NULL,
   class.exclude = TRUE,
   physchem.exclude = TRUE,
-  default.to.human = FALSE
+  default.to.human = FALSE,
+  target.env = .GlobalEnv
 )
 }
 \arguments{
@@ -25,7 +26,7 @@ parameters is not specified then the chemical must be identified by either
 CAS, name, or DTXISD}
 
 \item{dtxsid}{EPA's DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
- -- if parameters is not specified then the chemical must be identified by 
+ -- if parameters is not specified then the chemical must be identified by
 either CAS, name, or DTXSIDs}
 
 \item{model}{Model to be checked, modelinfo files specify the requrements of each model.}
@@ -33,15 +34,18 @@ either CAS, name, or DTXSIDs}
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
 default "Human").}
 
-\item{class.exclude}{Exclude chemical classes identified as outside of 
+\item{class.exclude}{Exclude chemical classes identified as outside of
 domain of applicability by relevant modelinfo_[MODEL] file (default TRUE).}
 
 \item{physchem.exclude}{Exclude chemicals on the basis of physico-chemical
-properties (currently only Henry's law constant) as specified by 
+properties (currently only Henry's law constant) as specified by
 the relevant modelinfo_[MODEL] file (default TRUE).}
 
 \item{default.to.human}{Substitutes missing fraction of unbound plasma with
 human values if true.}
+
+\item{target.env}{The environment where the new
+chem.physical_and_invitro.data is loaded. Defaults to global environment.}
 }
 \value{
 Stops code from running if all parameters needed for model
@@ -64,4 +68,4 @@ any other species). If working in human, try first using
 \author{
 john Wambaugh
 }
-\keyword{Parameter}
+\concept{standard model tools}

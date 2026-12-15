@@ -219,5 +219,8 @@ solve_3comp2(dtxsid="DTXSID0020573",route="inhalation",dose=1,input.units="ppmv"
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{3compartment}
-\keyword{Solve}
+\concept{3compartment2 model}
+\concept{gas inhalation route}
+\concept{intravenous route}
+\concept{model solvers}
+\concept{oral route}

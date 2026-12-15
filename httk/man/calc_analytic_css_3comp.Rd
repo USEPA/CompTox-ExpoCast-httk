@@ -115,5 +115,5 @@ chemical specific ratio of concentrations in blood:plasma.
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{3compartment}
-\keyword{steady-state}
+\concept{3compartment model}
+\concept{steady-state concentration}

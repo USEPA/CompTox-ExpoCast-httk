@@ -1,16 +1,22 @@
 #' Randomly draws from a one-dimensional KDE
 #' 
 #' Randomly draws from a one-dimensional KDE
-#' 
-#' 
+#' #' 
 #' @param n Number of samples to draw
+#' 
 #' @param fhat A list with elements x, w, and h (h is the KDE bandwidth).
+#' 
 #' @return A vector of n samples from the KDE fhat
+#' 
 #' @author Caroline Ring
+#' 
 #' @references 
 #' \insertRef{ring2017identifying}{httk}
-#' @keywords httk-pop
+#' 
+#' @concept httk-pop
+#' 
 #' @import stats
+#' 
 #' @export rfun
 rfun <- function(n,
                  fhat){
@@ -32,8 +38,8 @@ rfun <- function(n,
 #' Checks whether a value, or all values in a vector, is within inclusive
 #' limits
 #' 
-#' 
 #' @param x A numeric value, or vector of values.
+#' 
 #' @param lims A two-element vector of (min, max) values for the inclusive
 #' limits. If \code{x} is a vector, \code{lims} may also be a two-column matrix
 #' with \code{nrow=length(x)} where the first column is lower limits and the
@@ -42,13 +48,18 @@ rfun <- function(n,
 #' the same limits. If \code{x} is a vector and \code{lims} is a matrix, then
 #' each element of \code{x} will be checked against the limits given by the
 #' corresponding row of \code{lims}.
+#' 
 #' @return A logical vector the same length as \code{x}, indicating whether
 #' each element of \code{x} is within the inclusive limits given by
 #' \code{lims}.
+#' 
 #' @author Caroline Ring
+#' 
 #' @references 
 #' \insertRef{ring2017identifying}{httk}
-#' @keywords httk-pop
+#' 
+#' @concept httk-pop
+#' 
 #' @export is_in_inclusive
 is_in_inclusive <- function(x, lims) {
   if (is.numeric(x)){
@@ -110,6 +121,8 @@ is_in_inclusive <- function(x, lims) {
 #' @return Logical output (TRUE or FALSE) indicating whether the character string(s)
 #' provided match the anticipated format for a CAS/CASRN chemical identifier.
 #' 
+#' @concept cheminformatics
+#' 
 #' @export
 cas_id_check <- function(cas){
   # generic CAS format check
@@ -132,6 +145,8 @@ cas_id_check <- function(cas){
 #' 
 #' @return Logical output (TRUE or FALSE) indicating whether the character string(s)
 #' provided match the anticipated format for a DTXSID chemical identifier.
+#' 
+#' @concept cheminformatics
 #' 
 #' @export
 dtxsid_id_check <- function(dtxsid){
@@ -159,13 +174,14 @@ dtxsid_id_check <- function(dtxsid){
 #' or DTXSID chemical identifiers.
 #' 
 #' @param data Data frame, with chemical data, to be subset.
+#' 
 #' @param chem_include (\emph{character vector}) A character vector containing
 #' CAS/CASRN or DTXSID chemical identifiers to include in the data subset.
 #' 
 #' @return A subset data set containing only the data rows for chemicals identified
 #' as those that should be included.
 #' 
-#' @export
+#' @keywords internal
 httk_chem_subset <- function(data,chem_include){
   # list of valid chemical ID types
   valid_chem_ids <- c('cas','casrn','dtxsid') 

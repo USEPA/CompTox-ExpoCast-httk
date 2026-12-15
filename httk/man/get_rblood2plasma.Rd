@@ -9,7 +9,8 @@ get_rblood2plasma(
   chem.cas = NULL,
   dtxsid = NULL,
   species = "Human",
-  default.to.human = FALSE
+  default.to.human = FALSE,
+  suppress.messages = FALSE
 )
 }
 \arguments{
@@ -27,19 +28,20 @@ default "Human").}
 
 \item{default.to.human}{Substitutes missing animal values with human values
 if true.}
+
+\item{suppress.messages}{Whether or not the output message is suppressed.}
 }
 \value{
 A numeric value for the steady-state ratio of chemical concentration in blood
 to plasma
 }
 \description{
-This function attempts to retrieve a measured species- and chemical-specific 
+This function attempts to retrieve a measured species- and chemical-specific
 blood:plasma concentration ratio.
 }
 \details{
 A value of NA is returned when the requested value is unavailable.  Values
-are retrieved from chem.physical_and_invitro.data. %% ~~ If necessary, more
-details than the description above ~~
+are retrieved from chem.physical_and_invitro.data$invitrotk.
 }
 \examples{
 
@@ -50,4 +52,6 @@ get_rblood2plasma(chem.name="Bisphenol A",species="Rat")
 \author{
 Robert Pearce
 }
-\keyword{Parameter}
+\concept{literature data retrieval}
+\concept{model parameterization}
+\concept{physiological properties}

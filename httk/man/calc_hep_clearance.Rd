@@ -36,7 +36,7 @@ parallel tube, dispersion, or default well-stirred.}
 
 \item{suppress.messages}{Whether or not to suppress the output message.}
 
-\item{well.stirred.correction}{Uses the \insertCite{yang2007misuse}{httk} 
+\item{well.stirred.correction}{Uses the \insertCite{yang2007misuse}{httk}
 blood:plasma ratio correction in the calculation of hepatic
 clearance for well-stirred model if TRUE if argument hepatic.model =
 "well-stirred".}
@@ -50,9 +50,9 @@ and metabolzied chemical is rapidly replaced)}
 \item{species}{Species desired (either "Rat", "Rabbit", "Dog", "Mouse", or
 default "Human").}
 
-\item{adjusted.Funbound.plasma}{Uses the 
+\item{adjusted.Funbound.plasma}{Uses the
 \insertCite{pearce2017evaluation}{httk} lipid binding adjustment
-for Funbound.plasma (which also impacts partition coefficients such as 
+for Funbound.plasma (which also impacts partition coefficients such as
 blood:plasma ratio) when set to TRUE (Default).}
 
 \item{...}{Additional parameters passed to parameterize_steadystate if
@@ -63,18 +63,18 @@ parameters is NULL.}
 }
 \description{
 This function calculates the hepatic clearance in plasma for using the
-"well-stirred" model by default. Other scaling options from 
+"well-stirred" model by default. Other scaling options from
 \insertCite{ito2004comparison}{httk} are also available.
-Parameters for scaling from flow-free intrinsic-hepatic clearance to 
-whole-liver metabolism rate are taken from 
+Parameters for scaling from flow-free intrinsic-hepatic clearance to
+whole-liver metabolism rate are taken from
 \insertCite{carlile1997scaling}{httk}.
-In vitro measured hepatic clearace is 
-corrected for estimated binding in the in vitro clearance assay 
+In vitro measured hepatic clearace is
+corrected for estimated binding in the in vitro clearance assay
 using the model of \insertCite{kilford2008hepatocellular}{httk}.
 The agument restrictive.clearance (defaults to TRUE) describes the
-significance (or lack thereof) of plasma protein binding in metabolism. 
+significance (or lack thereof) of plasma protein binding in metabolism.
 Restrictive clearance assumes that only the free fraction of chemical in
-plasma is available for metabolism. 
+plasma is available for metabolism.
 Non-restrictive clearance assumes that the compound is weakly bound to
 plasma protein and any free chemical metabolized is instantly
 replaced. For non-restrictive clearance the effective fup = 1.
@@ -92,4 +92,6 @@ calc_hep_clearance(chem.name="Ibuprofen",well.stirred.correction=FALSE)
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{Parameter}
+\concept{in vitro toxicokinetics}
+\concept{model parameterization}
+\concept{physiological parameters}

@@ -11,7 +11,7 @@ reset_httk(target.env = .GlobalEnv)
 chem.physical_and_invitro.data is loaded. Defaults to global environment.}
 }
 \value{
-\item{data.frame}{The package default version of 
+\item{data.frame}{The package default version of
 chem.physical_and_invitro.data.}
 }
 \description{
@@ -24,7 +24,7 @@ used in Sipes et al. 2017, included in admet.data.
 \donttest{
 chem.physical_and_invitro.data <- load_sipes2017()
 reset_httk()
-}                        
+}
 
 }
 \author{

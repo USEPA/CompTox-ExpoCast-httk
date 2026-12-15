@@ -23,3 +23,4 @@ of chemicals provided. Main functionality is for speeding up the `load_sipes2017
 data files.  However, it should be generalizable to any dataset with CAS/CASRN
 or DTXSID chemical identifiers.
 }
+\keyword{internal}

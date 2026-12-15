@@ -116,5 +116,5 @@ chemicals.
 \author{
 Robert Pearce and John Wambaugh
 }
-\keyword{3compss}
-\keyword{steady-state}
+\concept{3compartmentss model}
+\concept{steady-state concentration}

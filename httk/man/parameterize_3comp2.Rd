@@ -118,8 +118,10 @@ of the chemical in the blood to the concentration in the plasma.}
 }
 \description{
 This function generates the chemical- and species-specific parameters needed 
-for model '3compartment', for example \code{\link{solve_3comp}}. A call is 
-masde to \code{\link{parameterize_pbtk}} to use Schmitt (2008)'s method
+for model '3compartment'2, for example \code{\link{solve_3comp2}}. This is
+a simple model including gas exchange. 
+A call is 
+made to \code{\link{parameterize_pbtk}} to use Schmitt (2008)'s method
 as modified by Pearce et al. (2017) to predict partition coefficients based
 on descriptions in \code{\link{tissue.data}}. Organ volumes and flows are
 retrieved from table \code{\link{physiology.data}}.
@@ -133,11 +135,16 @@ model. However, PFAS chemicals can be included with the argument
 }
 \examples{
 
- parameters <- parameterize_3comp2(chem.name='Bisphenol-A',species='Rat')
 \donttest{
+ parameters <- parameterize_3comp2(chem.name='Bisphenol-A',
+                                   species='Rat')
+
  parameters <- parameterize_3comp2(chem.cas='80-05-7',
-                                  species='rabbit',default.to.human=TRUE)
- out <- solve_3comp2(parameters=parameters,plots=TRUE)
+                                   species='rabbit',
+                                   default.to.human=TRUE)
+
+ out <- solve_3comp2(parameters=parameters,
+                     plots=TRUE)
 }
 
 }
@@ -168,5 +175,8 @@ model. However, PFAS chemicals can be included with the argument
 \author{
 John Wambaugh
 }
-\keyword{3compartment2}
-\keyword{Parameter}
+\concept{3compartment2 model}
+\concept{gas inhalation route}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}

@@ -49,6 +49,8 @@
 #'
 #' @return A numeric fraction unpbound in plasma between zero and one
 #'
+#' @concept standard model tools
+#' 
 #' @author John Wambaugh 
 #'
 #' @examples

@@ -97,7 +97,8 @@
 #'
 #' @author Robert Pearce
 #'
-#' @keywords Parameter
+#' @concept partition coefficients
+#' @concept Schmitt's method
 #'
 #' @references
 #' \insertRef{schmitt2008general}{httk}

@@ -50,7 +50,7 @@ population. Default is \code{c('Underweight', 'Normal', 'Overweight',
 
 \item{gfr_resid_var}{Logical value indicating whether or not to include
 residual variability when generating GFR values. (Default is TRUE, passed from
-'httkpop_direct_resample'.)}
+\code{\link{httkpop_direct_resample}}.)}
 
 \item{ckd_epi_race_coeff}{Logical value indicating whether or not to use the
 "race coefficient" from the CKD-EPI equation when estimating GFR values.
@@ -74,5 +74,5 @@ Inner loop function called by \code{httkpop_direct_resample}.
 \author{
 Caroline Ring
 }
-\keyword{httk-pop}
-\keyword{monte-carlo}
+\concept{httk-pop}
+\concept{monte carlo}

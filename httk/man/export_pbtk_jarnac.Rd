@@ -48,4 +48,4 @@ export_pbtk_jarnac(chem.name='Nicotine',initial.amounts=list(Agutlumen=1),filena
 \author{
 Robert Pearce
 }
-\keyword{Export}
+\concept{model export}

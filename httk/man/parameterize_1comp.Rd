@@ -25,10 +25,10 @@ parameterize_1comp(
 )
 }
 \arguments{
-\item{chem.cas}{Chemical Abstract Services Registry Number (CAS-RN) -- the 
+\item{chem.cas}{Chemical Abstract Services Registry Number (CAS-RN) -- the
 chemical must be identified by either CAS, name, or DTXISD}
 
-\item{chem.name}{Chemical name (spaces and capitalization ignored) --  the 
+\item{chem.name}{Chemical name (spaces and capitalization ignored) --  the
 chemical must be identified by either CAS, name, or DTXISD}
 
 \item{dtxsid}{EPA's DSSTox Structure ID (\url{https://comptox.epa.gov/dashboard})
@@ -64,27 +64,27 @@ with plasma concentration.}
 vitro clearance assay result has a p-value greater than the threshold are
 set to zero.}
 
-\item{minimum.Funbound.plasma}{Monte Carlo draws less than this value are set 
+\item{minimum.Funbound.plasma}{Monte Carlo draws less than this value are set
 equal to this value (default is 0.0001 -- half the lowest measured Fup in our
 dataset).}
 
-\item{class.exclude}{Exclude chemical classes identified as outside of 
+\item{class.exclude}{Exclude chemical classes identified as outside of
 domain of applicability by relevant modelinfo_[MODEL] file (default TRUE).}
 
 \item{physchem.exclude}{Exclude chemicals on the basis of physico-chemical
-properties (currently only Henry's law constant) as specified by 
+properties (currently only Henry's law constant) as specified by
 the relevant modelinfo_[MODEL] file (default TRUE).}
 
-\item{Caco2.options}{A list of options to use when working with Caco2 apical 
-to basolateral data \code{Caco2.Pab}, default is Caco2.options = 
-list(Caco2.Pab.default = 1.6, Caco2.Fabs = TRUE, Caco2.Fgut = TRUE, 
-overwrite.invivo = FALSE, keepit100 = FALSE). Caco2.Pab.default sets the 
-default value for Caco2.Pab if Caco2.Pab is unavailable. Caco2.Fabs = TRUE 
-uses Caco2.Pab to calculate fabs.oral, otherwise fabs.oral = \code{Fabs}. 
-Caco2.Fgut = TRUE uses Caco2.Pab to calculate 
-fgut.oral, otherwise fgut.oral = \code{Fgut}. overwrite.invivo = TRUE 
-overwrites Fabs and Fgut in vivo values from literature with 
-Caco2 derived values if available. keepit100 = TRUE overwrites Fabs and Fgut 
+\item{Caco2.options}{A list of options to use when working with Caco2 apical
+to basolateral data \code{Caco2.Pab}, default is Caco2.options =
+list(Caco2.Pab.default = 1.6, Caco2.Fabs = TRUE, Caco2.Fgut = TRUE,
+overwrite.invivo = FALSE, keepit100 = FALSE). Caco2.Pab.default sets the
+default value for Caco2.Pab if Caco2.Pab is unavailable. Caco2.Fabs = TRUE
+uses Caco2.Pab to calculate fabs.oral, otherwise fabs.oral = \code{Fabs}.
+Caco2.Fgut = TRUE uses Caco2.Pab to calculate
+fgut.oral, otherwise fgut.oral = \code{Fgut}. overwrite.invivo = TRUE
+overwrites Fabs and Fgut in vivo values from literature with
+Caco2 derived values if available. keepit100 = TRUE overwrites Fabs and Fgut
 with 1 (i.e. 100 percent) regardless of other settings.
 See \code{\link{get_fbio}} for further details.}
 
@@ -92,21 +92,21 @@ See \code{\link{get_fbio}} for further details.}
 }
 \value{
 \item{Vdist}{Volume of distribution, units of L/kg BW.}
-\item{Fabsgut}{Fraction of the oral dose absorbed and surviving gut metabolism, i.e. the 
+\item{Fabsgut}{Fraction of the oral dose absorbed and surviving gut metabolism, i.e. the
 fraction of the dose that enters the gutlumen.} \item{kelim}{Elimination rate, units of
 1/h.} \item{hematocrit}{Percent volume of red blood cells in the blood.}
 \item{Fabsgut}{Fraction of the oral dose absorbed, i.e. the fraction of the
-dose that enters the gutlumen.} 
-\item{Fhep.assay.correction}{The fraction of chemical unbound in hepatocyte 
-assay using the method of Kilford et al. (2008)} 
-\item{kelim}{Elimination rate, units of 1/h.} 
+dose that enters the gutlumen.}
+\item{Fhep.assay.correction}{The fraction of chemical unbound in hepatocyte
+assay using the method of Kilford et al. (2008)}
+\item{kelim}{Elimination rate, units of 1/h.}
 \item{hematocrit}{Percent volume of red blood cells in the blood.}
 \item{kgutabs}{Rate chemical is absorbed, 1/h.}
 \item{million.cells.per.gliver}{Millions cells per gram of liver tissue.}
-\item{MW}{Molecular Weight, g/mol.} 
-\item{Rblood2plasma}{The ratio of the concentration of the chemical in the 
-blood to the concentration in the plasma. Not used in calculations but 
-included for the conversion of plasma outputs.} 
+\item{MW}{Molecular Weight, g/mol.}
+\item{Rblood2plasma}{The ratio of the concentration of the chemical in the
+blood to the concentration in the plasma. Not used in calculations but
+included for the conversion of plasma outputs.}
 \item{hepatic.bioavailability}{Fraction of dose remaining after
 first pass clearance, calculated from the corrected well-stirred model.}
 \item{BW}{Body Weight, kg.}
@@ -128,16 +128,16 @@ V_d,steady-state = Sum over all tissues (K_i * V_i) + V_plasma
 where K_i is the tissue:unbound plasma concentration partition coefficient
 for tissue i.
 
-Because this model does not simulate exhalation, inhalation, and other 
-processes relevant to volatile chemicals, this model is by default 
-restricted to chemicals with a logHenry's Law Constant less than that of 
-Acetone, a known volatile chemical. That is, chemicals with logHLC > -4.5 
-(Log10 atm-m3/mole) are excluded. Volatility is not purely determined by the 
-Henry's Law Constant, therefore this chemical exclusion may be turned off 
-with the argument "physchem.exclude = FALSE". Similarly, per- and 
-polyfluoroalkyl substances (PFAS) are excluded by default because the 
-transporters that often drive PFAS toxicokinetics are not included in this 
-model. However, PFAS chemicals can be included with the argument 
+Because this model does not simulate exhalation, inhalation, and other
+processes relevant to volatile chemicals, this model is by default
+restricted to chemicals with a logHenry's Law Constant less than that of
+Acetone, a known volatile chemical. That is, chemicals with logHLC > -4.5
+(Log10 atm-m3/mole) are excluded. Volatility is not purely determined by the
+Henry's Law Constant, therefore this chemical exclusion may be turned off
+with the argument "physchem.exclude = FALSE". Similarly, per- and
+polyfluoroalkyl substances (PFAS) are excluded by default because the
+transporters that often drive PFAS toxicokinetics are not included in this
+model. However, PFAS chemicals can be included with the argument
 "class.exclude = FALSE".
 }
 \examples{
@@ -148,7 +148,7 @@ model. However, PFAS chemicals can be included with the argument
                                   restrictive.clearance=FALSE,
                                   species='rabbit',
                                   default.to.human=TRUE)
-# The following will not work because Diquat dibromide monohydrate's 
+# The following will not work because Diquat dibromide monohydrate's
 # Henry's Law Constant (-3.912) is higher than that of Acetone (~-4.5):
 try(parameters3 <- parameterize_1comp(chem.cas = "6385-62-2"))
 # However, we can turn off checking for phys-chem properties, since we know
@@ -186,5 +186,7 @@ out <- solve_1comp(parameters=parameters1, days=1)
 \author{
 John Wambaugh and Robert Pearce
 }
-\keyword{1compartment}
-\keyword{Parameter}
+\concept{1compartment model}
+\concept{intravenous route}
+\concept{model parameterization}
+\concept{oral route}

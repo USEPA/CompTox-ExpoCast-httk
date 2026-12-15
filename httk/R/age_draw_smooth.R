@@ -4,21 +4,31 @@
 #'\code{httkpop_generate()} in "virtual-individuals" mode.
 #' 
 #' @param gender Gender. Either 'Male' or 'Female'.
+#' 
 #' @param reth Race/ethnicity. One of 'Mexican American', 'Other Hispanic',
 #' 'Non-Hispanic Black', 'Non-Hispanic White', 'Other'.
+#' 
 #' @param nsamp Number of ages to draw.
+#' 
 #' @param agelim_months Two-element numeric vector giving the minimum and
 #' maximum ages in months to include.
+#' 
 #' @param nhanes_mec_svy \code{surveydesign} object created from
 #'  \code{\link{mecdt}} using \code{\link[survey]{svydesign}} (this is done in
 #'  \code{\link{httkpop_generate}})
+#' 
 #' @return A named list with members 'ages_months' and 'ages_years', each
 #' numeric of length \code{nsamp}, giving the sampled ages in months and years.
+#' 
 #' @author Caroline Ring
+#' 
 #' @references 
 #' \insertRef{ring2017identifying}{httk} 
-#' @keywords httk-pop
+#' 
+#' @concept httk-pop 
+#' 
 #' @import stats
+#' 
 #' @export age_draw_smooth
 age_draw_smooth <- function(gender, reth, nsamp, agelim_months, nhanes_mec_svy){
   #R CMD CHECK throws notes about "no visible binding for global variable", for
