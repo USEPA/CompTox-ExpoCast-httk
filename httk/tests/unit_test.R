@@ -40,5 +40,21 @@ signif(head(solve_gas_pbtk(chem.name="bisphenol a",
                     rtol=1e-7,
                     atol=1e-7)), 2)
 
+# Cross-checks that do not round-trip through the same conversion factor,
+# so a wrong factor cannot cancel itself out:
+# a decilitre is 0.1 L, so ug/dL must be exactly ten times ug/L, and one ppmw
+# of air (1.225 g/L) carries 1.225 times the chemical of one ug/L.
+toluene.ug.per.l <- convert_units("ug/L","ppmv",
+                                  chem.name="toluene",
+                                  state="gas")
+stopifnot(isTRUE(all.equal(
+  convert_units("ug/dL","ppmv",chem.name="toluene",state="gas"),
+  10*toluene.ug.per.l,
+  tolerance=1e-3)))
+stopifnot(isTRUE(all.equal(
+  convert_units("ppmw","ppmv",chem.name="toluene",state="gas"),
+  1.225*toluene.ug.per.l,
+  tolerance=1e-3)))
+
 # Quit without saving or displaying messages:
 quit("no")

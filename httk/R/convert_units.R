@@ -438,7 +438,7 @@ convert_units <- function(input.units = NULL,
     
     known_input_units[48] <- 'ug/dl'
     known_output_units[48] <- 'ppmv'
-    known_conversions[48] <- 1/10^2 * 10^3 * this.MW * volidealgas
+    known_conversions[48] <- 10/this.MW * volidealgas
     
     known_input_units[49] <- 'mg/m3'
     known_output_units[49] <- 'ppmv'
@@ -462,16 +462,16 @@ convert_units <- function(input.units = NULL,
     # density and weight per weight:
     known_input_units[53] <- 'ug/g'
     known_output_units[53] <- 'ppmv'
-    known_conversions[53] <- 1.225/(this.MW/volidealgas * 10^6)
+    known_conversions[53] <- 1.225/this.MW * volidealgas
     
     known_input_units[54] <- 'mg/kg'
     known_output_units[54] <- 'ppmv'
-    known_conversions[54] <- 1.225/(this.MW/volidealgas * 10^6)
+    known_conversions[54] <- 1.225/this.MW * volidealgas
     
     # weight per weight and volume per volume:
     known_input_units[55] <- 'ppmw'
     known_output_units[55] <- 'ppmv'
-    known_conversions[55] <- 1.225/(this.MW/volidealgas * 10^6)
+    known_conversions[55] <- 1.225/this.MW * volidealgas
     
     # general unit conversions (weight, volume, surface area)
     known_input_units[56] <- 'g'
